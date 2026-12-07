@@ -156,24 +156,60 @@ WHEN MATCHED AND d.plan <> c.plan THEN
   {
     id: 'star-grain',
     title: 'Star schema grain',
-    summary: 'Fix the grain first, then see which numbers are safe to sum.',
+    summary: 'Start from a wide copied table, peel it into a star, and see which number is safe to sum.',
     topicGroupId: 'modeling',
     eyebrow: 'Modeling',
-    durationMin: 5,
+    durationMin: 6,
     accent: '#1a6a6c',
     Visual: StarGrainVisual,
     steps: [
       {
+        id: 'wide',
+        title: 'One wide table, copied down the lines',
+        body: 'This extract is not a star. Maya and growth are stored on both lines of order 100. The order discount of 5 is stored on both lines too. Quantity and amount are the numbers that belong to a single line.',
+        progress: 0.12,
+        code: {
+          language: 'sql',
+          title: 'The extract. One row per line, descriptions copied.',
+          source: `CREATE TABLE order_lines_wide (
+  order_id       BIGINT,
+  line_nbr       INT,
+  customer_name  VARCHAR(64),
+  segment        VARCHAR(32),
+  sku            VARCHAR(32),
+  quantity       INT,
+  amount         NUMERIC(12, 2),
+  order_discount NUMERIC(12, 2)
+);`,
+        },
+      },
+      {
         id: 'grain',
-        title: 'Name the grain before the keys',
-        body: 'One row is one order line. Say that before you draw the star. Every later join and sum has to respect it.',
-        progress: 0.15,
+        title: 'The grain is one order line',
+        body: 'Order 100 line 1 and line 2 are two facts. The table is already at that grain, which is why a copied discount can be mistaken for a line measure. Name the grain before choosing keys.',
+        progress: 0.28,
+      },
+      {
+        id: 'peel',
+        title: 'Descriptions collapse into dimensions',
+        body: 'Name and segment leave the line and become one row per customer. The sku leaves and becomes one row per product. The line keeps a key, not another copy of the text. Maya becomes one dimension row for two lines.',
+        progress: 0.45,
+        code: {
+          language: 'sql',
+          title: 'Customer dimension',
+          source: `CREATE TABLE dim_customer (
+  customer_sk BIGINT,
+  customer_id VARCHAR(32),
+  name        VARCHAR(64),
+  segment     VARCHAR(32)
+);`,
+        },
       },
       {
         id: 'fact',
-        title: 'Facts store what you can add',
-        body: 'Quantity and amount add across lines. If a number does not add, it does not belong on this fact.',
-        progress: 0.35,
+        title: 'The fact keeps numbers you can add',
+        body: 'Quantity and amount stay on the line. The discount is one number per order, so it leaves the fact. It sits once beside order 100 and once beside order 101.',
+        progress: 0.62,
         code: {
           language: 'sql',
           title: 'Line-grain fact',
@@ -188,26 +224,10 @@ WHEN MATCHED AND d.plan <> c.plan THEN
         },
       },
       {
-        id: 'dim',
-        title: 'Dimensions describe, they do not add',
-        body: 'Customer and product give the line its context. Segment and name are labels. Summing them is meaningless.',
-        progress: 0.55,
-        code: {
-          language: 'sql',
-          title: 'Customer dimension',
-          source: `CREATE TABLE dim_customer (
-  customer_sk BIGINT,
-  customer_id VARCHAR(32),
-  name        VARCHAR(64),
-  segment     VARCHAR(32)
-);`,
-        },
-      },
-      {
-        id: 'star',
-        title: 'Join on the surrogate and keep the grain',
-        body: 'customer_sk points at one customer row. The join must not multiply fact rows, or the revenue sum lies.',
-        progress: 0.75,
+        id: 'join',
+        title: 'The surrogate join keeps the grain',
+        body: 'customer_sk 501 points at Maya. The join adds growth to each of her lines and does not add lines. Three lines in, three lines out.',
+        progress: 0.8,
         code: {
           language: 'sql',
           title: 'Sum amount at the fact grain',
@@ -220,8 +240,8 @@ GROUP BY c.segment;`,
       },
       {
         id: 'trap',
-        title: 'A copied order attribute double-counts',
-        body: 'The $5 discount belongs to the order, and both lines carry it. SUM(discount) returns 10. Store it at order grain, or allocate it.',
+        title: 'The copied discount would double-count',
+        body: "Put order_discount back on the line and both of order 100's rows carry 5. The sum is 10. The order discount is 5, which is why that column stays off this fact.",
         progress: 1,
         code: {
           language: 'sql',
