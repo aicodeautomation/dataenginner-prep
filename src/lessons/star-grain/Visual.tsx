@@ -236,7 +236,21 @@ function sceneFor(stepIndex: number, stepId: string | undefined): Scene {
 }
 
 function gridStyle(count: number): CSSProperties {
-  return { gridTemplateColumns: `repeat(${count}, minmax(4.6rem, 1fr))` }
+  return { gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }
+}
+
+function HeaderText({ header }: { header: string }) {
+  const parts = header.split('_')
+  return parts.map((part, index) => (
+    <span key={`${part}-${index}`}>
+      {part}
+      {index < parts.length - 1 ? (
+        <>
+          _<wbr />
+        </>
+      ) : null}
+    </span>
+  ))
 }
 
 function shownValue(scene: Scene, col: ColId, line: Line): string {
@@ -292,7 +306,7 @@ function LineTable({ scene }: { scene: Scene }) {
                 data-header={col}
                 className={['head-cell', grain ? 'in-grain' : '', ghost ? 'ghost' : ''].filter(Boolean).join(' ')}
               >
-                <span>{COLUMNS[col].header}</span>
+                <HeaderText header={COLUMNS[col].header} />
                 {note ? <span className="col-note">{note}</span> : null}
               </span>
             )
@@ -398,23 +412,23 @@ export function StarGrainVisual({ stepIndex, stepId, playing }: LessonVisualProp
         </div>
       ) : (
         <div className="star-layout">
-          <div className="star-board">
+          <div className="dim-row">
             <CustomerCard />
-            <div className="fact-col">
-              <LineTable scene={scene} />
-              {scene.joins ? <JoinList /> : null}
-              {scene.totals ? (
-                <p className="segment-totals">
-                  growth {segmentRevenue('growth')} · core {segmentRevenue('core')}
-                </p>
-              ) : null}
-              {scene.joins ? (
-                <p className="line-count">
-                  {LINES.length} lines in, {LINES.length} lines out
-                </p>
-              ) : null}
-            </div>
             <ProductCard />
+          </div>
+          <div className="fact-col">
+            <LineTable scene={scene} />
+            {scene.joins ? <JoinList /> : null}
+            {scene.totals ? (
+              <p className="segment-totals">
+                growth {segmentRevenue('growth')} · core {segmentRevenue('core')}
+              </p>
+            ) : null}
+            {scene.joins ? (
+              <p className="line-count">
+                {LINES.length} lines in, {LINES.length} lines out
+              </p>
+            ) : null}
           </div>
           {scene.chips ? <DiscountChips /> : null}
           {scene.doubled ? (
