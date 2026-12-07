@@ -57,6 +57,10 @@
   margin: 0;
 }
 
+.step-dots li.flow-gap {
+  margin-inline-start: 0.85rem;
+}
+
 .dot {
   width: 0.7rem;
   height: 0.7rem;

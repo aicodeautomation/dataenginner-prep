@@ -38,7 +38,12 @@ function LessonPlayer({ lesson }: { lesson: LessonModule }) {
         <TopicRail currentLessonId={lesson.id} currentGroupId={lesson.topicGroupId} />
         <div className="lesson-layout">
           <section className="lesson-visual-panel" aria-label="Animated diagram">
-            <Visual stepIndex={player.stepIndex} playing={player.playing} />
+            <Visual
+              stepIndex={player.stepIndex}
+              playing={player.playing}
+              stepId={step?.id}
+              flowId={step?.flowId}
+            />
             {step?.code ? <CodePanel code={step.code} /> : null}
           </section>
           <section className="lesson-guide" aria-label="Step guide">

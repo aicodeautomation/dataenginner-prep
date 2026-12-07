@@ -36,11 +36,14 @@ export type LessonStep = {
   body: string
   progress: number
   code?: StepCode
+  flowId?: string
 }
 
 export type LessonVisualProps = {
   stepIndex: number
   playing: boolean
+  stepId?: string
+  flowId?: string
 }
 
 export type LessonModule = {
