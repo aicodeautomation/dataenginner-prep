@@ -25,24 +25,60 @@ export const lessons: LessonModule[] = [
         title: 'PARTITION BY draws the groups',
         body: 'A window can restart per group. PARTITION BY region tells the engine to rank West separately from East. Rows outside the active partition fade.',
         progress: 0.35,
+        code: {
+          language: 'sql',
+          title: 'The window restarts per region',
+          source: `SELECT
+  region,
+  amount,
+  ROW_NUMBER() OVER (
+    PARTITION BY region
+    ORDER BY amount DESC
+  ) AS rn
+FROM orders`,
+        },
       },
       {
         id: 'row-number',
         title: 'ROW_NUMBER is unique inside the partition',
         body: 'ORDER BY amount DESC, then ROW_NUMBER gives 1, 2, 3 even when amounts tie. Use it for “latest row per key” with a deterministic tie-breaker.',
         progress: 0.55,
+        code: {
+          language: 'sql',
+          title: 'Break ties so the number stays unique',
+          source: `ROW_NUMBER() OVER (
+  PARTITION BY region
+  ORDER BY amount DESC, id
+) AS rn`,
+        },
       },
       {
         id: 'rank',
         title: 'RANK shares ties and skips',
         body: 'Tied amounts both get rank 1, then the next value jumps to 3. Ask whether “top 3” means three rows or three distinct values.',
         progress: 0.75,
+        code: {
+          language: 'sql',
+          title: 'Ties share a rank, then the sequence skips',
+          source: `RANK() OVER (
+  PARTITION BY region
+  ORDER BY amount DESC
+) AS rnk`,
+        },
       },
       {
         id: 'dense',
         title: 'DENSE_RANK shares ties without gaps',
         body: 'Ties still share a rank, but the next value is 2. Same business question, different contract. Say which ranking you mean before you code.',
         progress: 1,
+        code: {
+          language: 'sql',
+          title: 'Ties share a rank and the next value does not skip',
+          source: `DENSE_RANK() OVER (
+  PARTITION BY region
+  ORDER BY amount DESC
+) AS dense_rnk`,
+        },
       },
     ],
   },
@@ -67,12 +103,24 @@ export const lessons: LessonModule[] = [
         title: 'Shuffle redistributes by join key',
         body: 'The engine hashes the join key and ships rows so every record with key 42 lands on the same reducer partition. This network exchange is the expensive part.',
         progress: 0.45,
+        code: {
+          language: 'python',
+          title: 'A plain join shuffles on the key',
+          source: `orders.join(customers, "customer_id")`,
+        },
       },
       {
         id: 'reduce',
         title: 'Reducers join co-located keys',
         body: 'Once keys share a partition, the join is local again. Interview tip: broadcast the small side instead when it fits in memory, and you skip this shuffle.',
         progress: 0.7,
+        code: {
+          language: 'python',
+          title: 'Broadcast the small side and skip the exchange',
+          source: `from pyspark.sql.functions import broadcast
+
+orders.join(broadcast(customers), "customer_id")`,
+        },
       },
       {
         id: 'result',
@@ -109,12 +157,35 @@ export const lessons: LessonModule[] = [
         title: 'An update closes and opens',
         body: 'Plan changes from basic to pro. SCD2 closes 101 (valid_to, is_current false) and inserts 102. History stays queryable.',
         progress: 0.7,
+        code: {
+          language: 'sql',
+          title: 'Close the current row when a tracked attribute changes',
+          source: `MERGE INTO dim_customer AS d
+USING changes AS c
+  ON d.customer_id = c.customer_id
+ AND d.is_current
+WHEN MATCHED AND d.plan <> c.plan THEN
+  UPDATE SET
+    is_current = false,
+    valid_to = c.changed_at`,
+        },
       },
       {
         id: 'update-region',
         title: 'Each tracked attribute change versions again',
         body: 'Region moves to EU. Close 102, open 103. In the interview, name which columns are Type 2 versus Type 1 overwrite, and how facts join on the surrogate key.',
         progress: 1,
+        code: {
+          language: 'sql',
+          title: 'Open the new current version',
+          source: `INSERT INTO dim_customer (
+  customer_sk, customer_id, plan, region,
+  valid_from, valid_to, is_current
+) VALUES (
+  103, 9, 'pro', 'EU',
+  DATE '2026-06-01', NULL, true
+)`,
+        },
       },
     ],
   },
