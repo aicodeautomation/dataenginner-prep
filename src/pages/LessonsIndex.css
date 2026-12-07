@@ -44,6 +44,9 @@
   font-family: var(--font-display);
   font-size: 1.4rem;
   color: var(--copper);
+  width: 2.4rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 .lessons-index .body {

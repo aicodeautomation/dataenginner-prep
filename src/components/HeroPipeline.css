@@ -16,13 +16,13 @@
 }
 
 .hero-svg {
-  width: min(1100px, 118%);
+  width: min(1200px, 130%);
   height: auto;
   position: absolute;
-  left: 50%;
-  top: 42%;
-  transform: translate(-50%, -48%);
-  opacity: 0.95;
+  left: 58%;
+  top: 58%;
+  transform: translate(-50%, -42%);
+  opacity: 0.88;
 }
 
 .pipe-path {
