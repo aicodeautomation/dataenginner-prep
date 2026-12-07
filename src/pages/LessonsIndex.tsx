@@ -42,7 +42,7 @@ export function LessonsIndex() {
                         <strong>{lesson.title}</strong>
                         <span>{lesson.summary}</span>
                       </span>
-                      <span className="pill">{lesson.topic}</span>
+                      <span className="pill">{lesson.eyebrow}</span>
                     </Link>
                   </li>
                 ))}

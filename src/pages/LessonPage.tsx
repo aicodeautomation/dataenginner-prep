@@ -28,7 +28,7 @@ function LessonPlayer({ lesson }: { lesson: LessonModule }) {
         <Link className="back" to="/lessons">
           All lessons
         </Link>
-        <p className="topic">{lesson.topic}</p>
+        <p className="topic">{lesson.eyebrow}</p>
         <h1>{lesson.title}</h1>
         <p className="summary">{lesson.summary}</p>
       </div>

@@ -34,7 +34,7 @@ export function Home() {
           {lessons.map((lesson) => (
             <li key={lesson.id}>
               <Link to={`/lessons/${lesson.id}`} style={{ ['--accent' as string]: lesson.accent }}>
-                <span className="topic">{lesson.topic}</span>
+                <span className="topic">{lesson.eyebrow}</span>
                 <strong>{lesson.title}</strong>
                 <span className="summary">{lesson.summary}</span>
                 <span className="meta">{lesson.durationMin} min</span>

@@ -48,8 +48,7 @@ export type LessonModule = {
   title: string
   summary: string
   topicGroupId: TopicGroupId
-  /** Short label for the lesson eyebrow. */
-  topic: string
+  eyebrow: string
   durationMin: number
   accent: string
   steps: LessonStep[]
