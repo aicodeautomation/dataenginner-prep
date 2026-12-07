@@ -1,6 +1,7 @@
 import { CdcMergeVisual } from './cdc-merge/CdcMergeVisual'
 import { MedallionVisual } from './medallion-flow/Visual'
 import { ShuffleJoinVisual } from './shuffle-join/ShuffleJoinVisual'
+import { SkewSaltVisual } from './skew-salt/Visual'
 import { SqlWindowsVisual } from './sql-windows/SqlWindowsVisual'
 import { StarGrainVisual } from './star-grain/Visual'
 import type { LessonId, LessonModule } from './types'
@@ -328,6 +329,65 @@ if bad.count() > 0:
           source: `SELECT order_date, SUM(amount) AS revenue
 FROM silver_orders
 GROUP BY order_date;`,
+        },
+      },
+    ],
+  },
+  {
+    id: 'skew-salt',
+    title: 'Skew and a salted join',
+    summary: 'Watch a hot key pile onto one task, then split it with salt.',
+    topicGroupId: 'spark',
+    topic: 'Spark',
+    durationMin: 4,
+    accent: '#a84a3b',
+    Visual: SkewSaltVisual,
+    steps: [
+      {
+        id: 'hot',
+        title: 'One key owns the rows',
+        body: 'Customer A is a hot key. Most fact rows share it. The small dimension row is not the problem. The pile of fact rows is.',
+        progress: 0.2,
+      },
+      {
+        id: 'pile',
+        title: 'The shuffle parks that key on one task',
+        body: 'A hash of customer_id sends every A row to the same partition. That task spills. The other tasks wait.',
+        progress: 0.45,
+        code: {
+          language: 'python',
+          title: 'An unsalted join gathers the hot key',
+          source: `facts.join(dim, "customer_id")`,
+        },
+      },
+      {
+        id: 'salt',
+        title: 'Salt splits the hot key',
+        body: 'Add a random salt from 0 to N-1 on the fact. Replicate the dimension once per salt so each salted fact still matches.',
+        progress: 0.7,
+        code: {
+          language: 'python',
+          title: 'Salt the fact and replicate the dimension',
+          source: `from pyspark.sql.functions import col, floor, rand
+
+N = 8
+salts = spark.range(N).select(col("id").alias("salt"))
+salted_facts = facts.withColumn("salt", floor(rand() * N).cast("long"))
+salted_dim = dim.crossJoin(salts)`,
+        },
+      },
+      {
+        id: 'join',
+        title: 'Join on the key plus the salt',
+        body: 'The match spreads across tasks. Drop salt in the projection so downstream rows look unsalted.',
+        progress: 1,
+        code: {
+          language: 'python',
+          title: 'Match, then drop the salt',
+          source: `(
+    salted_facts.join(salted_dim, ["customer_id", "salt"])
+    .drop("salt")
+)`,
         },
       },
     ],

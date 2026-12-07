@@ -1,0 +1,123 @@
+.skew-visual {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.skew-caption {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--teal);
+}
+
+.skew-lanes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  align-items: start;
+}
+
+.skew-lane {
+  min-height: 9.5rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.55rem;
+  background: rgba(255, 255, 255, 0.6);
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+  transition: border-color 0.4s var(--ease), box-shadow 0.4s var(--ease), background 0.4s;
+}
+
+.skew-lane.hot {
+  border-color: var(--danger-soft);
+  background: rgba(168, 74, 59, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(168, 74, 59, 0.25);
+}
+
+.lane-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.lane-label em {
+  font-style: normal;
+  color: var(--danger-soft);
+  letter-spacing: 0.04em;
+}
+
+.skew-packet {
+  border-radius: 999px;
+  padding: 0.28rem 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  width: fit-content;
+  max-width: 100%;
+  transition: transform 0.45s var(--ease), background 0.35s;
+}
+
+.skew-packet.hot {
+  background: rgba(168, 74, 59, 0.16);
+  color: var(--danger-soft);
+}
+
+.skew-packet.cold {
+  background: rgba(47, 143, 157, 0.18);
+  color: var(--teal);
+}
+
+.phase-2 .skew-packet.hot,
+.phase-3 .skew-packet.hot {
+  background: rgba(201, 123, 58, 0.2);
+  color: #8a4d1c;
+}
+
+.skew-note {
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.skew-visual.playing.phase-1 .skew-lane.hot .skew-packet {
+  animation: skew-hop 1.2s var(--ease) infinite;
+}
+
+.skew-visual.playing.phase-2 .skew-packet.hot {
+  animation: skew-settle 0.6s var(--ease) both;
+}
+
+@keyframes skew-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes skew-settle {
+  from {
+    transform: translateY(6px);
+    opacity: 0.4;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (max-width: 700px) {
+  .skew-lanes {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .skew-lane {
+    min-height: 7rem;
+  }
+}
