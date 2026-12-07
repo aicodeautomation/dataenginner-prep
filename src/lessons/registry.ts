@@ -11,7 +11,7 @@ export const lessons: LessonModule[] = [
   {
     id: 'sql-windows',
     title: 'SQL window functions',
-    summary: 'Watch PARTITION BY and ranking functions assign numbers as the frame moves over rows.',
+    summary: 'Watch ROW_NUMBER, RANK, and DENSE_RANK fill three columns on the same tied rows.',
     topicGroupId: 'sql',
     eyebrow: 'SQL',
     durationMin: 4,
@@ -20,36 +20,33 @@ export const lessons: LessonModule[] = [
     steps: [
       {
         id: 'scan',
-        title: 'Start from the grain',
-        body: 'Interview SQL usually begins with a concrete table. Here each row is an order amount in a region. Before you write a window, say what one row means.',
-        progress: 0.1,
+        title: 'A tie is sitting in West',
+        body: 'Five orders. West has two amounts of 55. East has no tie. The ranking columns are absent, because the functions only disagree once a tie exists.',
+        progress: 0.15,
       },
       {
         id: 'partition',
-        title: 'PARTITION BY draws the groups',
-        body: 'A window can restart per group. PARTITION BY region tells the engine to rank West separately from East. Rows outside the active partition fade.',
-        progress: 0.35,
+        title: 'PARTITION BY draws two frames',
+        body: 'The window restarts for West and for East. Both frames stay on screen. The shared sort is amount descending. The three result columns are reserved and still empty.',
+        progress: 0.32,
         code: {
           language: 'sql',
-          title: 'The window restarts per region',
-          source: `SELECT
-  region,
-  amount,
-  ROW_NUMBER() OVER (
-    PARTITION BY region
-    ORDER BY amount DESC
-  ) AS rn
-FROM orders`,
+          title: 'The window the three functions share',
+          source: `-- shared window, no ranking function yet
+OVER (
+  PARTITION BY region
+  ORDER BY amount DESC
+)`,
         },
       },
       {
         id: 'row-number',
-        title: 'ROW_NUMBER is unique inside the partition',
-        body: 'ORDER BY amount DESC, then ROW_NUMBER gives 1, 2, 3 even when amounts tie. Use it for “latest row per key” with a deterministic tie-breaker.',
-        progress: 0.55,
+        title: 'ROW_NUMBER makes the tie unique',
+        body: 'This sort adds id, so w2 comes before w3. The two 55s become 1 and 2. rank and dense stay blank. East is 1 then 2, with nothing tied.',
+        progress: 0.5,
         code: {
           language: 'sql',
-          title: 'Break ties so the number stays unique',
+          title: 'Break the tie so the number stays unique',
           source: `ROW_NUMBER() OVER (
   PARTITION BY region
   ORDER BY amount DESC, id
@@ -58,8 +55,8 @@ FROM orders`,
       },
       {
         id: 'rank',
-        title: 'RANK shares ties and skips',
-        body: 'Tied amounts both get rank 1, then the next value jumps to 3. Ask whether “top 3” means three rows or three distinct values.',
+        title: 'RANK shares the tie and skips',
+        body: 'id is not in this ORDER BY. Both West 55s get 1, and the West 40 gets 3. Across w3, rn is 2 and rank is 1. East still matches rn, because East has no tie.',
         progress: 0.75,
         code: {
           language: 'sql',
@@ -72,8 +69,8 @@ FROM orders`,
       },
       {
         id: 'dense',
-        title: 'DENSE_RANK shares ties without gaps',
-        body: 'Ties still share a rank, but the next value is 2. Same business question, different contract. Say which ranking you mean before you code.',
+        title: 'DENSE_RANK shares the tie and does not skip',
+        body: 'Both West 55s get 1, and the West 40 gets 2. w1 now reads 3, 3, 2. East reads 1, 1, 1 and 2, 2, 2. The tie is the only place the columns differ.',
         progress: 1,
         code: {
           language: 'sql',
