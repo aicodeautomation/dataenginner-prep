@@ -1,4 +1,5 @@
 import { CdcMergeVisual } from './cdc-merge/CdcMergeVisual'
+import { MedallionVisual } from './medallion-flow/Visual'
 import { ShuffleJoinVisual } from './shuffle-join/ShuffleJoinVisual'
 import { SqlWindowsVisual } from './sql-windows/SqlWindowsVisual'
 import { StarGrainVisual } from './star-grain/Visual'
@@ -267,6 +268,66 @@ GROUP BY c.segment;`,
 FROM fact_order_line
 GROUP BY order_id;
 -- order 100 has two lines, so 5 + 5 = 10`,
+        },
+      },
+    ],
+  },
+  {
+    id: 'medallion-flow',
+    title: 'Medallion with a quality gate',
+    summary: 'Move rows from bronze to gold, and stop the hop when a check fails.',
+    topicGroupId: 'pipelines',
+    topic: 'Pipelines',
+    durationMin: 4,
+    accent: '#c97b3a',
+    Visual: MedallionVisual,
+    steps: [
+      {
+        id: 'bronze',
+        title: 'Bronze keeps the raw file',
+        body: 'Land the file as received. Do not cast, dedupe, or drop rows here. You need the original when a later step was wrong.',
+        progress: 0.2,
+      },
+      {
+        id: 'silver',
+        title: 'Silver conforms the rows',
+        body: 'Cast amount and drop duplicate order ids. Silver is the first place a check has a type it can fail.',
+        progress: 0.45,
+        code: {
+          language: 'python',
+          title: 'Cast and dedupe before the check',
+          source: `from pyspark.sql.functions import col
+
+silver = (
+    bronze.withColumn("amount", col("amount").cast("decimal(12,2)"))
+    .dropDuplicates(["order_id"])
+)`,
+        },
+      },
+      {
+        id: 'gate',
+        title: 'The quality gate stops the hop',
+        body: 'A null order id or a negative amount fails the gate. Gold does not read past a failed check.',
+        progress: 0.7,
+        code: {
+          language: 'python',
+          title: 'Fail the job instead of serving bad rows',
+          source: `bad = silver.filter(col("order_id").isNull() | (col("amount") < 0))
+if bad.count() > 0:
+    raise ValueError(f"quality gate failed: {bad.count()} rows")`,
+        },
+      },
+      {
+        id: 'gold',
+        title: 'Gold is the metric someone queries',
+        body: 'Revenue is summed from rows that passed. If a day is missing, point at the gate, not at the raw file.',
+        progress: 1,
+        code: {
+          language: 'sql',
+          title: 'Serve the passed grain',
+          source: `SELECT order_date, SUM(amount) AS revenue
+FROM silver_orders
+GROUP BY order_date;`,
         },
       },
     ],
