@@ -37,12 +37,18 @@
 }
 
 .topic-nav a:hover,
+.topic-nav a[aria-current='true'],
 .topic-section:target .topic-head h2 {
   color: var(--teal);
 }
 
-.topic-nav a:hover {
+.topic-nav a:hover,
+.topic-nav a[aria-current='true'] {
   background: rgba(15, 61, 62, 0.08);
+}
+
+.topic-nav a[aria-current='true'] {
+  font-weight: 700;
 }
 
 .topic-section {
