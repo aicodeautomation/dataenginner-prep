@@ -1,4 +1,4 @@
-import { flowTitle } from '../lessons/shuffle-join/flows'
+import { flowTitle } from '../lessons/flowTitles'
 import type { LessonStep } from '../lessons/types'
 import './StepPlayer.css'
 

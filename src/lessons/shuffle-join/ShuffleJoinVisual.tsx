@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { FLOW_TITLES } from './flows'
+import { FLOW_TITLES } from '../flowTitles'
 import type { LessonVisualProps } from '../types'
 import './ShuffleJoinVisual.css'
 
