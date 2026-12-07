@@ -12,7 +12,7 @@ export function Home() {
           <p className="brand-lockup">Conduit</p>
           <h1 id="hero-title">See how data moves before the interview asks.</h1>
           <p className="hero-lede">
-            Short animated lessons for data engineer loops. SQL windows, shuffles, and CDC merges you can scrub step by step.
+            Short animated lessons for data engineer loops. Scrub a diagram, then read the SQL or Python for that step.
           </p>
           <div className="hero-cta">
             <Link className="btn primary" to="/lessons/sql-windows">
@@ -27,14 +27,14 @@ export function Home() {
 
       <section className="home-lessons" aria-labelledby="home-lessons-title">
         <div className="section-head">
-          <h2 id="home-lessons-title">Three interview-heavy concepts</h2>
-          <p>v1 ships the topics that show up constantly and animate clearly.</p>
+          <h2 id="home-lessons-title">Interview concepts you can scrub</h2>
+          <p>The motions that show up in loops, with the snippet on the step that needs it.</p>
         </div>
         <ul className="lesson-links">
           {lessons.map((lesson) => (
             <li key={lesson.id}>
               <Link to={`/lessons/${lesson.id}`} style={{ ['--accent' as string]: lesson.accent }}>
-                <span className="topic">{lesson.topic}</span>
+                <span className="topic">{lesson.eyebrow}</span>
                 <strong>{lesson.title}</strong>
                 <span className="summary">{lesson.summary}</span>
                 <span className="meta">{lesson.durationMin} min</span>

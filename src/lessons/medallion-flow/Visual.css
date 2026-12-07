@@ -1,0 +1,142 @@
+.medal-visual {
+  display: grid;
+  gap: 0.45rem;
+  align-content: start;
+}
+
+.medal-caption {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--teal);
+  margin-bottom: 0.2rem;
+}
+
+.layer {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.65rem 0.8rem;
+  background: rgba(255, 255, 255, 0.62);
+  transition: opacity 0.4s var(--ease), border-color 0.35s;
+}
+
+.layer.idle {
+  opacity: 0.42;
+}
+
+.layer h3 {
+  font-size: 0.95rem;
+  color: var(--teal);
+  margin-bottom: 0.4rem;
+}
+
+.layer.bronze {
+  border-left: 4px solid var(--copper);
+}
+
+.layer.silver {
+  border-left: 4px solid var(--signal);
+}
+
+.layer.gold {
+  border-left: 4px solid var(--teal);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chip {
+  border-radius: 999px;
+  padding: 0.28rem 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: rgba(15, 61, 62, 0.08);
+}
+
+.chip.file {
+  background: rgba(201, 123, 58, 0.16);
+  color: #8a4d1c;
+}
+
+.chip.ok {
+  background: rgba(47, 143, 157, 0.16);
+  color: var(--teal);
+}
+
+.chip.bad,
+.chip.held {
+  background: rgba(168, 74, 59, 0.14);
+  color: var(--danger-soft);
+}
+
+.chip.held {
+  text-decoration: line-through;
+}
+
+.empty {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.hop {
+  width: 2px;
+  height: 0.55rem;
+  margin: 0 auto;
+  background: var(--copper);
+  position: relative;
+}
+
+.hop::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -3px;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--copper);
+  border-bottom: 2px solid var(--copper);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.gate {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: center;
+  border: 1px dashed var(--copper);
+  border-radius: 12px;
+  padding: 0.5rem 0.8rem;
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.gate.closed {
+  border-style: solid;
+  border-color: var(--danger-soft);
+  background: rgba(168, 74, 59, 0.08);
+  color: var(--danger-soft);
+}
+
+.metric strong {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--teal);
+}
+
+.medal-visual.playing.phase-1 .chip.ok,
+.medal-visual.playing.phase-2 .chip.bad,
+.medal-visual.playing.phase-3 .metric strong {
+  animation: medal-pulse 1.5s var(--ease) infinite;
+}
+
+@keyframes medal-pulse {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
