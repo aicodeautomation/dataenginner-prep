@@ -1,5 +1,6 @@
 import { CdcMergeVisual } from './cdc-merge/CdcMergeVisual'
 import { MedallionVisual } from './medallion-flow/Visual'
+import { SHUFFLE_STEPS } from './shuffle-join/flows'
 import { ShuffleJoinVisual } from './shuffle-join/ShuffleJoinVisual'
 import { SkewSaltVisual } from './skew-salt/Visual'
 import { SqlWindowsVisual } from './sql-windows/SqlWindowsVisual'
@@ -87,51 +88,14 @@ FROM orders`,
   },
   {
     id: 'shuffle-join',
-    title: 'Shuffle and distributed join',
-    summary: 'See why a join on a large fact table moves bytes across the network before rows can meet.',
+    title: 'Shuffle join, then broadcast',
+    summary: 'Watch both sides move for a shuffle, then watch a second plan copy only the small table.',
     topicGroupId: 'spark',
     eyebrow: 'Spark / compute',
-    durationMin: 5,
+    durationMin: 7,
     accent: '#c97b3a',
     Visual: ShuffleJoinVisual,
-    steps: [
-      {
-        id: 'local',
-        title: 'Data starts in arbitrary partitions',
-        body: 'Orders and customers live on different executors. A local map-side read cannot join them yet because matching keys are not co-located.',
-        progress: 0.15,
-      },
-      {
-        id: 'exchange',
-        title: 'Shuffle redistributes by join key',
-        body: 'The engine hashes the join key and ships rows so every record with key 42 lands on the same reducer partition. This network exchange is the expensive part.',
-        progress: 0.45,
-        code: {
-          language: 'python',
-          title: 'A plain join shuffles on the key',
-          source: `orders.join(customers, "customer_id")`,
-        },
-      },
-      {
-        id: 'reduce',
-        title: 'Reducers join co-located keys',
-        body: 'Once keys share a partition, the join is local again. Interview tip: broadcast the small side instead when it fits in memory, and you skip this shuffle.',
-        progress: 0.7,
-        code: {
-          language: 'python',
-          title: 'Broadcast the small side and skip the exchange',
-          source: `from pyspark.sql.functions import broadcast
-
-orders.join(broadcast(customers), "customer_id")`,
-        },
-      },
-      {
-        id: 'result',
-        title: 'Output partitions hold matched pairs',
-        body: 'Joined rows emerge per key. Skew shows up here when one key owns most of the traffic. That is when salting or AQE enters the conversation.',
-        progress: 1,
-      },
-    ],
+    steps: SHUFFLE_STEPS,
   },
   {
     id: 'cdc-merge',
