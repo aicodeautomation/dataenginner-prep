@@ -1,6 +1,7 @@
 import { CdcMergeVisual } from './cdc-merge/CdcMergeVisual'
 import { ShuffleJoinVisual } from './shuffle-join/ShuffleJoinVisual'
 import { SqlWindowsVisual } from './sql-windows/SqlWindowsVisual'
+import { StarGrainVisual } from './star-grain/Visual'
 import type { LessonId, LessonModule } from './types'
 
 export const lessons: LessonModule[] = [
@@ -185,6 +186,87 @@ WHEN MATCHED AND d.plan <> c.plan THEN
   103, 9, 'pro', 'EU',
   DATE '2026-06-01', NULL, true
 )`,
+        },
+      },
+    ],
+  },
+  {
+    id: 'star-grain',
+    title: 'Star schema grain',
+    summary: 'Fix the grain first, then see which numbers are safe to sum.',
+    topicGroupId: 'modeling',
+    topic: 'Modeling',
+    durationMin: 5,
+    accent: '#1a6a6c',
+    Visual: StarGrainVisual,
+    steps: [
+      {
+        id: 'grain',
+        title: 'Name the grain before the keys',
+        body: 'One row is one order line. Say that before you draw the star. Every later join and sum has to respect it.',
+        progress: 0.15,
+      },
+      {
+        id: 'fact',
+        title: 'Facts store what you can add',
+        body: 'Quantity and amount add across lines. If a number does not add, it does not belong on this fact.',
+        progress: 0.35,
+        code: {
+          language: 'sql',
+          title: 'Line-grain fact',
+          source: `CREATE TABLE fact_order_line (
+  order_line_sk BIGINT,
+  order_id      BIGINT,
+  customer_sk   BIGINT,
+  product_sk    BIGINT,
+  quantity      INT,
+  amount        NUMERIC(12, 2)
+);`,
+        },
+      },
+      {
+        id: 'dim',
+        title: 'Dimensions describe, they do not add',
+        body: 'Customer and product give the line its context. Segment and name are labels. Summing them is meaningless.',
+        progress: 0.55,
+        code: {
+          language: 'sql',
+          title: 'Customer dimension',
+          source: `CREATE TABLE dim_customer (
+  customer_sk BIGINT,
+  customer_id VARCHAR(32),
+  name        VARCHAR(64),
+  segment     VARCHAR(32)
+);`,
+        },
+      },
+      {
+        id: 'star',
+        title: 'Join on the surrogate and keep the grain',
+        body: 'customer_sk points at one customer row. The join must not multiply fact rows, or the revenue sum lies.',
+        progress: 0.75,
+        code: {
+          language: 'sql',
+          title: 'Sum amount at the fact grain',
+          source: `SELECT c.segment, SUM(f.amount) AS revenue
+FROM fact_order_line AS f
+JOIN dim_customer AS c
+  ON f.customer_sk = c.customer_sk
+GROUP BY c.segment;`,
+        },
+      },
+      {
+        id: 'trap',
+        title: 'A copied order attribute double-counts',
+        body: 'The $5 discount belongs to the order, and both lines carry it. SUM(discount) returns 10. Store it at order grain, or allocate it.',
+        progress: 1,
+        code: {
+          language: 'sql',
+          title: 'This sum is not the order discount',
+          source: `SELECT order_id, SUM(order_discount) AS discount
+FROM fact_order_line
+GROUP BY order_id;
+-- order 100 has two lines, so 5 + 5 = 10`,
         },
       },
     ],

@@ -1,0 +1,143 @@
+.star-visual {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+
+.grain-caption {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  color: var(--teal);
+}
+
+.grain-scroll {
+  overflow-x: auto;
+}
+
+.grain-table {
+  min-width: 28rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.grain-row {
+  display: grid;
+  grid-template-columns: 0.8fr 0.55fr 0.7fr 0.7fr 0.55fr 0.6fr 0.6fr;
+  gap: 0.35rem;
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid rgba(183, 199, 207, 0.55);
+  font-variant-numeric: tabular-nums;
+}
+
+.grain-row:last-child {
+  border-bottom: 0;
+}
+
+.grain-row.head {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+  background: rgba(15, 61, 62, 0.05);
+}
+
+.cell {
+  border-radius: 6px;
+  padding: 0.05rem 0.2rem;
+  transition: background 0.4s var(--ease), opacity 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+
+.phase-1 .cell.measure {
+  background: rgba(47, 143, 157, 0.18);
+  font-weight: 700;
+}
+
+.phase-1 .cell.attr,
+.phase-1 .cell.trap {
+  opacity: 0.4;
+}
+
+.phase-2 .cell.attr {
+  background: rgba(201, 123, 58, 0.16);
+  font-weight: 700;
+}
+
+.phase-2 .cell.measure,
+.phase-2 .cell.trap {
+  opacity: 0.45;
+}
+
+.dim-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+}
+
+.dim-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.7rem 0.8rem;
+  background: rgba(255, 255, 255, 0.55);
+  opacity: 0.38;
+  transform: translateY(6px);
+  transition: opacity 0.45s var(--ease), transform 0.45s var(--ease), border-color 0.35s, box-shadow 0.35s;
+}
+
+.dim-card h3 {
+  font-size: 0.92rem;
+  color: var(--teal);
+  margin-bottom: 0.35rem;
+}
+
+.dim-card p {
+  font-size: 0.88rem;
+}
+
+.phase-2 .dim-card,
+.phase-3 .dim-card,
+.phase-4 .dim-card {
+  opacity: 1;
+  transform: none;
+}
+
+.phase-3 .cell.key,
+.phase-3 .dim-card.customer {
+  box-shadow: inset 0 0 0 2px var(--copper);
+}
+
+.phase-4 .cell.trap {
+  background: rgba(168, 74, 59, 0.16);
+  color: var(--danger-soft);
+  font-weight: 700;
+  opacity: 1;
+}
+
+.grain-trap {
+  border-left: 3px solid var(--danger-soft);
+  padding: 0.35rem 0.7rem;
+  color: var(--danger-soft);
+  font-weight: 600;
+}
+
+.star-visual.playing.phase-0 .grain-caption,
+.star-visual.playing.phase-4 .cell.trap {
+  animation: grain-pulse 1.6s var(--ease) infinite;
+}
+
+@keyframes grain-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (max-width: 700px) {
+  .dim-row {
+    grid-template-columns: 1fr;
+  }
+}
