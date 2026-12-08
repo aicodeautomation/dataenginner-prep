@@ -8,7 +8,8 @@ import { StoryCard } from '../components/lesson/StoryCard'
 import { TopicRail } from '../components/TopicRail'
 import { readingDwellMs, useStepPlayer } from '../hooks/useStepPlayer'
 import { flowTitle } from '../lessons/flowTitles'
-import { getLesson } from '../lessons/registry'
+import { LEGACY_LESSON_IDS, getLesson, nextLessonInTrack } from '../lessons/registry'
+import { LEVEL_LABEL } from '../lessons/roadmap'
 import type { LessonModule, LessonStep } from '../lessons/types'
 import './LessonPage.css'
 
@@ -16,6 +17,10 @@ export function LessonPage() {
   const { id = '', step } = useParams()
   const lesson = getLesson(id)
 
+  const legacy = LEGACY_LESSON_IDS[id]
+  if (!lesson && legacy) {
+    return <Navigate to={`/lessons/${legacy}`} replace />
+  }
   if (!lesson) {
     return <Navigate to="/lessons" replace />
   }
@@ -55,11 +60,14 @@ function LessonPlayer({ lesson, stepIndex }: { lesson: LessonModule; stepIndex: 
     (index: number) => readingDwellMs(`${steps[index]?.body ?? ''} ${steps[index]?.callout?.text ?? ''}`),
     [steps],
   )
-  const player = useStepPlayer({ stepCount: steps.length, stepIndex, goTo, dwellMs })
+  const holds = useCallback((index: number) => Boolean(steps[index]?.quiz?.length), [steps])
+  const player = useStepPlayer({ stepCount: steps.length, stepIndex, goTo, dwellMs, holds })
 
   const step = steps[stepIndex]
   const visualStep = steps[player.visualIndex]
   const Visual = lesson.Visual
+  const nextLesson = nextLessonInTrack(lesson)
+  const prereqs = (lesson.prereqs ?? []).map((pid) => getLesson(pid)).filter((item) => item !== undefined)
 
   // Keep the last code the lesson showed, dimmed, so the side panel does not jump.
   const codeShown = lastCodeUpTo(steps, stepIndex)
@@ -102,11 +110,23 @@ function LessonPlayer({ lesson, stepIndex }: { lesson: LessonModule; stepIndex: 
         <div className="lesson-title-row">
           <h1>{lesson.title}</h1>
           <ul className="lesson-meta">
+            <li className={`level level-${lesson.level}`}>{LEVEL_LABEL[lesson.level]}</li>
             <li>{lesson.durationMin} min</li>
             <li>{steps.length} steps</li>
           </ul>
         </div>
         <p className="summary">{lesson.summary}</p>
+        {prereqs.length ? (
+          <p className="lesson-prereqs">
+            Builds on{' '}
+            {prereqs.map((item, i) => (
+              <span key={item.id}>
+                {i > 0 ? ', ' : null}
+                <Link to={`/lessons/${item.id}`}>{item.title}</Link>
+              </span>
+            ))}
+          </p>
+        ) : null}
       </header>
 
       <div className="lesson-shell">
@@ -129,7 +149,7 @@ function LessonPlayer({ lesson, stepIndex }: { lesson: LessonModule; stepIndex: 
                   key={player.replayKey}
                   stepIndex={player.visualIndex}
                   playing={player.playing}
-                  stepId={visualStep?.id}
+                  stepId={visualStep?.scene ?? visualStep?.id}
                   flowId={visualStep?.flowId}
                 />
               </div>
@@ -156,6 +176,7 @@ function LessonPlayer({ lesson, stepIndex }: { lesson: LessonModule; stepIndex: 
                 onNext={player.next}
                 onToggle={player.toggle}
                 onReplay={player.replay}
+                nextLesson={nextLesson}
               />
             </section>
             {codeShown ? (

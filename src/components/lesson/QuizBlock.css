@@ -1,0 +1,123 @@
+.quiz {
+  display: grid;
+  gap: 1rem;
+}
+
+.quiz-q {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.8rem 0.9rem 0.9rem;
+  margin: 0;
+  background: rgba(255, 255, 255, 0.6);
+  display: grid;
+  gap: 0.6rem;
+}
+
+.quiz-q legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.quiz-num {
+  display: inline-grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-right: 0.45rem;
+  border-radius: 999px;
+  background: var(--teal);
+  color: #fff;
+  font-size: 0.75rem;
+  vertical-align: 0.1em;
+}
+
+.quiz-choices {
+  display: grid;
+  gap: 0.4rem;
+  clear: both;
+}
+
+.quiz-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  font-size: 0.96rem;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.5rem 0.7rem;
+  cursor: pointer;
+  transition:
+    border-color 0.2s var(--ease),
+    background 0.2s var(--ease);
+}
+
+.quiz-choice:hover:not(:disabled) {
+  border-color: var(--teal-mid);
+  background: rgba(26, 106, 108, 0.05);
+}
+
+.quiz-choice:disabled {
+  cursor: default;
+}
+
+.quiz-letter {
+  flex: none;
+  font-weight: 700;
+  font-size: 0.78rem;
+  color: var(--teal-mid);
+  width: 1.3rem;
+  height: 1.3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  border: 1px solid currentColor;
+  margin-top: 0.08rem;
+}
+
+.quiz-choice.is-answer {
+  border-color: var(--teal-mid);
+  background: rgba(26, 106, 108, 0.1);
+}
+
+.quiz-choice.is-wrong {
+  border-color: var(--danger-soft);
+  background: rgba(168, 74, 59, 0.08);
+}
+
+.quiz-choice.is-wrong .quiz-letter {
+  color: var(--danger-soft);
+}
+
+.quiz-choice.is-other {
+  opacity: 0.55;
+}
+
+.quiz-feedback {
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+  border-left: 3px solid var(--teal-mid);
+  padding: 0.2rem 0 0.2rem 0.7rem;
+}
+
+.quiz-feedback.is-wrong {
+  border-left-color: var(--danger-soft);
+}
+
+.quiz-feedback strong {
+  color: var(--ink);
+}
+
+.quiz-hint {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
