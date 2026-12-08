@@ -1,6 +1,7 @@
 import { CdcMergeVisual } from '../cdc-merge/CdcMergeVisual'
 import { MedallionVisual } from '../medallion-flow/Visual'
 import type { LessonMetric, LessonModule } from '../types'
+import { pipelineCoreLessons as core } from './pipelinesCore'
 
 const CDC_METRICS: LessonMetric[] = [
   { id: 'events', label: 'Events applied' },
@@ -536,4 +537,15 @@ if bad.count() > 0:
   ],
 }
 
-export const pipelineLessons: LessonModule[] = [medallion, qualityGate, cdcBasics, cdcMerge]
+export const pipelineLessons: LessonModule[] = [
+  core.etlElt,
+  core.incremental,
+  core.idempotency,
+  core.orchestration,
+  medallion,
+  qualityGate,
+  core.backfills,
+  core.dbt,
+  cdcBasics,
+  cdcMerge,
+]
