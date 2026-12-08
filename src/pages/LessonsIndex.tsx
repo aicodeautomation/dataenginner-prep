@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { lessons } from '../lessons/registry'
-import { LEVEL_LABEL, plannedLessons } from '../lessons/roadmap'
+import { LATER_TRACKS, LEVEL_LABEL, plannedLessons } from '../lessons/roadmap'
 import { topicGroups } from '../lessons/topicGroups'
 import { buildTopicNav } from '../lessons/topicNav'
 import type { TopicGroupId } from '../lessons/types'
@@ -103,10 +103,13 @@ export function LessonsIndex() {
           )}
           {group.planned.length ? (
             <div className="planned">
-              <p className="planned-label">{group.lessons.length ? 'Coming next' : 'Coming soon'}</p>
+              <p className="planned-label">
+                {LATER_TRACKS.includes(group.id) ? 'Later' : group.lessons.length ? 'Coming next' : 'Coming soon'}
+              </p>
               <ul className="planned-list">
                 {group.planned.map((item) => (
                   <li key={item.title}>
+                    <span className={`planned-priority priority-${item.priority}`}>{item.priority}</span>
                     {item.title}
                     <span className={`planned-level level-${item.level}`}>{LEVEL_LABEL[item.level]}</span>
                   </li>

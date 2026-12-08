@@ -95,6 +95,21 @@
   padding: 0.25rem 0.7rem;
 }
 
+.planned-priority {
+  font-size: 0.68rem;
+  font-weight: 700;
+  border-radius: 4px;
+  padding: 0 0.3rem;
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+}
+
+.planned-priority.priority-P0 {
+  color: #fff;
+  background: var(--teal);
+  border-color: var(--teal);
+}
+
 .planned-level {
   font-size: 0.7rem;
   font-weight: 700;

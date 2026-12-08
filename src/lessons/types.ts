@@ -140,4 +140,6 @@ export type LessonModule = {
 export type PlannedLesson = {
   title: string
   level: LessonLevel
+  /** How often it comes up in interviews: P0 most loops, P1 common, P2 a differentiator. */
+  priority: 'P0' | 'P1' | 'P2'
 }
