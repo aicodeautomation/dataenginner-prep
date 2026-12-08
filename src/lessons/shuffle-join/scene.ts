@@ -164,6 +164,19 @@ const SPECS: Record<string, StepSpec> = {
     ],
     notes: [{ id: 'n', x: 79, y: 1.6, text: '3 pairs, joined locally' }],
   },
+  plan: {
+    boxes: { e0: 'muted', e1: 'muted', r0: 'accent', r1: 'accent' },
+    tokens: { ...AT_REDUCERS, c42x: { box: 'r1', col: 1, row: 1 } },
+    links: SHUFFLE_LINKS.map((link) => ({ ...link, label: link.id === 'l11' ? 'Exchange' : undefined })),
+    bars: {
+      title: 'What explain() shows',
+      items: [
+        { label: 'Exchange: orders side', value: 3, display: '3 rows moved', tone: 'danger' },
+        { label: 'Exchange: customers side', value: 2, display: '2 rows moved', tone: 'danger' },
+        { label: 'SortMergeJoin', value: 3, display: '3 pairs', tone: 'accent' },
+      ],
+    },
+  },
   small: {
     boxes: { e0: 'default', e1: 'default', drv: 'accent' },
     tokens: BROADCAST_HOME,
@@ -260,3 +273,4 @@ export function shuffleFrame(stepId: string | undefined): SceneFrame {
     legend: LEGEND,
   }
 }
+export const SCENE_IDS = Object.keys(SPECS)

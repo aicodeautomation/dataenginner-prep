@@ -56,6 +56,28 @@ const SPECS: Record<string, FrameSpec> = {
     tokens: { ...events(1), v101: { x: vx, y: vy(0), tag: CURRENT } },
     links: [{ id: 'l', from: [33, ey(0)], to: [41, vy(0)], style: 'flow' }],
   },
+  lake: {
+    boxes: { log: { tone: 'accent', label: 'silver.customers', sub: 'change feed' }, dim: { label: 'gold job', sub: 'reads changed rows only' } },
+    tokens: {
+      e1: { x: ex, y: ey(0), label: 'insert · 9 · basic' },
+      e2: { x: ex, y: ey(1), label: 'update · 9 · pro' },
+      e3: { x: ex, y: ey(2), label: 'update · 9 · EU' },
+      v103: { x: vx, y: vy(0), tag: CURRENT, label: 'customer 9 · pro · EU' },
+    },
+    links: [{ id: 'l', from: [33, ey(1)], to: [41, vy(0)], style: 'flow', label: '3 changes' }],
+    notes: [{ id: 'n', x: 69, y: 40, text: 'no full-table diff needed', tone: 'accent' }],
+  },
+  dedupe: {
+    boxes: { log: { tone: 'accent', label: 'Batch', sub: 'two events for customer 9' }, dim: {} },
+    tokens: {
+      e1: { x: ex, y: ey(0), dim: true, tag: '✓' },
+      e2: { x: ex, y: ey(1), dim: true, tag: 'older lsn' },
+      e3: { x: ex, y: ey(2), tag: 'keep' },
+      v101: { x: vx, y: vy(0), hue: 'neutral', tag: CLOSED, label: 'sk 101 · basic · US · 01-01 → 03-12' },
+      v102: { x: vx, y: vy(1), tag: CURRENT },
+    },
+    notes: [{ id: 'n', x: 18, y: 49, text: 'latest per key by lsn', tone: 'accent' }],
+  },
   type1: {
     boxes: { log: {}, dim: { tone: 'danger', sub: 'SCD Type 1' } },
     tokens: {
@@ -92,3 +114,4 @@ export function cdcFrame(stepId: string | undefined): SceneFrame {
   const spec = SPECS[stepId ?? 'listen'] ?? SPECS.listen
   return buildFrame(BOXES, tokens, spec, LEGEND)
 }
+export const SCENE_IDS = Object.keys(SPECS)

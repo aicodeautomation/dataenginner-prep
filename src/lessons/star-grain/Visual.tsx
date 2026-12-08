@@ -441,3 +441,5 @@ export function StarGrainVisual({ stepIndex, stepId, playing }: LessonVisualProp
     </div>
   )
 }
+
+StarGrainVisual.scenes = SCENES.map((scene) => scene.id)

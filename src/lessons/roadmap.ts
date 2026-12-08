@@ -7,17 +7,6 @@ import type { PlannedLesson, TopicGroupId } from './types'
  */
 export const plannedLessons: Record<TopicGroupId, PlannedLesson[]> = {
   sql: [
-    { title: 'How a query runs: the logical order', level: 'basics', priority: 'P0' },
-    { title: 'WHERE versus HAVING', level: 'basics', priority: 'P0' },
-    { title: 'NULL logic: COUNT(*) versus COUNT(col), the NOT IN trap', level: 'basics', priority: 'P0' },
-    { title: 'Join types: inner, left, full, semi, anti', level: 'basics', priority: 'P0' },
-    { title: 'Joins and row counts: fan-out', level: 'basics', priority: 'P0' },
-    { title: 'Conditional aggregation and pivots with CASE', level: 'mechanics', priority: 'P0' },
-    { title: 'Top N per group', level: 'mechanics', priority: 'P0' },
-    { title: 'Latest row per key: dedupe with QUALIFY', level: 'mechanics', priority: 'P0' },
-    { title: 'LAG and LEAD: change since the previous row', level: 'mechanics', priority: 'P0' },
-    { title: 'Running totals and moving averages: ROWS versus RANGE', level: 'mechanics', priority: 'P0' },
-    { title: 'Gaps and islands: consecutive streaks', level: 'mechanics', priority: 'P0' },
     { title: 'Set operations: UNION versus UNION ALL, EXCEPT', level: 'basics', priority: 'P1' },
     { title: 'CTEs and recursive CTEs for hierarchies', level: 'mechanics', priority: 'P1' },
     { title: 'Date spines: filling missing days', level: 'mechanics', priority: 'P1' },

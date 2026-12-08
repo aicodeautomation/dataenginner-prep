@@ -109,6 +109,31 @@ const SPECS: Record<string, FrameSpec> = {
       { id: 'i', x: 50, y: 43, text: 'Tasks 1 and 3 sit idle' },
     ],
   },
+  ui: {
+    boxes: {
+      t0: { tone: 'danger', meter: 1 },
+      t1: { tone: 'muted', meter: 0 },
+      t2: { meter: 0.25 },
+      t3: { tone: 'muted', meter: 0 },
+      dim: { tone: 'muted' },
+    },
+    tokens: {
+      dA: { x: lx(0), y: ly(0) },
+      a1: { x: lx(0), y: ly(1), tag: 'T0' },
+      a2: { x: lx(0), y: ly(2), tag: 'T0' },
+      a3: { x: lx(0), y: ly(3), tag: 'T0' },
+      a4: { x: lx(0), y: ly(4), tag: 'T0' },
+      dB: { x: lx(2), y: ly(0) },
+      b1: { x: lx(2), y: ly(1), tag: 'T2' },
+    },
+    bars: {
+      title: 'Spark UI: task duration in this stage',
+      items: [
+        { label: 'max (task 0)', value: 60, display: '60 min', tone: 'danger' },
+        { label: 'median', value: 1, display: '1 min', tone: 'muted' },
+      ],
+    },
+  },
   aqe: {
     boxes: {
       t0: { tone: 'accent', label: 'A part 1', meter: 0.25 },
@@ -137,6 +162,35 @@ const SPECS: Record<string, FrameSpec> = {
       [lx(2), ly(2.5)],
     ],
     notes: [{ id: 'n', x: 40, y: 43, text: 'AQE splits A at runtime; only A’s dim row is copied', tone: 'accent' }],
+  },
+  'aqe-rule': {
+    boxes: {
+      t0: { tone: 'accent', label: 'A part 1', meter: 0.25 },
+      t1: { tone: 'accent', label: 'A part 2', meter: 0.25 },
+      t2: { tone: 'accent', label: 'A part 3', meter: 0.5 },
+      t3: { tone: 'accent', label: 'A part 4', meter: 0.25 },
+      dim: { tone: 'muted' },
+    },
+    tokens: {
+      a1: { x: lx(0), y: ly(1), tag: 'split' },
+      a2: { x: lx(1), y: ly(1), tag: 'split' },
+      a3: { x: lx(2), y: ly(1), tag: 'split' },
+      a4: { x: lx(3), y: ly(1), tag: 'split' },
+      b1: { x: lx(2), y: ly(3) },
+      dA0: { x: lx(0), y: ly(0), label: 'A' },
+      dA1: { x: lx(1), y: ly(0), label: 'A' },
+      dA2: { x: lx(2), y: ly(0), label: 'A' },
+      dA3: { x: lx(3), y: ly(0), label: 'A' },
+      dB: { x: lx(2), y: ly(2) },
+    },
+    bars: {
+      title: 'Partition A is skewed only if it beats both bars',
+      items: [
+        { label: 'partition A', value: 800, display: '800 MB', tone: 'danger' },
+        { label: '5 × median', value: 200, display: '200 MB', tone: 'muted' },
+        { label: 'threshold', value: 256, display: '256 MB', tone: 'muted' },
+      ],
+    },
   },
   salt: {
     boxes: {
@@ -183,3 +237,4 @@ export function skewFrame(stepId: string | undefined): SceneFrame {
   const spec = SPECS[stepId ?? 'hot'] ?? SPECS.hot
   return buildFrame(BOXES, tokens, spec, LEGEND)
 }
+export const SCENE_IDS = Object.keys(SPECS)

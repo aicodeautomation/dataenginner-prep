@@ -102,7 +102,7 @@ const shuffle: LessonModule = {
       id: 'deeper',
       short: 'In the plan',
       kind: 'technique',
-      scene: 'reduce',
+      scene: 'plan',
       metrics: { orders: 3, cust: 2, pairs: 3, scale: 1000010000 },
       callout: {
         kind: 'notice',
@@ -344,7 +344,7 @@ const skew: LessonModule = {
       id: 'deeper',
       short: 'Confirm it',
       kind: 'technique',
-      scene: 'pile',
+      scene: 'ui',
       metrics: { max: 4, idle: 2, dim: 2, scale: 800000000 },
       callout: {
         kind: 'key',
@@ -461,7 +461,7 @@ const aqe: LessonModule = {
       id: 'deeper',
       short: 'Settings',
       kind: 'technique',
-      scene: 'aqe',
+      scene: 'aqe-rule',
       metrics: { max: 2, idle: 0, dim: 5, scale: 200000000 },
       callout: {
         kind: 'pitfall',

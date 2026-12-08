@@ -185,3 +185,5 @@ export function SqlWindowsVisual({ stepIndex, stepId, playing }: LessonVisualPro
     </div>
   )
 }
+
+SqlWindowsVisual.scenes = SCENES.map((scene) => scene.id)

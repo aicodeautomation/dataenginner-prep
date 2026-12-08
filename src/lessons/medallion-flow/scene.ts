@@ -81,6 +81,23 @@ const SPECS: Record<string, FrameSpec> = {
     tokens: { ...gated, ...rules('danger') },
     notes: [{ id: 'n', x: 83, y: 49, text: 'held, not deleted', tone: 'danger' }],
   },
+  audit: {
+    boxes: {
+      bronze: { tone: 'muted' },
+      silver: { label: 'Write', sub: 'staging branch' },
+      gate: { tone: 'accent', label: 'Audit' },
+      gold: { tone: 'accent', label: 'Publish', sub: 'only if tests pass' },
+      quar: { tone: 'danger' },
+    },
+    tokens: {
+      ...gated,
+      ...rules('a'),
+      r1: { x: col(GATE), y: row(GATE, 0), hue: 'a', label: 'not_null' },
+      r2: { x: col(GATE), y: row(GATE, 1), hue: 'a', label: 'range' },
+      g: { x: col(GOLD), y: row(GOLD, 0) },
+    },
+    notes: [{ id: 'n', x: 41, y: 49, text: 'write → audit → publish', tone: 'accent' }],
+  },
   gold: {
     boxes: { bronze: {}, silver: {}, gate: { tone: 'accent' }, gold: { tone: 'accent' }, quar: { tone: 'danger' } },
     tokens: { ...gated, ...rules('a'), g: { x: col(GOLD), y: row(GOLD, 0), order: 1 } },
@@ -92,3 +109,4 @@ export function medallionFrame(stepId: string | undefined): SceneFrame {
   const spec = SPECS[stepId ?? 'bronze'] ?? SPECS.bronze
   return buildFrame(BOXES, tokens, spec, LEGEND)
 }
+export const SCENE_IDS = Object.keys(SPECS)
