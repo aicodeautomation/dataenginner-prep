@@ -1,20 +1,33 @@
 import type { FC } from 'react'
 
 export type LessonId =
-  | 'sql-windows'
-  | 'shuffle-join'
-  | 'cdc-merge'
-  | 'star-grain'
-  | 'medallion-flow'
-  | 'skew-salt'
+  | 'sql-window-vs-groupby'
+  | 'sql-ranking-ties'
+  | 'model-grain'
+  | 'model-star'
+  | 'model-double-count'
+  | 'model-scd-types'
+  | 'cdc-basics'
+  | 'cdc-apply-merge'
+  | 'medallion-layers'
+  | 'quality-gate'
+  | 'spark-shuffle'
+  | 'spark-broadcast'
+  | 'spark-skew'
+  | 'spark-aqe'
+  | 'spark-salting'
+
+/** Where a lesson sits on its track's ladder. */
+export type LessonLevel = 'basics' | 'mechanics' | 'optimize' | 'new'
 
 export type TopicGroupId =
   | 'sql'
   | 'modeling'
   | 'pipelines'
   | 'spark'
-  | 'warehousing'
+  | 'storage'
   | 'streaming'
+  | 'ai'
   | 'system-design'
   | 'behavioral'
 
@@ -33,7 +46,25 @@ export type StepCode = {
 }
 
 /** What role a step plays in the story. Shown as a tag above the title. */
-export type StepKind = 'problem' | 'concept' | 'technique' | 'pitfall' | 'result' | 'interview'
+export type StepKind =
+  | 'recall'
+  | 'problem'
+  | 'concept'
+  | 'technique'
+  | 'pitfall'
+  | 'result'
+  | 'interview'
+  | 'check'
+
+/** A question the learner answers before the explanation is shown. */
+export type QuizItem = {
+  prompt: string
+  choices: string[]
+  /** Index into choices. */
+  answer: number
+  /** Shown once the learner picks, right or wrong. */
+  explain: string
+}
 
 export type CalloutKind = 'key' | 'notice' | 'pitfall' | 'interview'
 
@@ -66,6 +97,13 @@ export type LessonStep = {
   progress: number
   code?: StepCode
   flowId?: string
+  /**
+   * The scene frame the visual draws for this step. Defaults to the step id.
+   * Lets several small lessons share one animated scene.
+   */
+  scene?: string
+  /** Retrieval practice: a recall step has one question, a check step has one or two. */
+  quiz?: QuizItem[]
 }
 
 export type LearnItem = {
@@ -86,6 +124,9 @@ export type LessonModule = {
   title: string
   summary: string
   topicGroupId: TopicGroupId
+  level: LessonLevel
+  /** Lessons this one builds on. Its recall step asks about one of them. */
+  prereqs?: LessonId[]
   eyebrow: string
   durationMin: number
   accent: string
@@ -93,4 +134,10 @@ export type LessonModule = {
   metrics?: LessonMetric[]
   learn?: LearnItem[]
   Visual: FC<LessonVisualProps>
+}
+
+/** A lesson on the topic map that is not built yet. */
+export type PlannedLesson = {
+  title: string
+  level: LessonLevel
 }

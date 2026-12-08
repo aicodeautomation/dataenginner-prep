@@ -109,6 +109,35 @@ const SPECS: Record<string, FrameSpec> = {
       { id: 'i', x: 50, y: 43, text: 'Tasks 1 and 3 sit idle' },
     ],
   },
+  aqe: {
+    boxes: {
+      t0: { tone: 'accent', label: 'A part 1', meter: 0.25 },
+      t1: { tone: 'accent', label: 'A part 2', meter: 0.25 },
+      t2: { tone: 'accent', label: 'A part 3', meter: 0.5 },
+      t3: { tone: 'accent', label: 'A part 4', meter: 0.25 },
+      dim: { tone: 'muted' },
+    },
+    tokens: {
+      a1: { x: lx(0), y: ly(1), tag: 'split', order: 0 },
+      a2: { x: lx(1), y: ly(1), tag: 'split', order: 1 },
+      a3: { x: lx(2), y: ly(1), tag: 'split', order: 2 },
+      a4: { x: lx(3), y: ly(1), tag: 'split', order: 3 },
+      b1: { x: lx(2), y: ly(3), order: 4 },
+      dA0: { x: lx(0), y: ly(0), label: 'A', order: 0 },
+      dA1: { x: lx(1), y: ly(0), label: 'A', order: 1 },
+      dA2: { x: lx(2), y: ly(0), label: 'A', order: 2 },
+      dA3: { x: lx(3), y: ly(0), label: 'A', order: 3 },
+      dB: { x: lx(2), y: ly(2), order: 4 },
+    },
+    joins: [
+      [lx(0), ly(0.5)],
+      [lx(1), ly(0.5)],
+      [lx(2), ly(0.5)],
+      [lx(3), ly(0.5)],
+      [lx(2), ly(2.5)],
+    ],
+    notes: [{ id: 'n', x: 40, y: 43, text: 'AQE splits A at runtime; only A’s dim row is copied', tone: 'accent' }],
+  },
   salt: {
     boxes: {
       t0: { meter: 0.25 },

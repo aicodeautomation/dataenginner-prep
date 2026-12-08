@@ -56,6 +56,15 @@ const SPECS: Record<string, FrameSpec> = {
     tokens: { ...events(1), v101: { x: vx, y: vy(0), tag: CURRENT } },
     links: [{ id: 'l', from: [33, ey(0)], to: [41, vy(0)], style: 'flow' }],
   },
+  type1: {
+    boxes: { log: {}, dim: { tone: 'danger', sub: 'SCD Type 1' } },
+    tokens: {
+      ...events(2),
+      v101: { x: vx, y: vy(0), tag: 'overwritten', label: 'sk 101 · pro · US · 01-01 → ∞' },
+    },
+    links: [{ id: 'l', from: [33, ey(1)], to: [41, vy(0)], style: 'flow' }],
+    notes: [{ id: 'n', x: 69, y: 40, text: 'basic is gone: March facts now read pro', tone: 'danger' }],
+  },
   'update-plan': {
     boxes: { log: {}, dim: { tone: 'accent' } },
     tokens: {

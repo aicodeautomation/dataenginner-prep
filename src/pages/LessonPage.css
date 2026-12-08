@@ -69,6 +69,27 @@
   color: var(--ink-soft);
 }
 
+.lesson-meta .level {
+  color: var(--teal);
+  border-color: var(--teal-mid);
+}
+
+.lesson-meta .level-new {
+  color: #9a5520;
+  border-color: var(--copper);
+}
+
+.lesson-prereqs {
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.lesson-prereqs a {
+  color: var(--teal-mid);
+  font-weight: 700;
+}
+
 .lesson-top .summary {
   color: var(--ink-soft);
   max-width: 48rem;

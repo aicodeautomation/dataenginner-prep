@@ -1,10 +1,12 @@
-import type { LessonId, LessonModule, TopicGroup, TopicGroupId } from './types'
+import type { LessonId, LessonLevel, LessonModule, PlannedLesson, TopicGroup, TopicGroupId } from './types'
 
 export type TopicNavLesson = {
   id: LessonId
   title: string
   summary: string
   eyebrow: string
+  level: LessonLevel
+  durationMin: number
 }
 
 export type TopicNavGroup = {
@@ -12,11 +14,13 @@ export type TopicNavGroup = {
   title: string
   blurb: string
   lessons: TopicNavLesson[]
+  planned: PlannedLesson[]
 }
 
 export function buildTopicNav(
   groups: TopicGroup[],
   lessonModules: LessonModule[],
+  planned: Partial<Record<TopicGroupId, PlannedLesson[]>> = {},
 ): TopicNavGroup[] {
   return groups.map((group) => ({
     id: group.id,
@@ -29,6 +33,9 @@ export function buildTopicNav(
         title: lesson.title,
         summary: lesson.summary,
         eyebrow: lesson.eyebrow,
+        level: lesson.level,
+        durationMin: lesson.durationMin,
       })),
+    planned: planned[group.id] ?? [],
   }))
 }

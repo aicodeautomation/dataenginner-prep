@@ -62,9 +62,48 @@
 }
 
 .topic-section .blurb,
-.coming-soon {
+.planned {
+  margin-top: 0.9rem;
+}
+
+.planned-label {
+  margin: 0 0 0.4rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--ink-soft);
-  max-width: 36rem;
+}
+
+.planned-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.planned-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  border: 1px dashed var(--line);
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+}
+
+.planned-level {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--teal-mid);
+}
+
+.planned-level.level-new,
+.lessons-index .pill.level-new {
+  color: #9a5520;
 }
 
 .lesson-list {

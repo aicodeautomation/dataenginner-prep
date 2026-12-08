@@ -1,12 +1,13 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { lessons } from '../lessons/registry'
+import { plannedLessons } from '../lessons/roadmap'
 import { topicGroups } from '../lessons/topicGroups'
 import { buildTopicNav, type TopicNavGroup } from '../lessons/topicNav'
 import type { LessonId, TopicGroupId } from '../lessons/types'
 import './TopicRail.css'
 
-const topicNav = buildTopicNav(topicGroups, lessons)
+const topicNav = buildTopicNav(topicGroups, lessons, plannedLessons)
 
 type TopicRailProps = {
   currentLessonId: LessonId
@@ -81,22 +82,24 @@ function RailTree({
               <span className="topic-rail-count">{group.lessons.length}</span>
             </button>
             {open ? (
-              group.lessons.length === 0 ? (
-                <p className="topic-rail-soon">Coming soon</p>
-              ) : (
-                <ul className="topic-rail-lessons">
-                  {group.lessons.map((lesson) => (
-                    <li key={lesson.id}>
-                      <Link
-                        to={`/lessons/${lesson.id}`}
-                        aria-current={lesson.id === currentLessonId ? 'page' : undefined}
-                      >
-                        {lesson.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )
+              <ul className="topic-rail-lessons">
+                {group.lessons.map((lesson) => (
+                  <li key={lesson.id}>
+                    <Link
+                      to={`/lessons/${lesson.id}`}
+                      aria-current={lesson.id === currentLessonId ? 'page' : undefined}
+                    >
+                      {lesson.title}
+                    </Link>
+                  </li>
+                ))}
+                {group.planned.map((item) => (
+                  <li key={item.title} className="topic-rail-soon">
+                    <span>{item.title}</span>
+                    <span className="visually-hidden"> (coming soon)</span>
+                  </li>
+                ))}
+              </ul>
             ) : null}
           </li>
         )

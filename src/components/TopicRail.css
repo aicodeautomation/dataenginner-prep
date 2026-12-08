@@ -106,10 +106,10 @@
   background: rgba(15, 61, 62, 0.08);
 }
 
-.topic-rail-soon {
-  margin: 0;
-  padding: 0.2rem 0.7rem 0.45rem;
+.topic-rail-lessons .topic-rail-soon {
+  padding: 0.3rem 0.4rem;
   color: var(--ink-soft);
+  opacity: 0.6;
   font-size: 0.88rem;
 }
 

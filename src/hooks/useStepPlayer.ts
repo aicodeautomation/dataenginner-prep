@@ -8,6 +8,8 @@ type Options = {
   goTo: (index: number) => void
   /** How long autoplay waits on a step, given its index. */
   dwellMs: (index: number) => number
+  /** Steps autoplay should stop on, such as a question the learner must answer. */
+  holds?: (index: number) => boolean
 }
 
 const REPLAY_GAP_MS = 450
@@ -21,7 +23,7 @@ const REPLAY_GAP_MS = 450
  * into the current one plays again. `replayKey` changes on replay of the first
  * step, where there is no previous state, so the visual can remount.
  */
-export function useStepPlayer({ stepCount, stepIndex, goTo, dwellMs }: Options) {
+export function useStepPlayer({ stepCount, stepIndex, goTo, dwellMs, holds }: Options) {
   const [playing, setPlaying] = useState(false)
   const [replay, setReplay] = useState<{ from: number; at: number } | null>(null)
   const [replayKey, setReplayKey] = useState(0)
@@ -30,8 +32,9 @@ export function useStepPlayer({ stepCount, stepIndex, goTo, dwellMs }: Options) 
   const last = stepCount - 1
   const atEnd = stepIndex >= last
 
-  // Autoplay stops by itself on the last step.
-  const autoplaying = playing && !atEnd
+  // Autoplay stops by itself on the last step, and waits on a question.
+  const held = holds?.(stepIndex) ?? false
+  const autoplaying = playing && !atEnd && !held
 
   useEffect(() => {
     if (!autoplaying) return
@@ -65,8 +68,9 @@ export function useStepPlayer({ stepCount, stepIndex, goTo, dwellMs }: Options) 
       return
     }
     if (atEnd) goTo(0)
+    else if (held) goTo(stepIndex + 1)
     setPlaying(true)
-  }, [atEnd, autoplaying, goTo])
+  }, [atEnd, autoplaying, goTo, held, stepIndex])
 
   const replayStep = useCallback(() => {
     window.clearTimeout(replayTimer.current)

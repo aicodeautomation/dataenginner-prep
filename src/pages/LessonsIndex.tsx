@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { lessons } from '../lessons/registry'
+import { LEVEL_LABEL, plannedLessons } from '../lessons/roadmap'
 import { topicGroups } from '../lessons/topicGroups'
 import { buildTopicNav } from '../lessons/topicNav'
 import type { TopicGroupId } from '../lessons/types'
 import './LessonsIndex.css'
 
-const topicNav = buildTopicNav(topicGroups, lessons)
+const topicNav = buildTopicNav(topicGroups, lessons, plannedLessons)
 
 function groupIdFromHash(): TopicGroupId | null {
   const fromHash = window.location.hash.replace(/^#group-/, '') as TopicGroupId
@@ -57,7 +58,10 @@ export function LessonsIndex() {
     <main className="lessons-index">
       <header>
         <h1>Lessons</h1>
-        <p>Step through the visuals. Pause when you want to explain the same idea out loud.</p>
+        <p>
+          One idea per lesson, about three minutes each. Every lesson opens with a recall question and a refresher,
+          then goes deeper. Tracks climb from basics to optimizations and what is new.
+        </p>
       </header>
       <nav className="topic-nav" aria-label="Topic groups">
         {topicNav.map((group) => (
@@ -81,9 +85,7 @@ export function LessonsIndex() {
             <h2 id={`group-${group.id}-title`}>{group.title}</h2>
             <p className="blurb">{group.blurb}</p>
           </header>
-          {group.lessons.length === 0 ? (
-            <p className="coming-soon">Coming soon</p>
-          ) : (
+          {group.lessons.length === 0 ? null : (
             <ul className="lesson-list">
               {group.lessons.map((lesson, index) => (
                 <li key={lesson.id}>
@@ -93,12 +95,25 @@ export function LessonsIndex() {
                       <strong>{lesson.title}</strong>
                       <span>{lesson.summary}</span>
                     </span>
-                    <span className="pill">{lesson.eyebrow}</span>
+                    <span className={`pill level-${lesson.level}`}>{LEVEL_LABEL[lesson.level]}</span>
                   </Link>
                 </li>
               ))}
             </ul>
           )}
+          {group.planned.length ? (
+            <div className="planned">
+              <p className="planned-label">{group.lessons.length ? 'Coming next' : 'Coming soon'}</p>
+              <ul className="planned-list">
+                {group.planned.map((item) => (
+                  <li key={item.title}>
+                    {item.title}
+                    <span className={`planned-level level-${item.level}`}>{LEVEL_LABEL[item.level]}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </section>
       ))}
     </main>

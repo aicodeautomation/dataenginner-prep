@@ -1,7 +1,11 @@
-import type { CalloutKind, LessonStep, StepKind } from '../../lessons/types'
+import { Link } from 'react-router-dom'
+import type { CalloutKind, LessonModule, LessonStep, StepKind } from '../../lessons/types'
+import { QuizBlock } from './QuizBlock'
 import './StoryCard.css'
 
 const KIND_LABEL: Record<StepKind, string> = {
+  recall: 'Recall',
+  check: 'Check yourself',
   problem: 'Problem',
   concept: 'Concept',
   technique: 'Technique',
@@ -27,6 +31,8 @@ type Props = {
   onNext: () => void
   onToggle: () => void
   onReplay: () => void
+  /** Shown on the last step so the learner can climb the track. */
+  nextLesson?: Pick<LessonModule, 'id' | 'title'>
 }
 
 /** The story beside the stage: tag, title, a short body, one callout, and the way forward. */
@@ -40,6 +46,7 @@ export function StoryCard({
   onNext,
   onToggle,
   onReplay,
+  nextLesson,
 }: Props) {
   const kind = step.kind ?? 'concept'
   return (
@@ -58,6 +65,7 @@ export function StoryCard({
             {para}
           </p>
         ))}
+        {step.quiz?.length ? <QuizBlock items={step.quiz} /> : null}
         {step.callout ? (
           <aside className={`story-callout callout-${step.callout.kind}`}>
             <span className="callout-label">{CALLOUT_LABEL[step.callout.kind]}</span>
@@ -70,16 +78,21 @@ export function StoryCard({
         <button type="button" className="story-back" onClick={onPrev} disabled={stepIndex === 0}>
           <span aria-hidden="true">←</span> Back
         </button>
-        <button type="button" className="story-next" onClick={onNext} disabled={!nextStep}>
-          {nextStep ? (
-            <>
-              <span className="story-next-label">Next: {nextStep.short ?? nextStep.title}</span>
-              <span aria-hidden="true">→</span>
-            </>
-          ) : (
-            'Lesson complete'
-          )}
-        </button>
+        {nextStep ? (
+          <button type="button" className="story-next" onClick={onNext}>
+            <span className="story-next-label">Next: {nextStep.short ?? nextStep.title}</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        ) : nextLesson ? (
+          <Link className="story-next" to={`/lessons/${nextLesson.id}`}>
+            <span className="story-next-label">Next lesson: {nextLesson.title}</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        ) : (
+          <button type="button" className="story-next" disabled>
+            Track complete
+          </button>
+        )}
       </div>
 
       <div className="story-tools">
