@@ -1,6 +1,7 @@
 import { CdcMergeVisual } from '../cdc-merge/CdcMergeVisual'
 import { StarGrainVisual } from '../star-grain/Visual'
 import type { LessonMetric, LessonModule } from '../types'
+import { modelingCoreLessons as core } from './modelingCore'
 
 const STAR_METRICS: LessonMetric[] = [
   { id: 'lines', label: 'Order lines' },
@@ -519,4 +520,14 @@ JOIN dim_customer d
   ],
 }
 
-export const modelingLessons: LessonModule[] = [grain, star, doubleCount, scdTypes]
+export const modelingLessons: LessonModule[] = [
+  core.oltpOlap,
+  grain,
+  star,
+  core.starSnowflake,
+  doubleCount,
+  core.factTypes,
+  core.surrogateKeys,
+  scdTypes,
+  core.pointInTime,
+]

@@ -21,11 +21,6 @@ export const plannedLessons: Record<TopicGroupId, PlannedLesson[]> = {
     { title: 'Approximate distinct counts: HyperLogLog', level: 'optimize', priority: 'P2' },
   ],
   modeling: [
-    { title: 'OLTP versus OLAP: normalized versus dimensional', level: 'basics', priority: 'P0' },
-    { title: 'Star versus snowflake schema', level: 'basics', priority: 'P0' },
-    { title: 'Fact types: transaction, periodic snapshot, accumulating snapshot', level: 'mechanics', priority: 'P0' },
-    { title: 'Surrogate versus natural keys', level: 'mechanics', priority: 'P0' },
-    { title: 'Point-in-time join to a Type 2 dimension', level: 'optimize', priority: 'P0' },
     { title: 'Normalization: 1NF to 3NF in one example', level: 'basics', priority: 'P1' },
     { title: 'SCD Types 0, 3, 4 and 6 at a glance', level: 'mechanics', priority: 'P1' },
     { title: 'Conformed dimensions and the bus matrix', level: 'mechanics', priority: 'P1' },
