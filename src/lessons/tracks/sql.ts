@@ -1,7 +1,46 @@
+import { row } from '../../components/table/build'
+import { tableVisual } from '../../components/table/tableVisual'
+import type { SceneTable, TableFrame } from '../../components/table/types'
 import { SqlWindowsVisual } from '../sql-windows/SqlWindowsVisual'
 import type { LessonModule } from '../types'
 import { sqlBasicLessons } from './sqlBasics'
 import { sqlPatternLessons as P } from './sqlPatterns'
+
+const WIN_ROWS = [
+  ['w1', 'West', 40, 150, '27%'],
+  ['w2', 'West', 55, 150, '37%'],
+  ['w3', 'West', 55, 150, '37%'],
+  ['e1', 'East', 30, 100, '30%'],
+  ['e2', 'East', 70, 100, '70%'],
+] as const
+
+const winOrders = (stage: 'rows' | 'banded' | 'total'): SceneTable => ({
+  id: 'orders',
+  title: 'orders',
+  columns: stage === 'total' ? ['id', 'region', 'amount', 'region_total', 'share'] : ['id', 'region', 'amount'],
+  rows: WIN_ROWS.map(([id, region, amount, total, share]) =>
+    row(id, stage === 'total' ? [id, region, amount, total, share] : [id, region, amount], {
+      group: stage === 'rows' ? undefined : region,
+      mark: stage === 'total' ? { 3: 'new', 4: 'new' } : undefined,
+    }),
+  ),
+  newCols: stage === 'total' ? [3, 4] : undefined,
+  groups: stage === 'rows' ? undefined : { West: 'PARTITION West', East: 'PARTITION East' },
+})
+
+const windowFrames: Record<string, TableFrame> = {
+  rows: { tables: [winOrders('rows')] },
+  grouped: {
+    tables: [
+      winOrders('rows'),
+      { id: 'g', title: 'GROUP BY region', columns: ['region', 'SUM(amount)'], rows: [row('w', ['West', 150], { state: 'new' }), row('e', ['East', 100], { state: 'new' })] },
+    ],
+    arrows: ['fold'],
+    note: { text: '5 rows in, 2 rows out' },
+  },
+  partition: { tables: [winOrders('banded')], note: { text: 'PARTITION BY region: 5 rows in, 5 rows out', tone: 'accent' } },
+  total: { tables: [winOrders('total')], note: { text: 'SUM(amount) OVER (PARTITION BY region) on every row', tone: 'accent' } },
+}
 
 const windowVsGroupBy: LessonModule = {
   id: 'sql-window-vs-groupby',
@@ -13,7 +52,7 @@ const windowVsGroupBy: LessonModule = {
   eyebrow: 'SQL',
   durationMin: 3,
   accent: '#2f8f9d',
-  Visual: SqlWindowsVisual,
+  Visual: tableVisual(windowFrames, 'Orders folded by GROUP BY, then kept and banded by PARTITION BY'),
   metrics: [
     { id: 'in', label: 'Rows in' },
     { id: 'out', label: 'Rows out' },
@@ -29,7 +68,7 @@ const windowVsGroupBy: LessonModule = {
       id: 'recall',
       short: 'Warm up',
       kind: 'recall',
-      scene: 'scan',
+      scene: 'rows',
       metrics: { in: 5, out: null, parts: null },
       title: 'Before we start',
       body: 'Five orders sit on the stage, three in West and two in East. Answer from memory before reading on.',
@@ -47,7 +86,7 @@ const windowVsGroupBy: LessonModule = {
       id: 'refresh',
       short: 'GROUP BY',
       kind: 'concept',
-      scene: 'scan',
+      scene: 'grouped',
       metrics: { in: 5, out: 2, parts: 2 },
       metricFocus: ['out'],
       callout: { kind: 'key', text: 'GROUP BY changes the grain of the result: one row per group. The order ids are gone.' },
@@ -85,7 +124,7 @@ GROUP BY region;`,
       id: 'deeper',
       short: 'Total per row',
       kind: 'technique',
-      scene: 'partition',
+      scene: 'total',
       metrics: { in: 5, out: 5, parts: 2 },
       callout: {
         kind: 'notice',
@@ -109,7 +148,7 @@ FROM orders;`,
       id: 'check',
       short: 'Check',
       kind: 'check',
-      scene: 'partition',
+      scene: 'total',
       metrics: { in: 5, out: 5, parts: 2 },
       callout: {
         kind: 'interview',

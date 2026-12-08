@@ -86,7 +86,7 @@ const cdcBasics: LessonModule = {
       id: 'deeper',
       short: 'Lake CDC',
       kind: 'technique',
-      scene: 'insert',
+      scene: 'lake',
       metrics: { events: 1, versions: 1, current: 1, closed: 0 },
       callout: {
         kind: 'notice',
@@ -230,7 +230,7 @@ FROM changes;`,
       id: 'deeper',
       short: 'Safe reruns',
       kind: 'pitfall',
-      scene: 'update-region',
+      scene: 'dedupe',
       metrics: { events: 3, versions: 3, current: 1, closed: 2 },
       callout: {
         kind: 'pitfall',
@@ -484,7 +484,7 @@ if bad.count() > 0:
       id: 'deeper',
       short: 'In practice',
       kind: 'technique',
-      scene: 'gold',
+      scene: 'audit',
       metrics: { in: 4, typed: 3, passed: 2, held: 1, rev: 60 },
       callout: {
         kind: 'notice',

@@ -55,6 +55,17 @@ const caseFrames: Record<string, TableFrame> = {
     ],
     arrows: ['SUM per column'],
   },
+  filter: {
+    tables: [
+      payRows(false),
+      { id: 'f', title: 'FILTER (WHERE …)', columns: ['region', 'paid', 'refunds'], rows: [
+        row('e', ['East', 100, 0], { state: 'new' }),
+        row('w', ['West', 50, 1], { state: 'new', mark: { 2: 'hl' } }),
+      ], newCols: [1, 2] },
+    ],
+    arrows: ['same pass'],
+    note: { text: 'refunds is a COUNT here, not a SUM', tone: 'accent' },
+  },
 }
 
 const caseQuery = `SELECT
@@ -142,7 +153,7 @@ const casePivot: LessonModule = {
       id: 'deeper',
       short: 'Shortcuts',
       kind: 'technique',
-      scene: 'pivot',
+      scene: 'filter',
       metrics: { rows: 2, cols: 3 },
       callout: {
         kind: 'pitfall',
@@ -234,6 +245,14 @@ const topFrames: Record<string, TableFrame> = {
   },
   ranked: { tables: [empTable('ranked')], note: { text: 'DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC)', tone: 'accent' } },
   kept: { tables: [empTable('kept')], note: { text: 'keep rk <= 2: bo and cy tie, both stay', tone: 'accent' } },
+  cte: {
+    tables: [
+      { ...empTable('ranked'), title: 'ranked (CTE)', newCols: undefined },
+      { id: 'out', title: 'WHERE rk <= 2', columns: ['dept', 'name', 'salary'], rows: EMP.filter((e) => e[4] <= 2).map(([k, dept, name, salary]) => row(k, [dept, name, salary], { state: 'new', group: dept })), groups: { Eng: 'Eng', Ops: 'Ops' } },
+    ],
+    arrows: ['outer query'],
+    note: { text: 'no QUALIFY? rank in a CTE, filter outside' },
+  },
 }
 
 const topN: LessonModule = {
@@ -320,7 +339,7 @@ QUALIFY DENSE_RANK() OVER (
       id: 'deeper',
       short: 'Top 1',
       kind: 'technique',
-      scene: 'kept',
+      scene: 'cte',
       metrics: { rows: 7, kept: 5 },
       callout: {
         kind: 'notice',
@@ -561,6 +580,39 @@ const lagFrames: Record<string, TableFrame> = {
   rows: { tables: [lagTable('rows')] },
   lag: { tables: [lagTable('lag')], note: { text: 'LAG(rev) looks one row back inside the store', tone: 'accent' } },
   delta: { tables: [lagTable('delta')], note: { text: 'change = rev - prev', tone: 'accent' } },
+  lead: {
+    tables: [
+      {
+        id: 'ev',
+        title: 'events (user 7)',
+        columns: ['time', 'next_time', 'gap'],
+        rows: [
+          row('1', ['10:00', '10:05', '5 min'], { mark: { 1: 'new', 2: 'new' } }),
+          row('2', ['10:05', '10:45', '40 min'], { mark: { 1: 'new', 2: 'hl' } }),
+          row('3', ['10:45', '10:50', '5 min'], { mark: { 1: 'new', 2: 'new' } }),
+          row('4', ['10:50', null, null], { state: 'hl', tag: 'last event' }),
+        ],
+        newCols: [1, 2],
+      },
+    ],
+    note: { text: 'LEAD looks one row forward: the last row gets NULL', tone: 'accent' },
+  },
+  gaps: {
+    tables: [
+      {
+        id: 'rev',
+        title: 'daily_revenue (store A)',
+        columns: ['day', 'rev', 'prev'],
+        rows: [
+          row('1', ['03-01', 100, null]),
+          row('m', ['03-02', '—', '—'], { state: 'drop', tag: 'missing' }),
+          row('3', ['03-03', 90, 100], { state: 'danger', tag: 'compares with 03-01', mark: { 2: 'danger' } }),
+        ],
+        newCols: [2],
+      },
+    ],
+    note: { text: 'LAG = previous row, not previous day', tone: 'danger' },
+  },
 }
 
 const lagLead: LessonModule = {
@@ -581,7 +633,8 @@ const lagLead: LessonModule = {
   learn: [
     { text: 'What LAG returns, and the first-row NULL', stepId: 'lag' },
     { text: 'Day-over-day change', stepId: 'delta' },
-    { text: 'LEAD, defaults, and missing days', stepId: 'deeper' },
+    { text: 'LEAD and the gap to the next event', stepId: 'lead' },
+    { text: 'Why missing days break LAG', stepId: 'gaps' },
   ],
   steps: [
     {
@@ -645,29 +698,42 @@ FROM daily_revenue;`, highlight: [2, 3, 4] },
 WINDOW w AS (PARTITION BY store ORDER BY day)` },
     },
     {
-      id: 'deeper',
-      short: 'LEAD, gaps',
+      id: 'lead',
+      short: 'LEAD',
       kind: 'technique',
-      scene: 'delta',
-      metrics: { rows: 5, nulls: 2 },
-      callout: {
-        kind: 'pitfall',
-        text: 'LAG means "previous row", not "previous day". If 03-02 is missing, 03-03 compares with 03-01. Join to a date spine first if days can be missing.',
-      },
-      title: 'LEAD looks forward; defaults fill the edge',
-      body: 'LEAD(event_time) gives the next event, which turns into time-to-next-event. LAG(rev, 1, 0) returns 0 instead of NULL on the first row; LAG(rev, 7) reaches back seven rows.',
-      progress: 0.85,
+      metrics: { rows: 4, nulls: 1 },
+      metricFocus: ['nulls'],
+      callout: { kind: 'notice', text: 'LAG(x, 1, 0) returns 0 instead of NULL at the edge. LAG(x, 7) reaches seven rows back.' },
+      title: 'LEAD looks one row forward',
+      body: 'For each event, LEAD(time) is the next event\'s time. Subtract and you get the gap until the next event. The 40-minute gap stands out, and the last event has no next row, so it gets NULL.',
+      progress: 0.78,
       code: { language: 'sql', title: 'Time until the next event', source: `SELECT user_id, event_time,
   LEAD(event_time) OVER (
     PARTITION BY user_id ORDER BY event_time
+  ) AS next_time,
+  LEAD(event_time) OVER (
+    PARTITION BY user_id ORDER BY event_time
   ) - event_time AS gap
-FROM events;` },
+FROM events;`, highlight: [2, 5] },
+    },
+    {
+      id: 'gaps',
+      short: 'Missing days',
+      kind: 'pitfall',
+      metrics: { rows: 2, nulls: 1 },
+      callout: {
+        kind: 'pitfall',
+        text: 'Join to a date spine (one row per calendar day) before LAG if days can be missing, or check that the previous row is really yesterday.',
+      },
+      title: 'LAG counts rows, not days',
+      body: 'Store A has no row for 03-02. LAG on 03-03 returns 03-01\'s revenue, so the "day-over-day" change is really two days. Nothing errors.',
+      progress: 0.9,
     },
     {
       id: 'check',
       short: 'Check',
       kind: 'check',
-      scene: 'delta',
+      scene: 'gaps',
       metrics: { rows: 5, nulls: 2 },
       callout: { kind: 'interview', text: '"LAG over the entity ordered by time gives the previous row; I check for missing dates, since LAG counts rows, not days."' },
       title: 'Check yourself',
@@ -738,6 +804,23 @@ const runFrames: Record<string, TableFrame> = {
   running: { tables: [salesTable('rows-frame')], note: { text: 'ROWS: each row adds itself to everything before it', tone: 'accent' } },
   range: { tables: [salesTable('range')], note: { text: 'default RANGE: both 03-02 rows see each other → 60, 60', tone: 'danger' } },
   moving: { tables: [salesTable('moving')], note: { text: 'ROWS BETWEEN 2 PRECEDING AND CURRENT ROW', tone: 'accent' } },
+  calendar: {
+    tables: [
+      {
+        id: 'c',
+        title: 'sales (days missing)',
+        columns: ['day', 'amount', 'ROWS 2 prec.', "RANGE '2 days'"],
+        rows: [
+          row('1', ['03-01', 10, 10, 10]),
+          row('2', ['03-02', 20, 15, 15]),
+          row('5', ['03-05', 30, 20, 30], { state: 'danger', mark: { 2: 'danger', 3: 'new' } }),
+          row('6', ['03-06', 40, 30, 35], { state: 'danger', mark: { 2: 'danger', 3: 'new' } }),
+        ],
+        newCols: [2, 3],
+      },
+    ],
+    note: { text: 'ROWS reaches back to 03-01 and 03-02; RANGE stays inside 3 days', tone: 'accent' },
+  },
 }
 
 const runningTotals: LessonModule = {
@@ -836,20 +919,20 @@ const runningTotals: LessonModule = {
       id: 'deeper',
       short: 'By time',
       kind: 'technique',
-      scene: 'moving',
+      scene: 'calendar',
       metrics: { rows: 4, total: null },
       callout: {
         kind: 'notice',
-        text: 'For a 7-day average on a table with missing days, ROWS 6 PRECEDING covers 7 rows, not 7 days. Use a RANGE with an interval, or a date spine.',
+        text: 'A "7-day average" written as ROWS 6 PRECEDING is 7 rows, not 7 days. Use a RANGE with an interval, or fill the days with a date spine.',
       },
       title: 'RANGE with an interval follows the calendar',
-      body: 'Postgres, DuckDB, Snowflake and BigQuery (with a numeric key) support RANGE frames on dates or numbers: "every row within the last 6 days", whatever the row count.',
+      body: 'Days 03-03 and 03-04 are missing. ROWS 2 PRECEDING still averages three rows, reaching back to 03-01. RANGE INTERVAL \'2 days\' PRECEDING keeps only rows within the last three calendar days: 30 and 35. Postgres, DuckDB and Snowflake support it.',
       progress: 0.86,
-      code: { language: 'sql', title: 'A true 7-day window', source: `AVG(amount) OVER (
+      code: { language: 'sql', title: 'A true 3-day window', source: `AVG(amount) OVER (
   ORDER BY day
-  RANGE BETWEEN INTERVAL '6 days' PRECEDING
+  RANGE BETWEEN INTERVAL '2 days' PRECEDING
         AND CURRENT ROW
-) AS avg_7d` },
+) AS avg_3d`, highlight: [3] },
     },
     {
       id: 'check',
@@ -921,6 +1004,26 @@ const gapsFrames: Record<string, TableFrame> = {
       },
     ],
     arrows: ['GROUP BY day - rn'],
+  },
+  flags: {
+    tables: [
+      {
+        id: 'f',
+        title: 'logins (user 7)',
+        columns: ['day', 'prev', 'new_island', 'island_id'],
+        rows: [
+          row('1', [1, null, 1, 1], { group: '1', mark: { 2: 'hl', 3: 'new' } }),
+          row('2', [2, 1, 0, 1], { group: '1', mark: { 3: 'new' } }),
+          row('3', [3, 2, 0, 1], { group: '1', mark: { 3: 'new' } }),
+          row('4', [5, 3, 1, 2], { group: '2', mark: { 2: 'hl', 3: 'new' } }),
+          row('5', [6, 5, 0, 2], { group: '2', mark: { 3: 'new' } }),
+          row('6', [9, 6, 1, 3], { group: '3', mark: { 2: 'hl', 3: 'new' } }),
+        ],
+        newCols: [1, 2, 3],
+        groups: { '1': 'island 1', '2': 'island 2', '3': 'island 3' },
+      },
+    ],
+    note: { text: 'flag a start when the gap > 1, then a running SUM numbers the islands', tone: 'accent' },
   },
 }
 
@@ -1023,7 +1126,7 @@ GROUP BY user_id, grp;`, highlight: [3, 4, 10] },
       id: 'deeper',
       short: 'LAG version',
       kind: 'technique',
-      scene: 'islands',
+      scene: 'flags',
       metrics: { rows: 6, islands: 3, longest: 3 },
       callout: {
         kind: 'pitfall',

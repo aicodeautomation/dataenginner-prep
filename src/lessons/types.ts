@@ -115,6 +115,11 @@ export type LessonStep = {
   scene?: string
   /** Retrieval practice: a recall step has one question, a check step has one or two. */
   quiz?: QuizItem[]
+  /**
+   * Set when a teaching step deliberately keeps the previous picture (for
+   * example, a step that only shows code). Tests require a reason.
+   */
+  holdScene?: string
 }
 
 export type LearnItem = {
@@ -130,6 +135,9 @@ export type LessonVisualProps = {
   flowId?: string
 }
 
+/** A lesson visual plus the scene ids it can draw, so tests can catch a step with no scene. */
+export type SceneVisual = FC<LessonVisualProps> & { scenes: readonly string[] }
+
 export type LessonModule = {
   id: LessonId
   title: string
@@ -144,7 +152,7 @@ export type LessonModule = {
   steps: LessonStep[]
   metrics?: LessonMetric[]
   learn?: LearnItem[]
-  Visual: FC<LessonVisualProps>
+  Visual: SceneVisual
 }
 
 /** A lesson on the topic map that is not built yet. */
