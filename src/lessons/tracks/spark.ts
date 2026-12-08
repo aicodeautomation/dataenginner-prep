@@ -1,6 +1,7 @@
 import { ShuffleJoinVisual } from '../shuffle-join/ShuffleJoinVisual'
 import { SkewSaltVisual } from '../skew-salt/Visual'
 import type { LessonMetric, LessonModule } from '../types'
+import { sparkCoreLessons as core } from './sparkCore'
 
 const JOIN_METRICS: LessonMetric[] = [
   { id: 'orders', label: 'Order rows moved' },
@@ -628,4 +629,15 @@ salted_dim = dim.crossJoin(salts)`,
   ],
 }
 
-export const sparkLessons: LessonModule[] = [shuffle, broadcast, skew, aqe, salting]
+export const sparkLessons: LessonModule[] = [
+  core.cluster,
+  core.lazy,
+  core.partitions,
+  core.narrowWide,
+  core.repartitionCoalesce,
+  shuffle,
+  broadcast,
+  skew,
+  aqe,
+  salting,
+]

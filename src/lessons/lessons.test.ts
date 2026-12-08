@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { lessons } from './registry'
 import { plannedLessons } from './roadmap'
 import type { TableFrame } from '../components/table/types'
+import { FLOOR_D, FLOOR_W, TOKEN_W, type SceneFrame } from '../components/scene/types'
 import type { LessonModule, LessonStep } from './types'
 
 /**
@@ -60,6 +61,28 @@ describe.each(lessons.map((lesson) => [lesson.id, lesson] as const))('%s', (_id,
       lastActive = Math.max(lastActive, active)
     }
     expect(off, 'steps whose text and clause strip disagree').toEqual([])
+  })
+
+  it('keeps every flat-scene token, box and note on the stage', () => {
+    const frameAt = (lesson.Visual as { frameAt?: (id: string) => SceneFrame }).frameAt
+    if (!frameAt) return
+    const out: string[] = []
+    for (const id of lesson.Visual.scenes) {
+      const frame = frameAt(id)
+      for (const b of frame.boxes.filter((b) => b.visible)) {
+        if (b.x < 0 || b.y < 0 || b.x + b.w > FLOOR_W || b.y + b.h > FLOOR_D) out.push(`${id}: box ${b.id}`)
+      }
+      for (const t of frame.tokens.filter((t) => t.visible)) {
+        const half = (t.w ?? TOKEN_W) / 2
+        if (t.x - half < 0 || t.x + half > FLOOR_W || t.y < 2 || t.y > FLOOR_D - 2) out.push(`${id}: token ${t.id}`)
+      }
+      for (const n of frame.notes) {
+        // Same width rule as FlatScene: 6.6 px per character plus padding, 8 px per unit.
+        const half = (n.text.length * 6.6 + 22) / 16
+        if (n.x - half < 0 || n.x + half > FLOOR_W || n.y < 2 || n.y > FLOOR_D - 1.75) out.push(`${id}: note ${n.id}`)
+      }
+    }
+    expect(out, 'flat-scene items drawn off the stage').toEqual([])
   })
 
   it('opens with recall and closes with a check', () => {

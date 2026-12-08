@@ -63,11 +63,6 @@ export const plannedLessons: Record<TopicGroupId, PlannedLesson[]> = {
     { title: 'Pipeline cost monitoring', level: 'optimize', priority: 'P2' },
   ],
   spark: [
-    { title: 'Driver, executors and the cluster manager', level: 'basics', priority: 'P0' },
-    { title: 'Lazy evaluation: transformations, actions and the DAG', level: 'basics', priority: 'P0' },
-    { title: 'Partitions, tasks and stages', level: 'basics', priority: 'P0' },
-    { title: 'Narrow versus wide transformations', level: 'basics', priority: 'P0' },
-    { title: 'repartition versus coalesce', level: 'mechanics', priority: 'P0' },
     { title: 'Join strategies: sort-merge, shuffle hash, broadcast', level: 'mechanics', priority: 'P1' },
     { title: 'Catalyst and Tungsten: how a DataFrame gets optimized', level: 'mechanics', priority: 'P1' },
     { title: 'Partition sizing: shuffle partitions and file sizes', level: 'optimize', priority: 'P1' },
