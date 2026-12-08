@@ -35,12 +35,6 @@ export const plannedLessons: Record<TopicGroupId, PlannedLesson[]> = {
     { title: 'Feature tables for ML: entity and timestamp keys', level: 'new', priority: 'P2' },
   ],
   storage: [
-    { title: 'Data lake, warehouse and lakehouse', level: 'basics', priority: 'P0' },
-    { title: 'Row versus columnar storage: why Parquet', level: 'basics', priority: 'P0' },
-    { title: 'File formats: CSV, JSON, Avro, Parquet, ORC', level: 'basics', priority: 'P0' },
-    { title: 'Partitioning and pruning', level: 'basics', priority: 'P0' },
-    { title: 'Over-partitioning and the small-files problem', level: 'optimize', priority: 'P0' },
-    { title: 'What a table format adds: snapshots and ACID on object storage', level: 'mechanics', priority: 'P0' },
     { title: 'Row groups, min/max stats and predicate pushdown', level: 'mechanics', priority: 'P1' },
     { title: 'Compression and encoding: dictionary and run-length', level: 'mechanics', priority: 'P1' },
     { title: 'Iceberg, Delta and Hudi compared', level: 'mechanics', priority: 'P1' },
