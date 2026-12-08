@@ -74,13 +74,6 @@ export const plannedLessons: Record<TopicGroupId, PlannedLesson[]> = {
     { title: 'Single-node engines: DuckDB and Polars', level: 'new', priority: 'P2' },
   ],
   streaming: [
-    { title: 'Batch, micro-batch and streaming', level: 'basics', priority: 'P0' },
-    { title: 'The log: topics, partitions and offsets', level: 'basics', priority: 'P0' },
-    { title: 'Producers: keys, partitioning and ordering', level: 'mechanics', priority: 'P0' },
-    { title: 'Delivery semantics: at-least-once plus an idempotent sink', level: 'mechanics', priority: 'P0' },
-    { title: 'Event time versus processing time', level: 'basics', priority: 'P0' },
-    { title: 'Windows: tumbling, sliding, session', level: 'mechanics', priority: 'P0' },
-    { title: 'Watermarks and late data', level: 'optimize', priority: 'P0' },
     { title: 'Consumer groups and rebalancing', level: 'mechanics', priority: 'P1' },
     { title: 'Exactly-once: idempotent producers and transactions', level: 'optimize', priority: 'P1' },
     { title: 'State and checkpoints', level: 'optimize', priority: 'P1' },

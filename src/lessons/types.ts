@@ -49,6 +49,13 @@ export type LessonId =
   | 'spark-skew'
   | 'spark-aqe'
   | 'spark-salting'
+  | 'stream-batch-micro'
+  | 'stream-log'
+  | 'stream-producer-keys'
+  | 'stream-delivery'
+  | 'stream-event-time'
+  | 'stream-windows'
+  | 'stream-watermarks'
 
 /** Where a lesson sits on its track's ladder. */
 export type LessonLevel = 'basics' | 'mechanics' | 'optimize' | 'new'
