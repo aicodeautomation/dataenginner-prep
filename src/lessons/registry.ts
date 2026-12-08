@@ -1,4 +1,5 @@
 import { topicGroups } from './topicGroups'
+import { aiLessons } from './tracks/ai'
 import { modelingLessons } from './tracks/modeling'
 import { pipelineLessons } from './tracks/pipelines'
 import { sparkLessons } from './tracks/spark'
@@ -7,7 +8,7 @@ import { storageLessons } from './tracks/storage'
 import { streamingLessons } from './tracks/streaming'
 import type { LessonId, LessonModule } from './types'
 
-const all = [...sqlLessons, ...modelingLessons, ...storageLessons, ...pipelineLessons, ...sparkLessons, ...streamingLessons]
+const all = [...sqlLessons, ...modelingLessons, ...storageLessons, ...pipelineLessons, ...sparkLessons, ...streamingLessons, ...aiLessons]
 
 /** Every built lesson, in track order, then ladder order within a track. */
 export const lessons: LessonModule[] = topicGroups.flatMap((group) =>

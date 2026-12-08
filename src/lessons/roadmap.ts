@@ -86,13 +86,6 @@ export const plannedLessons: Record<TopicGroupId, PlannedLesson[]> = {
     { title: 'Kafka 4: KRaft and share groups', level: 'new', priority: 'P2' },
   ],
   ai: [
-    { title: 'Embeddings: text becomes a vector', level: 'basics', priority: 'P0' },
-    { title: 'Similarity: cosine, dot product, L2 and normalization', level: 'basics', priority: 'P0' },
-    { title: 'Chunking: size, overlap and structure-aware splits', level: 'basics', priority: 'P0' },
-    { title: 'The RAG ingestion pipeline: parse, chunk, embed, upsert', level: 'mechanics', priority: 'P0' },
-    { title: 'Vector indexes: exact, HNSW, IVF', level: 'mechanics', priority: 'P0' },
-    { title: 'Hybrid search: BM25 plus vectors with rank fusion', level: 'new', priority: 'P0' },
-    { title: 'Evaluating retrieval: recall@k, MRR, context relevance', level: 'new', priority: 'P0' },
     { title: 'Document parsing: PDFs, tables and OCR', level: 'mechanics', priority: 'P1' },
     { title: 'Choosing a vector store: pgvector or a dedicated database', level: 'mechanics', priority: 'P1' },
     { title: 'ANN tradeoffs: recall, latency, memory and quantization', level: 'optimize', priority: 'P1' },

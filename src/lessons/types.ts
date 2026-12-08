@@ -56,6 +56,13 @@ export type LessonId =
   | 'stream-event-time'
   | 'stream-windows'
   | 'stream-watermarks'
+  | 'ai-embeddings'
+  | 'ai-similarity'
+  | 'ai-chunking'
+  | 'ai-rag-ingest'
+  | 'ai-vector-index'
+  | 'ai-hybrid-search'
+  | 'ai-retrieval-eval'
 
 /** Where a lesson sits on its track's ladder. */
 export type LessonLevel = 'basics' | 'mechanics' | 'optimize' | 'new'
