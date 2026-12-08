@@ -13,6 +13,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/lessons" element={<LessonsIndex />} />
           <Route path="/lessons/:id" element={<LessonPage />} />
+          <Route path="/lessons/:id/:step" element={<LessonPage />} />
         </Routes>
       </div>
     </BrowserRouter>

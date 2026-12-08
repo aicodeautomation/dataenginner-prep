@@ -1,0 +1,222 @@
+.scene {
+  position: relative;
+  width: 100%;
+}
+
+.scene svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.fs-box-bg {
+  fill: rgba(255, 255, 255, 0.92);
+  stroke: #b7c7cf;
+  stroke-width: 1.5;
+}
+
+.fs-box,
+.fs-token,
+.fs-tag,
+.fs-note,
+.fs-link,
+.fs-join {
+  transition:
+    opacity 0.5s var(--ease),
+    transform 0.9s var(--ease);
+}
+
+.fs-box.is-off {
+  opacity: 0;
+}
+
+.fs-box.tone-accent .fs-box-bg {
+  stroke: var(--copper);
+  stroke-width: 2;
+  fill: #fffaf4;
+}
+
+.fs-box.tone-muted .fs-box-bg {
+  fill: rgba(255, 255, 255, 0.5);
+  stroke-dasharray: 6 5;
+}
+
+.fs-box-label {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  fill: var(--teal);
+}
+
+.fs-box-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--ink-soft);
+}
+
+.fs-token.is-off {
+  opacity: 0;
+}
+
+.fs-token.is-dim {
+  opacity: 0.32;
+}
+
+.fs-token-label {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.fs-tag text {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  fill: #fff;
+}
+
+.fs-tag.is-off {
+  opacity: 0;
+}
+
+.fs-link path {
+  fill: none;
+  stroke: #9fb4bc;
+  stroke-width: 2;
+}
+
+.fs-link.link-flow path {
+  stroke: var(--copper);
+  stroke-dasharray: 3 7;
+  stroke-linecap: round;
+  stroke-width: 3;
+  animation: fs-march 0.9s linear infinite;
+}
+
+.fs-link.link-dashed path {
+  stroke-dasharray: 5 6;
+}
+
+.fs-link.link-broken path {
+  stroke: var(--danger-soft);
+  stroke-dasharray: 5 6;
+}
+
+.fs-break {
+  fill: var(--danger-soft);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.fs-link-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  fill: #9a5520;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@keyframes fs-march {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.fs-join circle {
+  fill: #fff;
+  stroke: var(--teal-mid);
+  stroke-width: 1.5;
+}
+
+.fs-join text {
+  font-size: 13px;
+  font-weight: 700;
+  fill: var(--teal);
+}
+
+.fs-note rect {
+  fill: #fff;
+  stroke: var(--teal);
+  stroke-width: 1.5;
+}
+
+.fs-note text {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  fill: var(--teal);
+}
+
+.fs-note line {
+  stroke: var(--teal);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 3;
+}
+
+.fs-note.tone-accent rect {
+  fill: var(--copper);
+  stroke: var(--copper);
+}
+
+.fs-note.tone-accent text {
+  fill: #fff;
+}
+
+.fs-note.tone-accent line {
+  stroke: var(--copper);
+}
+
+.fs-note.tone-danger rect {
+  fill: #fff5f3;
+  stroke: var(--danger-soft);
+}
+
+.fs-note.tone-danger text {
+  fill: var(--danger-soft);
+}
+
+.fs-note.tone-danger line {
+  stroke: var(--danger-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fs-box,
+  .fs-token,
+  .fs-tag,
+  .fs-note,
+  .fs-link,
+  .fs-join {
+    transition: none;
+  }
+
+  .fs-link.link-flow path {
+    animation: none;
+  }
+}
+
+.fs-box.tone-danger .fs-box-bg {
+  stroke: var(--danger-soft);
+  stroke-width: 2;
+  fill: #fff6f4;
+}
+
+.fs-meter-track {
+  fill: #e3eaee;
+}
+
+.fs-meter-fill {
+  fill: var(--teal-mid);
+  transition: width 0.9s var(--ease);
+}
+
+.fs-meter-fill.is-full {
+  fill: var(--danger-soft);
+}
+
+/* On narrow screens keep labels legible and let the stage scroll sideways. */
+@media (max-width: 700px) {
+  .scene {
+    min-width: 640px;
+  }
+}
