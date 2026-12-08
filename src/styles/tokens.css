@@ -17,4 +17,10 @@
   --radius: 14px;
   --shadow: 0 18px 50px rgba(20, 34, 38, 0.12);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-h: 3.75rem;
+  --surface: #f6f9fa;
+  --line-soft: rgba(183, 199, 207, 0.6);
+  --hover: rgba(15, 61, 62, 0.06);
+  --active-bg: rgba(47, 143, 157, 0.14);
+  --active-line: rgba(47, 143, 157, 0.45);
 }

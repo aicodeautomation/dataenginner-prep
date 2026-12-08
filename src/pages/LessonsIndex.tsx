@@ -4,6 +4,8 @@ import { lessons } from '../lessons/registry'
 import { LATER_TRACKS, LEVEL_LABEL, plannedLessons } from '../lessons/roadmap'
 import { topicGroups } from '../lessons/topicGroups'
 import { buildTopicNav } from '../lessons/topicNav'
+import { FolderIcon } from '../components/nav/icons'
+import { trackOf, trackNumber } from '../components/nav/tracks'
 import type { TopicGroupId } from '../lessons/types'
 import './LessonsIndex.css'
 
@@ -57,7 +59,7 @@ export function LessonsIndex() {
   return (
     <main className="lessons-index">
       <header>
-        <h1>Lessons</h1>
+        <h1>Topic map</h1>
         <p>
           One idea per lesson, about three minutes each. Every lesson opens with a recall question and a refresher,
           then goes deeper. Tracks climb from basics to optimizations and what is new.
@@ -82,7 +84,11 @@ export function LessonsIndex() {
           aria-labelledby={`group-${group.id}-title`}
         >
           <header className="topic-head">
-            <h2 id={`group-${group.id}-title`}>{group.title}</h2>
+            <h2 id={`group-${group.id}-title`}>
+              <FolderIcon color={trackOf(group.id)?.hue ?? 'currentColor'} size={22} />
+              <span className="track-no">{trackNumber((trackOf(group.id)?.number ?? 0))}</span>
+              {group.title}
+            </h2>
             <p className="blurb">{group.blurb}</p>
           </header>
           {group.lessons.length === 0 ? null : (
