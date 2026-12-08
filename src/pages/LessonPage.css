@@ -1,5 +1,5 @@
 .lesson-page {
-  padding: 0.5rem 1.5rem 3.5rem;
+  padding: 1.1rem 1.5rem 3.5rem;
   display: grid;
   gap: 1.1rem;
   max-width: 1500px;
@@ -15,28 +15,16 @@
   margin-bottom: 0.4rem;
 }
 
-.lesson-crumbs .back {
-  color: var(--teal-mid);
-  font-weight: 600;
-}
-
-.lesson-crumbs .topic {
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  font-size: 0.72rem;
+.lesson-crumbs .track {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   font-weight: 700;
-  color: var(--copper);
+  color: var(--ink);
 }
 
-.topics-toggle {
-  margin-inline-start: auto;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.6);
-  border-radius: 999px;
-  padding: 0.25rem 0.8rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--teal);
+.lesson-crumbs .track:hover {
+  color: var(--teal-mid);
 }
 
 .lesson-title-row {
@@ -103,10 +91,6 @@
   align-items: start;
 }
 
-.with-topics .lesson-shell {
-  grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
-}
-
 .lesson-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) minmax(20rem, 1fr);
@@ -124,7 +108,7 @@
 
 .lesson-side-col {
   position: sticky;
-  top: 0.75rem;
+  top: calc(var(--header-h) + 0.75rem);
 }
 
 .lesson-stage,
@@ -172,12 +156,6 @@
 .lesson-code,
 .lesson-learn {
   padding: 0.95rem 1rem;
-}
-
-@media (max-width: 1100px) {
-  .with-topics .lesson-shell {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 @media (max-width: 960px) {

@@ -1,16 +1,18 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { CodePanel } from '../components/CodePanel'
 import { LearnList } from '../components/lesson/LearnList'
 import { MetricStrip } from '../components/lesson/MetricStrip'
 import { StepTimeline } from '../components/lesson/StepTimeline'
 import { StoryCard } from '../components/lesson/StoryCard'
-import { TopicRail } from '../components/TopicRail'
+import { FolderIcon } from '../components/nav/icons'
+import { positionInTrack, trackNumber } from '../components/nav/tracks'
 import { readingDwellMs, useStepPlayer } from '../hooks/useStepPlayer'
 import { flowTitle } from '../lessons/flowTitles'
 import { LEGACY_LESSON_IDS, getLesson, nextLessonInTrack } from '../lessons/registry'
 import { LEVEL_LABEL } from '../lessons/roadmap'
 import type { LessonModule, LessonStep } from '../lessons/types'
+import { markDone, markOpened } from '../progress/progress'
 import './LessonPage.css'
 
 export function LessonPage() {
@@ -49,7 +51,6 @@ function lastCodeUpTo(steps: LessonStep[], stepIndex: number) {
 
 function LessonPlayer({ lesson, stepIndex }: { lesson: LessonModule; stepIndex: number }) {
   const navigate = useNavigate()
-  const [showTopics, setShowTopics] = useState(false)
   const { steps } = lesson
 
   const goTo = useCallback(
@@ -64,6 +65,12 @@ function LessonPlayer({ lesson, stepIndex }: { lesson: LessonModule; stepIndex: 
   const player = useStepPlayer({ stepCount: steps.length, stepIndex, goTo, dwellMs, holds })
 
   const step = steps[stepIndex]
+  const place = positionInTrack(lesson.id)
+
+  useEffect(() => markOpened(lesson.id), [lesson.id])
+  useEffect(() => {
+    if (stepIndex === steps.length - 1) markDone(lesson.id)
+  }, [lesson.id, stepIndex, steps.length])
   const visualStep = steps[player.visualIndex]
   const Visual = lesson.Visual
   const nextLesson = nextLessonInTrack(lesson)
@@ -90,23 +97,24 @@ function LessonPlayer({ lesson, stepIndex }: { lesson: LessonModule; stepIndex: 
   }, [next, prev, replay, toggle])
 
   return (
-    <main className={showTopics ? 'lesson-page with-topics' : 'lesson-page'}>
+    <main className="lesson-page">
       <header className="lesson-top">
-        <div className="lesson-crumbs">
-          <Link className="back" to="/lessons">
-            All lessons
-          </Link>
-          <span aria-hidden="true">/</span>
-          <span className="topic">{lesson.eyebrow}</span>
-          <button
-            type="button"
-            className="topics-toggle"
-            aria-expanded={showTopics}
-            onClick={() => setShowTopics((value) => !value)}
-          >
-            {showTopics ? 'Hide topics' : 'Topics'}
-          </button>
-        </div>
+        <nav className="lesson-crumbs" aria-label="Where you are">
+          {place ? (
+            <>
+              <Link className="track" to={`/lessons#group-${place.track.id}`}>
+                <FolderIcon color={place.track.hue} size={16} />
+                {trackNumber(place.track.number)}. {place.track.title}
+              </Link>
+              <span aria-hidden="true">/</span>
+              <span>
+                Lesson {place.index + 1} of {place.count}
+              </span>
+            </>
+          ) : (
+            <span className="track">{lesson.eyebrow}</span>
+          )}
+        </nav>
         <div className="lesson-title-row">
           <h1>{lesson.title}</h1>
           <ul className="lesson-meta">
@@ -130,10 +138,6 @@ function LessonPlayer({ lesson, stepIndex }: { lesson: LessonModule; stepIndex: 
       </header>
 
       <div className="lesson-shell">
-        {showTopics ? (
-          <TopicRail currentLessonId={lesson.id} currentGroupId={lesson.topicGroupId} />
-        ) : null}
-
         <div className="lesson-layout">
           <div className="lesson-stage-col">
             <section className="lesson-stage" aria-label="Animated diagram">
