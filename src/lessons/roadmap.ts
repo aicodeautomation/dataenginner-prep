@@ -50,12 +50,6 @@ export const plannedLessons: Record<TopicGroupId, PlannedLesson[]> = {
     { title: 'Format interop: UniForm, VARIANT and row lineage', level: 'new', priority: 'P2' },
   ],
   pipelines: [
-    { title: 'ETL versus ELT', level: 'basics', priority: 'P0' },
-    { title: 'Full versus incremental loads and the watermark', level: 'basics', priority: 'P0' },
-    { title: 'Idempotency: append, partition overwrite, MERGE', level: 'basics', priority: 'P0' },
-    { title: 'Orchestration basics: DAGs, retries, SLAs', level: 'basics', priority: 'P0' },
-    { title: 'Backfills without double counting', level: 'mechanics', priority: 'P0' },
-    { title: 'dbt: models, ref, tests, incremental models', level: 'mechanics', priority: 'P0' },
     { title: 'Late-arriving data in batch: reprocessing windows', level: 'mechanics', priority: 'P1' },
     { title: 'Schema drift and schema evolution', level: 'mechanics', priority: 'P1' },
     { title: 'Data observability: freshness, volume, schema, lineage', level: 'mechanics', priority: 'P1' },
