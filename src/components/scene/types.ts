@@ -1,7 +1,6 @@
 /**
  * A scene is one persistent picture that changes per step. Coordinates are
- * floor units on a 100 x 56 plane. A renderer decides how a floor unit maps
- * to the screen: straight down (flat) or isometric.
+ * floor units on a 100 x 56 plane; the renderer draws 8 px per unit.
  */
 
 export type Hue = 'a' | 'b' | 'c' | 'neutral' | 'danger'
@@ -16,6 +15,8 @@ export type SceneBox = {
   h: number
   visible: boolean
   tone?: 'default' | 'accent' | 'muted' | 'danger'
+  /** Optional load meter along the bottom edge, 0 to 1. */
+  meter?: number
 }
 
 export type SceneToken = {
@@ -26,6 +27,8 @@ export type SceneToken = {
   hue: Hue
   x: number
   y: number
+  /** Width in floor units. Defaults to TOKEN_W. */
+  w?: number
   visible: boolean
   dim?: boolean
   /** Small badge on the token, such as a hash destination. */

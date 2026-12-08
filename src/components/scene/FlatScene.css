@@ -9,7 +9,7 @@
   overflow: visible;
 }
 
-.fs-box rect {
+.fs-box-bg {
   fill: rgba(255, 255, 255, 0.92);
   stroke: #b7c7cf;
   stroke-width: 1.5;
@@ -30,13 +30,13 @@
   opacity: 0;
 }
 
-.fs-box.tone-accent rect {
+.fs-box.tone-accent .fs-box-bg {
   stroke: var(--copper);
   stroke-width: 2;
   fill: #fffaf4;
 }
 
-.fs-box.tone-muted rect {
+.fs-box.tone-muted .fs-box-bg {
   fill: rgba(255, 255, 255, 0.5);
   stroke-dasharray: 6 5;
 }
@@ -192,5 +192,31 @@
 
   .fs-link.link-flow path {
     animation: none;
+  }
+}
+
+.fs-box.tone-danger .fs-box-bg {
+  stroke: var(--danger-soft);
+  stroke-width: 2;
+  fill: #fff6f4;
+}
+
+.fs-meter-track {
+  fill: #e3eaee;
+}
+
+.fs-meter-fill {
+  fill: var(--teal-mid);
+  transition: width 0.9s var(--ease);
+}
+
+.fs-meter-fill.is-full {
+  fill: var(--danger-soft);
+}
+
+/* On narrow screens keep labels legible and let the stage scroll sideways. */
+@media (max-width: 700px) {
+  .scene {
+    min-width: 640px;
   }
 }

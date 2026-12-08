@@ -74,12 +74,8 @@ export type LearnItem = {
   stepId: string
 }
 
-export type VisualVariant = 'flat' | 'iso'
-
 export type LessonVisualProps = {
   stepIndex: number
-  /** Illustration style, for lessons that offer more than one. */
-  variant?: VisualVariant
   playing: boolean
   stepId?: string
   flowId?: string
@@ -96,7 +92,5 @@ export type LessonModule = {
   steps: LessonStep[]
   metrics?: LessonMetric[]
   learn?: LearnItem[]
-  /** Illustration styles this lesson's visual can draw. The first is the default. */
-  variants?: VisualVariant[]
   Visual: FC<LessonVisualProps>
 }

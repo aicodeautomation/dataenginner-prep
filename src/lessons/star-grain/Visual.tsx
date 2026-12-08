@@ -402,13 +402,13 @@ export function StarGrainVisual({ stepIndex, stepId, playing }: LessonVisualProp
     <div className={lifting ? 'star-visual motion-lift' : 'star-visual'} data-scene={scene.id}>
       {scene.kind === 'table' ? (
         <div className="table-layout">
-          <LineTable scene={scene} />
           {scene.dims ? (
             <div className="dim-row">
               <CustomerCard />
               <ProductCard />
             </div>
           ) : null}
+          <LineTable scene={scene} />
         </div>
       ) : (
         <div className="star-layout">

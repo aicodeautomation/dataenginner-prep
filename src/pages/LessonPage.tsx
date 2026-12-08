@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { CodePanel } from '../components/CodePanel'
 import { LearnList } from '../components/lesson/LearnList'
 import { MetricStrip } from '../components/lesson/MetricStrip'
@@ -9,7 +9,7 @@ import { TopicRail } from '../components/TopicRail'
 import { readingDwellMs, useStepPlayer } from '../hooks/useStepPlayer'
 import { flowTitle } from '../lessons/flowTitles'
 import { getLesson } from '../lessons/registry'
-import type { LessonModule, LessonStep, VisualVariant } from '../lessons/types'
+import type { LessonModule, LessonStep } from '../lessons/types'
 import './LessonPage.css'
 
 export function LessonPage() {
@@ -44,22 +44,12 @@ function lastCodeUpTo(steps: LessonStep[], stepIndex: number) {
 
 function LessonPlayer({ lesson, stepIndex }: { lesson: LessonModule; stepIndex: number }) {
   const navigate = useNavigate()
-  const [searchParams, setSearchParams] = useSearchParams()
   const [showTopics, setShowTopics] = useState(false)
   const { steps } = lesson
 
-  const variants = lesson.variants ?? []
-  const asked = searchParams.get('style') as VisualVariant | null
-  const variant: VisualVariant | undefined = asked && variants.includes(asked) ? asked : variants[0]
-  const search = searchParams.toString()
-
   const goTo = useCallback(
-    (index: number) =>
-      navigate(
-        { pathname: `/lessons/${lesson.id}/${index + 1}`, search: search ? `?${search}` : '' },
-        { replace: true },
-      ),
-    [lesson.id, navigate, search],
+    (index: number) => navigate(`/lessons/${lesson.id}/${index + 1}`, { replace: true }),
+    [lesson.id, navigate],
   )
   const dwellMs = useCallback(
     (index: number) => readingDwellMs(`${steps[index]?.body ?? ''} ${steps[index]?.callout?.text ?? ''}`),
@@ -127,28 +117,6 @@ function LessonPlayer({ lesson, stepIndex }: { lesson: LessonModule; stepIndex: 
         <div className="lesson-layout">
           <div className="lesson-stage-col">
             <section className="lesson-stage" aria-label="Animated diagram">
-              {variants.length > 1 ? (
-                <div className="variant-switch" role="group" aria-label="Illustration style">
-                  {variants.map((option) => (
-                    <button
-                      key={option}
-                      type="button"
-                      aria-pressed={option === variant}
-                      onClick={() =>
-                        setSearchParams(
-                          (params) => {
-                            params.set('style', option)
-                            return params
-                          },
-                          { replace: true },
-                        )
-                      }
-                    >
-                      {option === 'iso' ? 'Isometric' : 'Flat'}
-                    </button>
-                  ))}
-                </div>
-              ) : null}
               {lesson.metrics?.length ? (
                 <MetricStrip
                   metrics={lesson.metrics}
@@ -160,7 +128,6 @@ function LessonPlayer({ lesson, stepIndex }: { lesson: LessonModule; stepIndex: 
                 <Visual
                   key={player.replayKey}
                   stepIndex={player.visualIndex}
-                  variant={variant}
                   playing={player.playing}
                   stepId={visualStep?.id}
                   flowId={visualStep?.flowId}

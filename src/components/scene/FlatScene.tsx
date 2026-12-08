@@ -7,13 +7,16 @@ import './FlatScene.css'
 
 const S = 8
 
+function tagWidth(text: string | undefined) {
+  return Math.max(30, (text?.length ?? 0) * 6.8 + 14)
+}
+
 function noteWidth(text: string) {
   return text.length * 6.6 + 22
 }
 
 /** Top-down renderer: floor units map straight to pixels. */
 export function FlatScene({ frame, label }: { frame: SceneFrame; label: string }) {
-  const tw = TOKEN_W * S
   const th = TOKEN_D * S
 
   return (
@@ -31,6 +34,7 @@ export function FlatScene({ frame, label }: { frame: SceneFrame; label: string }
             className={`fs-box tone-${box.tone ?? 'default'} ${box.visible ? 'is-on' : 'is-off'}`}
           >
             <rect
+              className="fs-box-bg"
               x={box.x * S}
               y={box.y * S}
               width={box.w * S}
@@ -41,6 +45,26 @@ export function FlatScene({ frame, label }: { frame: SceneFrame; label: string }
             <text x={box.x * S + 14} y={box.y * S + 22} className="fs-box-label">
               {box.label}
             </text>
+            {box.meter !== undefined ? (
+              <g className="fs-meter">
+                <rect
+                  x={box.x * S + 12}
+                  y={(box.y + box.h) * S - 16}
+                  width={box.w * S - 24}
+                  height={6}
+                  rx={3}
+                  className="fs-meter-track"
+                />
+                <rect
+                  x={box.x * S + 12}
+                  y={(box.y + box.h) * S - 16}
+                  width={(box.w * S - 24) * Math.max(0, Math.min(1, box.meter))}
+                  height={6}
+                  rx={3}
+                  className={box.meter >= 0.99 ? 'fs-meter-fill is-full' : 'fs-meter-fill'}
+                />
+              </g>
+            ) : null}
             {box.sub ? (
               <text x={(box.x + box.w) * S - 14} y={box.y * S + 22} className="fs-box-sub" textAnchor="end">
                 {box.sub}
@@ -74,6 +98,7 @@ export function FlatScene({ frame, label }: { frame: SceneFrame; label: string }
         {frame.tokens.map((token) => {
           const hue = HUE[token.hue]
           const filled = token.shape === 'filled'
+          const tw = (token.w ?? TOKEN_W) * S
           return (
             <g
               key={token.id}
@@ -101,7 +126,14 @@ export function FlatScene({ frame, label }: { frame: SceneFrame; label: string }
                 {token.label}
               </text>
               <g className={`fs-tag ${token.tag ? 'is-on' : 'is-off'}`}>
-                <rect x={tw - 18} y={-11} width={34} height={18} rx={9} fill={hue.ink} />
+                <rect
+                  x={tw - 1 - tagWidth(token.tag) / 2}
+                  y={-11}
+                  width={tagWidth(token.tag)}
+                  height={18}
+                  rx={9}
+                  fill={hue.ink}
+                />
                 <text x={tw - 1} y={2} textAnchor="middle">
                   {token.tag ?? ''}
                 </text>

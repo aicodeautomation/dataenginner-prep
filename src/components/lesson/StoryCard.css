@@ -211,3 +211,9 @@
     animation: none;
   }
 }
+
+@media (hover: none) {
+  .story-keys {
+    display: none;
+  }
+}
