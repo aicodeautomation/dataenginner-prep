@@ -129,6 +129,7 @@ OVER (
     durationMin: 7,
     accent: '#c97b3a',
     Visual: ShuffleJoinVisual,
+    variants: ['flat', 'iso'],
     metrics: [
       { id: 'orders', label: 'Order rows moved' },
       { id: 'cust', label: 'Customer rows sent' },
