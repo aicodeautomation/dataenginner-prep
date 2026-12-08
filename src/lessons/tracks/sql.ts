@@ -1,5 +1,7 @@
 import { SqlWindowsVisual } from '../sql-windows/SqlWindowsVisual'
 import type { LessonModule } from '../types'
+import { sqlBasicLessons } from './sqlBasics'
+import { sqlPatternLessons as P } from './sqlPatterns'
 
 const windowVsGroupBy: LessonModule = {
   id: 'sql-window-vs-groupby',
@@ -7,6 +9,7 @@ const windowVsGroupBy: LessonModule = {
   summary: 'GROUP BY folds rows into one per group. PARTITION BY groups them and keeps every row.',
   topicGroupId: 'sql',
   level: 'basics',
+  prereqs: ['sql-join-fanout'],
   eyebrow: 'SQL',
   durationMin: 3,
   accent: '#2f8f9d',
@@ -276,4 +279,15 @@ const rankingTies: LessonModule = {
   ],
 }
 
-export const sqlLessons: LessonModule[] = [windowVsGroupBy, rankingTies]
+/** Ladder order, matching the topic map. */
+export const sqlLessons: LessonModule[] = [
+  ...sqlBasicLessons,
+  windowVsGroupBy,
+  P.casePivot,
+  rankingTies,
+  P.topN,
+  P.dedupe,
+  P.lagLead,
+  P.runningTotals,
+  P.gapsIslands,
+]
