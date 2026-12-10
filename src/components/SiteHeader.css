@@ -1,13 +1,13 @@
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 30;
+  z-index: var(--z-header);
   height: var(--header-h);
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0 1.25rem;
-  background: rgba(232, 238, 242, 0.86);
+  gap: var(--space-3);
+  padding: 0 var(--space-5);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line-soft);
 }
@@ -18,16 +18,16 @@
   width: 2.35rem;
   height: 2.35rem;
   flex: 0 0 auto;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.7);
+  background: color-mix(in srgb, var(--white) 70%, transparent);
   color: var(--ink);
-  box-shadow: 0 2px 0 var(--line);
-  transition: transform 0.12s var(--ease), box-shadow 0.12s var(--ease);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--dur-instant) var(--ease), box-shadow var(--dur-instant) var(--ease);
 }
 
 .icon-btn:hover {
-  background: #fff;
+  background: var(--white);
 }
 
 .icon-btn:active {
@@ -38,41 +38,41 @@
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  margin-inline-end: 0.5rem;
+  gap: var(--space-2-5);
+  margin-inline-end: var(--space-2);
 }
 
 .brand-mark {
   width: 1.5rem;
   height: 1.5rem;
-  border-radius: 0.45rem;
+  border-radius: var(--radius-md);
   background: linear-gradient(135deg, var(--teal) 0%, var(--teal-mid) 55%, var(--copper-bright) 130%);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--white) 20%, transparent);
 }
 
 .brand-name {
   font-family: var(--font-display);
-  font-size: 1.3rem;
-  font-weight: 700;
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
   letter-spacing: -0.03em;
 }
 
 .site-modes {
   display: flex;
-  gap: 0.35rem;
+  gap: var(--space-1-5);
 }
 
 .site-modes .mode {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: var(--space-2);
   height: 2.35rem;
-  padding: 0 0.85rem;
-  border-radius: 10px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-md);
   border: 1px solid transparent;
   color: var(--ink-soft);
-  font-weight: 600;
-  font-size: 0.93rem;
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-md);
 }
 
 .site-modes .mode:hover {
@@ -81,30 +81,30 @@
 }
 
 .site-modes .mode.active {
-  color: #fff;
+  color: var(--white);
   background: var(--teal);
   border-color: var(--teal);
-  box-shadow: 0 2px 0 #072526;
+  box-shadow: 0 2px 0 var(--teal-ink);
 }
 
 .site-search {
   margin-inline-start: auto;
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: var(--space-2-5);
   height: 2.35rem;
   width: min(320px, 34vw);
-  padding: 0 0.5rem 0 0.75rem;
-  border-radius: 10px;
+  padding: 0 var(--space-2) 0 var(--space-3);
+  border-radius: var(--radius-md);
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.7);
+  background: color-mix(in srgb, var(--white) 70%, transparent);
   color: var(--ink-soft);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   text-align: left;
 }
 
 .site-search:hover {
-  background: #fff;
+  background: var(--white);
 }
 
 .site-search-label {
@@ -116,16 +116,22 @@
 
 @media (max-width: 760px) {
   .site-header {
-    padding: 0 0.75rem;
-    gap: 0.5rem;
+    padding: 0 var(--space-3);
+    gap: var(--space-2);
   }
 
+  /* Icon-only on a phone, but the names stay for screen readers and voice control. */
   .site-modes .mode span {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .site-modes .mode {
-    padding: 0 0.6rem;
+    padding: 0 var(--space-2-5);
   }
 
   .site-search {
@@ -134,7 +140,15 @@
     justify-content: center;
   }
 
-  .site-search-label,
+  .site-search-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
   .site-search kbd {
     display: none;
   }

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { getLesson } from '../../lessons/registry'
 import { LEVEL_LABEL } from '../../lessons/roadmap'
 import { ArrowIcon, FolderIcon, SearchIcon } from './icons'
 import { trackNumber, tracks } from './tracks'
@@ -14,7 +15,14 @@ type Entry = {
   /** Built lessons open; planned ones show what is coming. */
   to: string | null
   tag: string
+  /** Title words weigh more than words from the summary, steps and exercise prompt. */
+  titleText: string
   haystack: string
+}
+
+function searchText(id: string, base: string[]): string {
+  const full = getLesson(id)
+  return [...base, ...(full?.steps.map((step) => step.title) ?? []), full?.exercise?.prompt ?? ''].join(' ').toLowerCase()
 }
 
 const entries: Entry[] = tracks.flatMap((track) => [
@@ -26,7 +34,9 @@ const entries: Entry[] = tracks.flatMap((track) => [
     hue: track.hue,
     to: `/lessons/${lesson.id}`,
     tag: `${lesson.durationMin} min`,
-    haystack: `${lesson.title} ${lesson.summary} ${track.title}`.toLowerCase(),
+    titleText: lesson.title.toLowerCase(),
+    // Learners search with the interview question, so the exercise prompt and step titles count too.
+    haystack: searchText(lesson.id, [lesson.title, lesson.summary, track.title])
   })),
   ...track.planned.map((item) => ({
     key: `${track.id}:${item.title}`,
@@ -36,17 +46,40 @@ const entries: Entry[] = tracks.flatMap((track) => [
     hue: track.hue,
     to: null,
     tag: item.priority,
+    titleText: item.title.toLowerCase(),
     haystack: `${item.title} ${track.title} ${item.priority}`.toLowerCase(),
   })),
 ])
 
+/** Words that carry no topic, so "top 2 per category" searches for top, 2 and category. */
+const STOP = new Set(['a', 'an', 'and', 'by', 'do', 'each', 'for', 'how', 'i', 'in', 'is', 'of', 'on', 'or', 'per', 'the', 'to', 'what', 'with'])
+
 function search(query: string): Entry[] {
-  const words = query.toLowerCase().split(/\s+/).filter(Boolean)
-  if (!words.length) return entries.filter((entry) => entry.to)
+  const all = query.toLowerCase().split(/[^a-z0-9_]+/).filter(Boolean)
+  const words = all.filter((word) => !STOP.has(word))
+  if (!all.length) return entries.filter((entry) => entry.to)
+  if (!words.length) return []
+  // Most words matched first, title matches above body matches, built lessons above planned ones.
+  const need = Math.max(1, Math.ceil(words.length * 0.6))
   return entries
-    .filter((entry) => words.every((word) => entry.haystack.includes(word)))
-    .sort((a, b) => Number(Boolean(b.to)) - Number(Boolean(a.to)))
+    .map((entry) => {
+      let hits = 0
+      let score = 0
+      for (const word of words) {
+        if (entry.titleText.includes(word)) {
+          hits += 1
+          score += 3
+        } else if (entry.haystack.includes(word)) {
+          hits += 1
+          score += 1
+        }
+      }
+      return { entry, hits, score: score + (entry.to ? 0.5 : 0) }
+    })
+    .filter((r) => r.hits >= need)
+    .sort((a, b) => b.hits - a.hits || b.score - a.score)
     .slice(0, 30)
+    .map((r) => r.entry)
 }
 
 type SearchPaletteProps = {
