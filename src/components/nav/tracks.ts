@@ -6,16 +6,16 @@ import type { LessonId, TopicGroupId } from '../../lessons/types'
 
 /** One folder colour per track, so a track reads the same in the menu, search and lesson header. */
 const TRACK_HUE: Record<TopicGroupId, string> = {
-  sql: '#2f8f9d',
-  python: '#2e6f40',
-  modeling: '#5a8f5e',
-  storage: '#7a63b8',
-  pipelines: '#d08a48',
-  spark: '#c0564a',
-  streaming: '#3f78b5',
-  ai: '#b8578f',
-  'system-design': '#8a7d3c',
-  behavioral: '#647a82',
+  sql: 'var(--track-sql)',
+  python: 'var(--track-python)',
+  modeling: 'var(--track-modeling)',
+  storage: 'var(--track-storage)',
+  pipelines: 'var(--track-pipelines)',
+  spark: 'var(--track-spark)',
+  streaming: 'var(--track-streaming)',
+  ai: 'var(--track-ai)',
+  'system-design': 'var(--track-system-design)',
+  behavioral: 'var(--track-behavioral)',
 }
 
 export type Track = TopicNavGroup & {
@@ -27,7 +27,7 @@ export type Track = TopicNavGroup & {
 export const tracks: Track[] = buildTopicNav(topicGroups, lessons, plannedLessons).map((group, index) => ({
   ...group,
   number: index + 1,
-  hue: TRACK_HUE[group.id] ?? '#647a82',
+  hue: TRACK_HUE[group.id] ?? 'var(--track-behavioral)',
 }))
 
 export const builtLessonCount = lessons.length

@@ -9,7 +9,7 @@ import type { LessonModule } from '../types'
  * rubric lines of their own (research/sources/I07, I10).
  */
 
-const ACCENT = '#8a7d3c'
+const ACCENT = 'var(--track-system-design)'
 
 // ---------------------------------------------------------------------------
 // 1. A framework for the round

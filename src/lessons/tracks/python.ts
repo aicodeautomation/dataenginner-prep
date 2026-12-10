@@ -9,7 +9,7 @@ import type { LessonModule } from '../types'
  * algorithms (research/matrix.md, Coding).
  */
 
-const ACCENT = '#2e6f40'
+const ACCENT = 'var(--track-python)'
 
 // ---------------------------------------------------------------------------
 // 1. Dicts, sets and Counter

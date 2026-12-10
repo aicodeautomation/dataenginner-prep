@@ -3,7 +3,7 @@ import { tableVisual } from '../../components/table/tableVisual'
 import type { SceneTable, TableFrame, TableRow } from '../../components/table/types'
 import type { LessonModule } from '../types'
 
-const ACCENT = '#c97b3a'
+const ACCENT = 'var(--copper)'
 
 /* ------------------------------------------------------------------ */
 /* ETL versus ELT                                                       */

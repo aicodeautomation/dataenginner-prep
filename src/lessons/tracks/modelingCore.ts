@@ -107,7 +107,7 @@ const oltpOlap: LessonModule = {
   level: 'basics',
   eyebrow: 'Modeling',
   durationMin: 4,
-  accent: '#1a6a6c',
+  accent: 'var(--teal-mid)',
   Visual: tableVisual(oltpFrames, 'The same orders stored normalized for an app, then dimensional for analytics'),
   metrics: [
     { id: 'tables', label: 'Tables to answer it' },
@@ -328,7 +328,7 @@ const starSnowflake: LessonModule = {
   prereqs: ['model-star'],
   eyebrow: 'Modeling',
   durationMin: 4,
-  accent: '#1a6a6c',
+  accent: 'var(--teal-mid)',
   Visual: tableVisual(snowFrames, 'A product dimension stored as one wide table, then split into a category hierarchy'),
   metrics: [
     { id: 'joins', label: 'Joins to category' },
@@ -526,7 +526,7 @@ const factTypes: LessonModule = {
   prereqs: ['model-grain', 'model-star'],
   eyebrow: 'Modeling',
   durationMin: 5,
-  accent: '#1a6a6c',
+  accent: 'var(--teal-mid)',
   Visual: tableVisual(factFrames, 'Inventory movements, a daily balance snapshot and an order milestone table'),
   metrics: [
     { id: 'grain', label: 'Grain' },
@@ -736,7 +736,7 @@ const surrogateKeys: LessonModule = {
   prereqs: ['model-star'],
   eyebrow: 'Modeling',
   durationMin: 4,
-  accent: '#1a6a6c',
+  accent: 'var(--teal-mid)',
   Visual: tableVisual(keyFrames, 'Customers from two sources given warehouse keys, versions and an unknown member'),
   metrics: [
     { id: 'rows', label: 'Rows in dim_customer' },
@@ -978,7 +978,7 @@ const pointInTime: LessonModule = {
   prereqs: ['model-scd-types', 'model-surrogate-keys'],
   eyebrow: 'Modeling',
   durationMin: 5,
-  accent: '#0f3d3e',
+  accent: 'var(--teal)',
   Visual: tableVisual(pitFrames, 'Orders joined to a versioned customer dimension three ways'),
   metrics: [
     { id: 'rows', label: 'Rows out' },

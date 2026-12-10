@@ -9,7 +9,7 @@ import type { LessonModule } from '../types'
  * and bar-raiser rounds, Reddit's data incident questions).
  */
 
-const ACCENT = '#647a82'
+const ACCENT = 'var(--track-behavioral)'
 
 const star = (filled: number, cells: string[][]) => ({
   id: 'star',

@@ -1,24 +1,24 @@
 .metric-strip {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
-  gap: 0.5rem;
+  gap: var(--space-2);
   margin: 0;
 }
 
 .metric {
   border: 1px solid var(--line);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.72);
-  padding: 0.45rem 0.7rem 0.5rem;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--white) 72%, transparent);
+  padding: var(--space-2) var(--space-3) var(--space-2);
   transition:
-    border-color 0.4s var(--ease),
-    background 0.4s var(--ease),
-    box-shadow 0.4s var(--ease);
+    border-color var(--dur-slow) var(--ease),
+    background var(--dur-slow) var(--ease),
+    box-shadow var(--dur-slow) var(--ease);
 }
 
 .metric dt {
-  font-size: 0.66rem;
-  font-weight: 700;
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-bold);
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: var(--ink-soft);
@@ -28,20 +28,20 @@
 }
 
 .metric dd {
-  margin: 0.1rem 0 0;
+  margin: var(--space-0-5) 0 0;
   font-family: var(--font-mono);
-  font-size: 1.15rem;
-  font-weight: 600;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
   color: var(--teal);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
 .metric-unit {
-  margin-inline-start: 0.25rem;
-  font-size: 0.72rem;
+  margin-inline-start: var(--space-1);
+  font-size: var(--text-xs);
   color: var(--ink-soft);
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
 }
 
 .metric.is-empty dd {
@@ -50,10 +50,25 @@
 
 .metric.is-focus {
   border-color: var(--copper);
-  background: rgba(232, 160, 92, 0.12);
+  background: color-mix(in srgb, var(--copper-bright) 12%, transparent);
   box-shadow: inset 3px 0 0 var(--copper);
 }
 
 .metric.is-focus dd {
-  color: #9a5520;
+  color: var(--copper-ink);
+}
+
+@media (max-width: 700px) {
+  .metric-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-1-5);
+  }
+
+  .metric {
+    padding: var(--space-1-5) var(--space-2);
+  }
+
+  .metric dd {
+    font-size: var(--text-md);
+  }
 }

@@ -14,7 +14,7 @@ export function SceneLegend({ items }: { items: Item[] }) {
             <span
               className="scene-legend-swatch"
               style={{
-                background: filled ? hue.base : '#fff',
+                background: filled ? hue.dark : 'var(--white)',
                 borderColor: filled ? hue.dark : hue.base,
               }}
             />
