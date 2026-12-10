@@ -1,0 +1,4 @@
+id: I12
+url: https://dataford.io/roles/data-engineer
+type: interview-guide | company: aggregate (21,776 candidate reports) | title: Dataford Data Engineer Interview Guide 2026 | seniority: unspecified | role: DE | date: 2026-12-09
+Rounds: recruiter screen, technical screen, assessment or take-home, technical interviews, hiring manager, panel, behavioral and culture fit, onsite. Topics: SQL 63%, Python 52%, data engineering 44%, data modeling 40%, data governance 27%, problem solving 26%, data warehousing 22%, ETL 18%. Common questions: data quality in ETL pipelines; data quality and schema evolution; batch vs stream processing trade-offs; design scalable pipeline infrastructure; prioritizing across competing projects (behavioral); debugging production data pipelines; ETL vs ELT trade-offs; explaining technical issues clearly (communication).

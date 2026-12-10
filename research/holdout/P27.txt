@@ -1,0 +1,7 @@
+id: P27
+url: https://www.workatastartup.com/jobs/75017
+type: posting | company: Moonvalley | title: AI Data Engineering Lead | seniority: senior | role: AI-DE
+Architect and scale the data pipelines behind generative video models, training only on clean, high-quality data. Lead data ingestion, annotation and high-throughput distributed systems for large-scale processing and curation. 6+ years.
+Responsibilities: design and lead scalable, high-throughput pipelines for multi-modal video model training. Build systems for ingestion, deduplication, quality assessment, validation, filtering and labeling. Define data quality benchmarks with research. Optimize performance across distributed data frameworks (Apache Spark, Ray, Airflow). Scale pipelines across thousands of GPUs. Data team roadmaps with leadership. Manage a team of data engineers. Data acquisition with filmmakers.
+Requirements: building and scaling data infrastructure for large-scale ML systems. ML engineering background, training and optimizing classifiers. Managing large-scale datasets and production pipelines. Managing and leading small engineering teams. Python, Spark, Airflow. Kubernetes, Terraform, object stores (S3, GCS), distributed computing. Strong communication and leadership, bridging engineering and research. Balance rapid, iterative delivery with long-term technical vision.
+Nice to have: foundation model training pipelines. Dataset licensing, governance and compliance workflows. Video-specific data challenges.

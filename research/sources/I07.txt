@@ -1,0 +1,6 @@
+id: I07
+url: https://datadriven.io/blog/data-engineer-system-design-interview-2026-whats-tested
+type: interview-guide | company: multiple (Databricks, Meta, Anthropic, Google) | title: Data Engineer System Design Interview 2026: What's Tested (DataDriven) | seniority: unspecified | role: AI-DE | date: 2025-12-08
+45-minute system design round: clarifying requirements, scale estimation (back-of-envelope), architecture trade-offs batch vs streaming, technology selection. Rubric: cost reasoning, observability (monitoring, on-call debugging), feature store architecture, evaluation architecture.
+Prompts: real-time embedding pipeline: vector upsert strategies, dimension validation, vector DB selection, metadata filtering, hybrid. Feature store: 2-hour SLA, 50K QPS, training-serving skew, offline/online stores, point-in-time correctness. LLM evaluation harness: golden datasets, LLM-as-judge, eval in CI/CD. Governed medallion architecture on Azure Databricks with access policy. Ingestion, bronze/silver/gold, idempotency, backfill and replay.
+Databricks: medallion; fraud detection with Spark Structured Streaming, Delta Lake, MLflow. Meta: starts with data modeling then scale. Anthropic: LLM evaluation, human preference annotation pipelines. Google: real-time feature pipelines, Pub/Sub, BigQuery, Dataflow; Bigtable vs Spanner.

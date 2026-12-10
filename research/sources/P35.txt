@@ -1,0 +1,5 @@
+id: P35
+url: https://amazon.jobs/de/jobs/2911893/senior-data-engineer-analytics-data-engineering
+type: posting | company: Amazon Web Services | title: Senior Data Engineer, Analytics & Data Engineering | seniority: senior | role: DE
+Analyze databases and warehouse structures for consolidating and aggregating data. Redshift and Aurora Postgres operations data warehouse. Technical design documentation: ETL, data flows. Large-scale data structures for business intelligence. Data modeling best practices for reporting, multi-dimensional datasets. Review peer dataset designs. AWS EC2, Redshift, S3. Dataset documentation and metadata. Translate business requirements into automated data engineering processes.
+Qualifications: 5+ years. Large-scale ETL/ELT, database technologies, data modeling. Relational database Redshift, Postgres. Distributed systems for ingestion and processing. Python, Scala, Java. Advanced SQL with query performance tuning. MPP: Redshift, Spark, Hadoop. Pandas and/or Polars. Preferred: incremental data products; data lakes, lakehouses, warehouses; AWS SNS, RDS, Athena, Glue, Lambda, SQS; BI Tableau.

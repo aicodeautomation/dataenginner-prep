@@ -1,0 +1,7 @@
+id: P26
+url: https://apply.workable.com/c-the-signs/jobs/view/0BC90FBDB6
+type: posting | company: C the Signs | title: AI Data Engineer | seniority: unspecified | role: AI-DE
+Develops and fine-tunes data for the company's LLMs and machine learning models: gathering, cleaning, structuring and optimizing large, diverse healthcare datasets.
+Responsibilities: work with data scientists and ML engineers on data requirements for LLM and ML model fine-tuning. Design, build and maintain scalable pipelines that ingest, process and store large healthcare datasets. Implement data validation and monitoring so training datasets stay accurate, consistent and intact. Data cleaning, validation and transformation for data quality and integrity. Develop and optimize data structures and schemas for LLMs and ML models. Acquire new data sources in compliance with HIPAA. Monitor pipeline performance, troubleshoot issues, improve efficiency and reliability. Document processes, data models and data dictionaries.
+Requirements: proven experience as a Data Engineer with big data technologies. Python, Scala or Java. Extensive data warehousing, ETL processes and data modeling. AWS, GCP or Azure storage and processing services. Apache Spark for distributed processing. Problem-solving, independent and team work. Strong communication.
+Preferred: healthcare data, FHIR and HL7. Machine learning concepts and LLM fine-tuning processes. Apache Airflow.

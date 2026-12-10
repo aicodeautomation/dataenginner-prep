@@ -1,0 +1,5 @@
+id: P13
+url: https://careers.flarecapital.com/companies/aetion/jobs/84130133-senior-engineer-ingestion-streaming-frameworks
+type: posting | company: Aetion | title: Senior Engineer - Ingestion & Streaming Frameworks | seniority: senior | role: DE | date: 2026-06-25
+Ingestion frameworks from operational databases, vendor APIs, document streams, third-party feeds into Snowflake, Iceberg, Databricks. AWS DMS, MWAA/Airflow, Fivetran; API sources. Self-service tooling. Terraform for IAM, networking, compute. Choose ingestion pattern (CDC, batch, API, or streaming) per source. Production troubleshooting and incident response. Engineering quality, observability, cost discipline, security. Mentor via code review.
+Requirements: 6+ years. AWS, IAM. Terraform IaC. Strong SQL. Snowflake warehouse and Airflow orchestrator. CDC tooling, managed connectors, or custom API pipelines. CI/CD. AI coding tools Claude Code, Cursor, Copilot. Python. Communication. Nice: Iceberg open table format bridging Snowflake and Databricks; Databricks or Spark; Kubernetes; healthcare regulated.

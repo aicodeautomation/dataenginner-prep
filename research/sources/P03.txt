@@ -1,0 +1,5 @@
+id: P03
+url: https://job-boards.greenhouse.io/iterable/jobs/8094300
+type: posting | company: Iterable | title: Data Engineer II | seniority: mid | role: DE
+Data ingestion and activation platform: source connectors, staging and transformation workflows, diffing and incremental sync logic, bulk APIs. Pipeline reliability, observability, recovery through metrics, alerting, retries. Snowflake pipelines and data sharing; freshness, correctness. Schema evolution, data quality checks. Partner with data science and ML engineers on feature generation, feature serving, model inputs, experimentation. Tradeoffs across batch and streaming patterns, raw-to-curated data modeling, performance. Cross-functional collaboration.
+Requirements: 3+ years. Production data pipelines, ETL/ELT. Python and SQL, plus Scala or Java. Snowflake, S3, Databricks, Postgres, Redis. Orchestration and workflow concepts, batch and/or streaming systems. Data modeling, schema evolution, incremental processing, testing, observability. On-call. Bonus: Apache Spark, feature stores, ML platform; Kafka, Pulsar, Airflow; AWS, Terraform infrastructure-as-code; end-to-end, integration testing.

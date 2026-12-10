@@ -1,0 +1,7 @@
+id: I01
+url: https://leetcode.com/discuss/post/7264613/state-of-data-engineer-interviews-europe-6zh6/
+type: interview | company: Meta, Netflix, Apple (Europe) | title: State of Data Engineer Interviews, Europe 2025 | seniority: senior | role: DE | date: 2025-10-10
+Meta Product Data Engineer L5: phone screen 3 Python and 3 SQL questions, code must pass tests. Onsite: product discussion defining metrics; ETL design: fact and dimension tables, 1:many and 1:1 relationships; SQL queries against a given schema; Python easy to medium algorithm problems on arrays, sorting, intervals; ownership behavioral.
+Netflix Senior DE L5: product sense (metrics), ETL design (fact/dimension), Python coding. Onsite: system and solution design: pipelines and debugging scenarios; Python and Spark coding, converting single-threaded solution to Spark, then to real-time streaming, trade-offs; culture fit; partnership and analytic mindset; bar-raiser impact behavioral.
+Apple Software & Data Engineer: refactoring code; code comprehension; system design: data pipeline; behavioral; Spark coding and discussion: internals and optimization. Java multithreading.
+Apple Analytics Data Engineer: Python coding; Spark coding and SQL; behavioral; data pipeline design; data modeling and schema evolution.

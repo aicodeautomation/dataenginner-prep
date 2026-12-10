@@ -1,0 +1,4 @@
+id: I03
+url: https://leetcode.com/discuss/interview-experience/6602394
+type: interview | company: Myntra | title: SDE-1 Data interview | seniority: entry | role: DE | date: 2025-04-01
+Online assessment, 3 coding questions. DSA round: strings, linked list cycle detection, graph problem. System design + data engineering concepts round; heap-based DSA question. Hiring manager: projects and depth of data engineering knowledge. HR behavioral.

@@ -1,0 +1,6 @@
+id: P16
+url: https://poolside.ai/careers/engineer-data
+type: posting | company: poolside | title: Member of Engineering, Data | seniority: unspecified | role: AI-DE
+Produce high-quality datasets to train models. Tools to process, clean, filter, categorize, deduplicate, transform data. Process data at scale. Design distributed systems. Work with other teams.
+Requirements: large scale streaming and batch data processing pipelines. Distributed systems, fault tolerance, performance optimization. Message queues, event-driven architectures, Kafka, Google pub/sub. GCP, AWS, Azure. CI/CD. Containerization. Testing code: unit testing, integration testing. Go or Python; Rust, C++. Git, Docker, k8s, Terraform. Monitoring and alerting Grafana, Prometheus, Datadog.
+Interview: intro call; technical interview(s) with two founding engineers; meet CTO.

@@ -1,0 +1,8 @@
+id: P07r
+url: https://www.wearedevelopers.com/jobs/ext/1992476-data-engineer
+type: posting | company: Cortex | title: Senior Data Engineer | seniority: senior | role: DE
+replaces: P07 (https://apply.workable.com/minderacraft/jobs/view/4DD1FD9548.md failed to load)
+Owns internal data systems and pipelines: ingestion, transformation, warehousing for company-wide reporting. Consolidate a stack spread across Segment, Hevo, BigQuery and Omni into a single source of truth. Partner with GTM operations so AI-driven automation rests on accurate, well-modeled data; own product analytics.
+Responsibilities: own pipelines end to end: ingestion, dbt transformation, BigQuery warehousing, delivery to BI in Omni. Audit and map existing data systems before rebuilding. Build and maintain dbt models with tests, documentation and clear contracts. Establish data quality, observability and reliability practices. Own product analytics: instrumentation, event tracking, data models for usage and adoption, metrics for GTM and product teams. Build data foundations for AI automation. Prepare for high-volume and streaming ingestion such as telemetry via OpenTelemetry.
+Requirements: 4+ years building and owning production data pipelines. dbt, a cloud data warehouse (BigQuery), ETL/ELT tooling. Strong SQL and Python. Solid data modeling judgment with a focus on quality, testing and reliability. Map and rationalize a messy environment. Strong communication with non-engineering stakeholders. Fluent, critical use of AI in daily engineering work, reviewing AI output like a teammate's pull request.
+Nice to have: high-volume or streaming systems (ClickHouse, OpenTelemetry), CDP/ETL tools (Segment, Hevo). Startup experience.

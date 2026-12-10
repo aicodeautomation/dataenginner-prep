@@ -1,0 +1,5 @@
+id: P23
+url: https://www.themuse.com/jobs/appliedmaterials/2026-data-engineer-new-college-grad-bachelorsmasters-austin-tx
+type: posting | company: Applied Materials | title: 2026 Data Engineer New College Grad | seniority: entry | role: DE | date: 2026-05-14
+Data pipelines using python and cloud technologies. Optimize extraction, loading, transformation (ETL). Data quality and access controls per data policy. Code reviews, testing, debugging. Learn new tools.
+Qualifications: Python and SQL. Cloud services (GCP, Azure, AWS). Data engineering principles, data structures, and algorithms. REST APIs, data models, formats (parquet, avro, delta, iceberg). Communication and collaboration. Growth mindset, ownership.

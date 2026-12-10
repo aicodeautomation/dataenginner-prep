@@ -1,0 +1,5 @@
+id: P14
+url: https://talent.emcap.com/companies/arcee-ai-2/jobs/38899641-data-engineer-llm-training-data
+type: posting | company: Arcee AI | title: Data Engineer: LLM Training Data | seniority: unspecified | role: AI-DE
+Source and acquire high-quality datasets. Pipelines that convert raw data into formats for LLM training. Clean and preprocess: missing values, normalization, deduplication, data quality. Data validation and monitoring. Augment datasets with public data and synthetically-generated data. Work with researchers and ML engineers. Optimize data storage and retrieval.
+Requirements: Python and SQL; Apache Spark and Apache Kafka. AWS, S3, BigQuery, Redshift. ETL processes. Data quality best practices, data integrity. Large-scale datasets and distributed processing. ML concepts and data requirements for training LLMs. MLOps. Communication with technical and non-technical stakeholders.

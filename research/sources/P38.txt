@@ -1,0 +1,5 @@
+id: P38
+url: https://builtin.com/job/data-engineer-l5-ads/8166423
+type: posting | company: Netflix | title: Data Engineer (L5) - Ads | seniority: senior | role: DE
+Core data products for Ads; data from multiple sources. Model tables; large-scale data processing. Partner with analytics engineers, data scientists for analysis, ML, reporting. Governance for sensitive datasets (privacy). Partnerships.
+Requirements: ambiguity. Explain complex data problems clearly. Data at scale; privacy and business impact. Batch or streaming production pipelines with Spark, Flink, Hive. Data modeling and data architecture. Clean code. Data quality. Ideally: data privacy, GDPR; data warehousing, modeling for batch and streaming; Python, Scala, Java, SQL; performant pipelines, optimizing workflows; Spark, Flink, stream processing, Hive, Presto; APIs.

@@ -1,0 +1,4 @@
+id: I05
+url: https://www.teamblind.com/post/meta-senior-data-engineer-interview-bwbdmywp
+type: interview | company: Meta | title: Meta Senior Data Engineer interview (Blind) | seniority: senior | role: DE | date: 2025-01-16
+Technical screen: SQL and Python coding; 5 sql and 5 python in short time; SQL starts easy then increasing complexity; Python LC easy with multiple steps and passing test cases; talk through edge cases. Panel: python, sql, charts based question (metrics) and data modeling; comfortable with list and dictionary, nested logic; review data models for other tech platforms.

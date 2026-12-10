@@ -1,0 +1,5 @@
+id: P40
+url: https://google.com/about/careers/applications/jobs/results/90752211805446854-ai-data-engineer-i
+type: posting | company: Google Cloud | title: AI Data Engineer I, Professional Services | seniority: mid | role: AI-DE
+Minimum: 5 years data processing software (Spark, Beam) and algorithms. Client-facing projects, troubleshooting. Database administration or data engineering; Java, Python, or SQL. Preferred: GCP Professional Data Engineer; machine learning solutions; data warehouses, warehouse architectures, ETL/ELT, reporting; production LLM/GenAI systems: multi-agent orchestration, agent frameworks, tool and function calling, RAG, prompt/context; big data solutions.
+Responsibilities: technical advisor on Big Data and AI; recommendations, sample code, presentations to varied audiences (communication); analyze on-premises and cloud database environments, design for performance on Google Cloud.

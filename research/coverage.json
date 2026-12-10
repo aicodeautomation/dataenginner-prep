@@ -1,0 +1,546 @@
+{
+  "after": {
+    "mean": 0.8535527544351073,
+    "pooled": 0.8416666666666667,
+    "rows": [
+      {
+        "id": "P07r",
+        "company": "Cortex",
+        "title": "Senior Data Engineer",
+        "seniority": "senior",
+        "role": "DE",
+        "url": "https://www.wearedevelopers.com/jobs/ext/1992476-data-engineer",
+        "mentioned": 12,
+        "covered": [
+          "communication",
+          "data_quality",
+          "elt_tools",
+          "etl_elt",
+          "llm_training_data",
+          "modeling_general",
+          "observability",
+          "python",
+          "sql_core",
+          "streaming",
+          "warehouse"
+        ],
+        "missing": [
+          "metrics_product"
+        ],
+        "coverage": 0.9166666666666666
+      },
+      {
+        "id": "P08",
+        "company": "R Systems",
+        "title": "AI Data Engineer",
+        "seniority": "unspecified",
+        "role": "AI-DE",
+        "url": "https://wellfound.com/jobs/5227922-ai-data-engineer",
+        "mentioned": 21,
+        "covered": [
+          "cost",
+          "data_quality",
+          "etl_elt",
+          "lakehouse",
+          "llm_training_data",
+          "ml_features",
+          "modeling_general",
+          "observability",
+          "orchestration",
+          "pipeline_design",
+          "pyspark",
+          "python",
+          "rag_embeddings",
+          "sql_core",
+          "streaming",
+          "warehouse"
+        ],
+        "missing": [
+          "agents_mcp",
+          "ai_assisted",
+          "cloud_iac",
+          "governance",
+          "testing_cicd"
+        ],
+        "coverage": 0.7619047619047619
+      },
+      {
+        "id": "P15",
+        "company": "Moonvalley",
+        "title": "AI Data Engineer",
+        "seniority": "mid",
+        "role": "AI-DE",
+        "url": "https://www.workatastartup.com/jobs/75104",
+        "mentioned": 6,
+        "covered": [
+          "data_quality",
+          "observability",
+          "orchestration",
+          "pyspark",
+          "python"
+        ],
+        "missing": [
+          "cloud_iac"
+        ],
+        "coverage": 0.8333333333333334
+      },
+      {
+        "id": "P18",
+        "company": "Kong",
+        "title": "Data Platform Engineer, Business Intelligence",
+        "seniority": "unspecified",
+        "role": "DE",
+        "url": "https://jobs.lever.co/kong/f38b99d3-143c-4780-b103-3139744d3635",
+        "mentioned": 14,
+        "covered": [
+          "communication",
+          "dimensional",
+          "elt_tools",
+          "etl_elt",
+          "incidents_debugging",
+          "modeling_general",
+          "orchestration",
+          "python",
+          "sql_core",
+          "streaming",
+          "warehouse"
+        ],
+        "missing": [
+          "cloud_iac",
+          "governance",
+          "sql_perf"
+        ],
+        "coverage": 0.7857142857142857
+      },
+      {
+        "id": "P19",
+        "company": "Snowplow",
+        "title": "Data Engineer",
+        "seniority": "unspecified",
+        "role": "DE",
+        "url": "https://jobs.lever.co/snowplow/bce4f802-3d2e-403f-b7bd-79d4b474ed32",
+        "mentioned": 9,
+        "covered": [
+          "communication",
+          "elt_tools",
+          "etl_elt",
+          "modeling_general",
+          "python",
+          "sql_core",
+          "streaming",
+          "warehouse"
+        ],
+        "missing": [
+          "testing_cicd"
+        ],
+        "coverage": 0.8888888888888888
+      },
+      {
+        "id": "P21r",
+        "company": "H1",
+        "title": "Staff Data Engineer, Real World Evidence",
+        "seniority": "staff+",
+        "role": "DE",
+        "url": "https://www.wearedevelopers.com/en/jobs/ext/6351134/data-engineering",
+        "mentioned": 15,
+        "covered": [
+          "ambiguity",
+          "communication",
+          "cost",
+          "incidents_debugging",
+          "lakehouse",
+          "orchestration",
+          "ownership_leadership",
+          "pipeline_design",
+          "pyspark",
+          "python",
+          "sql_core",
+          "streaming"
+        ],
+        "missing": [
+          "ai_assisted",
+          "cloud_iac",
+          "testing_cicd"
+        ],
+        "coverage": 0.8
+      },
+      {
+        "id": "P26",
+        "company": "C the Signs",
+        "title": "AI Data Engineer",
+        "seniority": "unspecified",
+        "role": "AI-DE",
+        "url": "https://apply.workable.com/c-the-signs/jobs/view/0BC90FBDB6",
+        "mentioned": 17,
+        "covered": [
+          "communication",
+          "data_quality",
+          "dsa",
+          "etl_elt",
+          "incidents_debugging",
+          "llm_training_data",
+          "ml_features",
+          "modeling_general",
+          "observability",
+          "orchestration",
+          "pyspark",
+          "python",
+          "python_data",
+          "storage_layout",
+          "warehouse"
+        ],
+        "missing": [
+          "cloud_iac",
+          "governance"
+        ],
+        "coverage": 0.8823529411764706
+      },
+      {
+        "id": "P27",
+        "company": "Moonvalley",
+        "title": "AI Data Engineering Lead",
+        "seniority": "senior",
+        "role": "AI-DE",
+        "url": "https://www.workatastartup.com/jobs/75017",
+        "mentioned": 9,
+        "covered": [
+          "communication",
+          "data_quality",
+          "llm_training_data",
+          "orchestration",
+          "ownership_leadership",
+          "pyspark",
+          "python"
+        ],
+        "missing": [
+          "cloud_iac",
+          "governance"
+        ],
+        "coverage": 0.7777777777777778
+      },
+      {
+        "id": "P33",
+        "company": "Netflix",
+        "title": "Data Engineer (L6), Ads Signals and Measurement",
+        "seniority": "staff+",
+        "role": "DE",
+        "url": "https://portfoliojobs.tcv.com/companies/netflix/jobs/92526376-data-engineer-l6-ads-signals-and-measurement",
+        "mentioned": 9,
+        "covered": [
+          "ambiguity",
+          "communication",
+          "incremental_idempotent",
+          "ownership_leadership",
+          "pyspark",
+          "sql_patterns",
+          "storage_layout",
+          "streaming"
+        ],
+        "missing": [
+          "governance"
+        ],
+        "coverage": 0.8888888888888888
+      },
+      {
+        "id": "P36",
+        "company": "Amazon",
+        "title": "Data Engineer I",
+        "seniority": "entry",
+        "role": "DE",
+        "url": "https://jobs.anitab.org/companies/amazon-3-60ad394d-c673-4474-9694-344b0cae748f/jobs/78510813-data-engineer-i-amazon",
+        "mentioned": 8,
+        "covered": [
+          "dsa",
+          "etl_elt",
+          "modeling_general",
+          "pipeline_design",
+          "pyspark",
+          "python",
+          "sql_core",
+          "warehouse"
+        ],
+        "missing": [],
+        "coverage": 1.0
+      }
+    ]
+  },
+  "before": {
+    "mean": 0.5056605975723623,
+    "pooled": 0.49166666666666664,
+    "rows": [
+      {
+        "id": "P07r",
+        "company": "Cortex",
+        "title": "Senior Data Engineer",
+        "seniority": "senior",
+        "role": "DE",
+        "url": "https://www.wearedevelopers.com/jobs/ext/1992476-data-engineer",
+        "mentioned": 12,
+        "covered": [
+          "data_quality",
+          "elt_tools",
+          "etl_elt",
+          "modeling_general",
+          "sql_core",
+          "streaming",
+          "warehouse"
+        ],
+        "missing": [
+          "communication",
+          "llm_training_data",
+          "metrics_product",
+          "observability",
+          "python"
+        ],
+        "coverage": 0.5833333333333334
+      },
+      {
+        "id": "P08",
+        "company": "R Systems",
+        "title": "AI Data Engineer",
+        "seniority": "unspecified",
+        "role": "AI-DE",
+        "url": "https://wellfound.com/jobs/5227922-ai-data-engineer",
+        "mentioned": 21,
+        "covered": [
+          "data_quality",
+          "etl_elt",
+          "lakehouse",
+          "modeling_general",
+          "orchestration",
+          "pyspark",
+          "rag_embeddings",
+          "sql_core",
+          "streaming",
+          "warehouse"
+        ],
+        "missing": [
+          "agents_mcp",
+          "ai_assisted",
+          "cloud_iac",
+          "cost",
+          "governance",
+          "llm_training_data",
+          "ml_features",
+          "observability",
+          "pipeline_design",
+          "python",
+          "testing_cicd"
+        ],
+        "coverage": 0.47619047619047616
+      },
+      {
+        "id": "P15",
+        "company": "Moonvalley",
+        "title": "AI Data Engineer",
+        "seniority": "mid",
+        "role": "AI-DE",
+        "url": "https://www.workatastartup.com/jobs/75104",
+        "mentioned": 6,
+        "covered": [
+          "data_quality",
+          "orchestration",
+          "pyspark"
+        ],
+        "missing": [
+          "cloud_iac",
+          "observability",
+          "python"
+        ],
+        "coverage": 0.5
+      },
+      {
+        "id": "P18",
+        "company": "Kong",
+        "title": "Data Platform Engineer, Business Intelligence",
+        "seniority": "unspecified",
+        "role": "DE",
+        "url": "https://jobs.lever.co/kong/f38b99d3-143c-4780-b103-3139744d3635",
+        "mentioned": 14,
+        "covered": [
+          "dimensional",
+          "elt_tools",
+          "etl_elt",
+          "modeling_general",
+          "orchestration",
+          "sql_core",
+          "streaming",
+          "warehouse"
+        ],
+        "missing": [
+          "cloud_iac",
+          "communication",
+          "governance",
+          "incidents_debugging",
+          "python",
+          "sql_perf"
+        ],
+        "coverage": 0.5714285714285714
+      },
+      {
+        "id": "P19",
+        "company": "Snowplow",
+        "title": "Data Engineer",
+        "seniority": "unspecified",
+        "role": "DE",
+        "url": "https://jobs.lever.co/snowplow/bce4f802-3d2e-403f-b7bd-79d4b474ed32",
+        "mentioned": 9,
+        "covered": [
+          "elt_tools",
+          "etl_elt",
+          "modeling_general",
+          "sql_core",
+          "streaming",
+          "warehouse"
+        ],
+        "missing": [
+          "communication",
+          "python",
+          "testing_cicd"
+        ],
+        "coverage": 0.6666666666666666
+      },
+      {
+        "id": "P21r",
+        "company": "H1",
+        "title": "Staff Data Engineer, Real World Evidence",
+        "seniority": "staff+",
+        "role": "DE",
+        "url": "https://www.wearedevelopers.com/en/jobs/ext/6351134/data-engineering",
+        "mentioned": 15,
+        "covered": [
+          "lakehouse",
+          "orchestration",
+          "pyspark",
+          "sql_core",
+          "streaming"
+        ],
+        "missing": [
+          "ai_assisted",
+          "ambiguity",
+          "cloud_iac",
+          "communication",
+          "cost",
+          "incidents_debugging",
+          "ownership_leadership",
+          "pipeline_design",
+          "python",
+          "testing_cicd"
+        ],
+        "coverage": 0.3333333333333333
+      },
+      {
+        "id": "P26",
+        "company": "C the Signs",
+        "title": "AI Data Engineer",
+        "seniority": "unspecified",
+        "role": "AI-DE",
+        "url": "https://apply.workable.com/c-the-signs/jobs/view/0BC90FBDB6",
+        "mentioned": 17,
+        "covered": [
+          "data_quality",
+          "etl_elt",
+          "modeling_general",
+          "orchestration",
+          "pyspark",
+          "storage_layout",
+          "warehouse"
+        ],
+        "missing": [
+          "cloud_iac",
+          "communication",
+          "dsa",
+          "governance",
+          "incidents_debugging",
+          "llm_training_data",
+          "ml_features",
+          "observability",
+          "python",
+          "python_data"
+        ],
+        "coverage": 0.4117647058823529
+      },
+      {
+        "id": "P27",
+        "company": "Moonvalley",
+        "title": "AI Data Engineering Lead",
+        "seniority": "senior",
+        "role": "AI-DE",
+        "url": "https://www.workatastartup.com/jobs/75017",
+        "mentioned": 9,
+        "covered": [
+          "data_quality",
+          "orchestration",
+          "pyspark"
+        ],
+        "missing": [
+          "cloud_iac",
+          "communication",
+          "governance",
+          "llm_training_data",
+          "ownership_leadership",
+          "python"
+        ],
+        "coverage": 0.3333333333333333
+      },
+      {
+        "id": "P33",
+        "company": "Netflix",
+        "title": "Data Engineer (L6), Ads Signals and Measurement",
+        "seniority": "staff+",
+        "role": "DE",
+        "url": "https://portfoliojobs.tcv.com/companies/netflix/jobs/92526376-data-engineer-l6-ads-signals-and-measurement",
+        "mentioned": 9,
+        "covered": [
+          "incremental_idempotent",
+          "pyspark",
+          "sql_patterns",
+          "storage_layout",
+          "streaming"
+        ],
+        "missing": [
+          "ambiguity",
+          "communication",
+          "governance",
+          "ownership_leadership"
+        ],
+        "coverage": 0.5555555555555556
+      },
+      {
+        "id": "P36",
+        "company": "Amazon",
+        "title": "Data Engineer I",
+        "seniority": "entry",
+        "role": "DE",
+        "url": "https://jobs.anitab.org/companies/amazon-3-60ad394d-c673-4474-9694-344b0cae748f/jobs/78510813-data-engineer-i-amazon",
+        "mentioned": 8,
+        "covered": [
+          "etl_elt",
+          "modeling_general",
+          "pyspark",
+          "sql_core",
+          "warehouse"
+        ],
+        "missing": [
+          "dsa",
+          "pipeline_design",
+          "python"
+        ],
+        "coverage": 0.625
+      }
+    ]
+  },
+  "strict_after": {
+    "mean": 0.6215406162464986,
+    "pooled": 0.6333333333333333
+  },
+  "missing_after": {
+    "cloud_iac": 6,
+    "governance": 5,
+    "testing_cicd": 3,
+    "ai_assisted": 2,
+    "agents_mcp": 1,
+    "metrics_product": 1,
+    "sql_perf": 1
+  }
+}

@@ -1,0 +1,5 @@
+id: P28
+url: https://outerjoin.us/remote-jobs/lead-data-engineer-1-at-new-relic
+type: posting | company: New Relic (per board URL) | title: Lead Data Engineer | seniority: staff+ | role: DE
+Resilient, scalable pipelines with Kafka, Fivetran, Snowflake, Airflow, dbt. Data platform rollout; data integrity, performance, security. Work with data scientists, analysts. Ingestion, ETL, data quality frameworks. Tune data workflows and SQL queries for performance. Technical leadership, mentor junior engineers. Storage, processing, monitoring. On-call SEV-1 incidents.
+Requirements: 5+ years. Snowflake, Airflow, dbt: data modeling, ETL, data quality. SQL and query performance optimization. Data warehousing, dimensional modeling, data integration. AWS, Azure, GCP. Python. Troubleshooting. Communication. Leadership, mentoring. Bonus: streaming Kafka or Flink; Docker or Kubernetes; Spark or Hadoop; data governance, security, compliance; CI/CD.

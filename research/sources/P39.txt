@@ -1,0 +1,5 @@
+id: P39
+url: https://google.com/about/careers/applications/jobs/results/120374375760175814-senior-data-engineer
+type: posting | company: Google | title: Senior Data Engineer, gTech Users and Products | seniority: senior | role: DE
+Architecture and technical roadmap for large-scale data products, pipelines, reporting systems. Scope ambiguous technical problems. Architectural constraints across data sources, storage, latency/frequency needs; components that scale. Apply AI and machine learning to automate workflows; productionize models in distributed data pipelines. Work with leadership to turn business needs into data architecture.
+Minimum: 5 years designing data pipelines and dimensional data models for synchronous and asynchronous integration. 5 years coding. 5 years data infrastructure and data models via exploratory queries. Preferred: integrating AI/LLMs in distributed data pipelines; mentoring, architectural standards, test coverage, documentation; owning ambiguous initiatives; communication, influence cross-functional and executive partners.
