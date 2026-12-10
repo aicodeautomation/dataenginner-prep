@@ -171,6 +171,12 @@ export function LessonAnimation({
     const mix = easeInOut(seg.t)
     stage = (
       <div className="anim-fade">
+        {/* Every step, laid out unseen in the same cell, so the canvas keeps the largest step's size throughout. */}
+        {steps.map((s, i) => (
+          <div key={s.id} className="anim-layer anim-sizer" aria-hidden="true" inert>
+            <Visual stepIndex={i} playing={false} stepId={sceneOf(s)} flowId={s.flowId} />
+          </div>
+        ))}
         {fading ? (
           <div className="anim-layer" aria-hidden="true" style={{ opacity: 1 - mix }}>
             <Visual stepIndex={from} playing={false} stepId={sceneOf(steps[from])} flowId={steps[from]?.flowId} />
@@ -202,8 +208,24 @@ export function LessonAnimation({
       {captions ? (
         <figcaption className="anim-caption" data-caption>
           <span className="anim-caption-step">Step {captionIndex + 1}</span>
-          <span aria-live="polite">{captionOf(captionStep)}</span>
-          {reduced && changed ? <span className="anim-caption-note">What changed is outlined.</span> : null}
+          {/* The caption box is as tall as the longest caption, so the controls below never move. */}
+          <span className="anim-caption-text">
+            <span aria-live="polite">
+              {captionOf(captionStep)}
+              {reduced ? (
+                <span className="anim-caption-note" style={changed ? undefined : { visibility: 'hidden' }}>
+                  {' '}
+                  What changed is outlined.
+                </span>
+              ) : null}
+            </span>
+            {steps.map((s) => (
+              <span key={s.id} className="anim-caption-sizer" aria-hidden="true">
+                {captionOf(s)}
+                {reduced ? <span className="anim-caption-note"> What changed is outlined.</span> : null}
+              </span>
+            ))}
+          </span>
         </figcaption>
       ) : (
         <figcaption className="sr-only" aria-live="polite">

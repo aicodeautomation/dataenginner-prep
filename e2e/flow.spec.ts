@@ -126,9 +126,29 @@ test.describe('reduced motion', () => {
       document.getAnimations().filter((a) => a.playState === 'running' && Number(a.effect?.getTiming().duration ?? 0) > 50).length,
     )
     expect(running).toBe(0)
-    await expect(page.locator('.anim-caption-note')).toHaveText('What changed is outlined.')
+    await expect(page.locator('.anim-caption [aria-live] .anim-caption-note')).toBeVisible()
+    await expect(page.locator('.anim-caption [aria-live]')).toContainText('What changed is outlined.')
     await expect(page.locator('.flat-scene .is-changed').first()).toBeVisible()
     await expect(page.getByRole('button', { name: 'Reduce motion' })).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  test('the canvas and caption keep one size on every step', async ({ page }) => {
+    // A table lesson whose steps differ most in height.
+    await freshVisit(page, '/lessons/model-star/1')
+    const count = Number((await page.locator('.anim-count').textContent())?.split('/')[1])
+    const sizes = new Set<string>()
+    const controls = new Set<number>()
+    for (let i = 0; i < count; i += 1) {
+      if (i) await page.getByRole('button', { name: 'Next step' }).click()
+      await expect(page.locator('.anim-count')).toContainText(`${i + 1} /`)
+      const stage = await page.locator('.anim-stage').boundingBox()
+      const caption = await page.locator('.anim-caption').boundingBox()
+      sizes.add(`${Math.round(stage!.width)}x${Math.round(stage!.height)} ${Math.round(caption!.height)}`)
+      // Measured from the canvas top, so page scrolling doesn't count.
+      controls.add(Math.round((await page.locator('.anim-controls').boundingBox())!.y - stage!.y))
+    }
+    expect([...sizes]).toHaveLength(1)
+    expect([...controls]).toHaveLength(1)
   })
 
   test('the learner can turn motion back on for this site', async ({ page }) => {

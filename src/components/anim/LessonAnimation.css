@@ -33,6 +33,11 @@
   min-width: 0;
 }
 
+.anim-sizer {
+  visibility: hidden;
+  pointer-events: none;
+}
+
 .anim-stage.is-fade .anim-layer *,
 .anim-stage.is-fade .anim-layer *::before,
 .anim-stage.is-fade .anim-layer *::after {
@@ -62,6 +67,20 @@
   letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
   color: var(--copper-bright);
+}
+
+.anim-caption-text {
+  display: grid;
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.anim-caption-text > * {
+  grid-area: 1 / 1;
+}
+
+.anim-caption-sizer {
+  visibility: hidden;
 }
 
 .anim-caption-note {
