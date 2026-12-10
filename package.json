@@ -12,6 +12,7 @@
     "verify": "npm run lint && npm run test && npm run build"
   },
   "dependencies": {
+    "@electric-sql/pglite": "^0.6.3",
     "@fontsource/fraunces": "^5.3.1",
     "@fontsource/source-sans-3": "^5.3.2",
     "react": "^19.3.1",

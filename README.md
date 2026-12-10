@@ -22,11 +22,39 @@ Static assets land in `dist/` and are ready for any static host or Vercel.
 
 ## Lessons
 
-1. SQL window functions (`sql-windows`, SQL)
-2. Shuffle and distributed join (`shuffle-join`, Spark)
-3. CDC merge into SCD Type 2 (`cdc-merge`, Pipelines)
-4. Star schema grain (`star-grain`, Data modeling)
-5. Medallion with a quality gate (`medallion-flow`, Pipelines)
-6. Skew and a salted join (`skew-salt`, Spark)
+70 lessons in 10 tracks, ordered by how often each topic comes up in 2026 data engineer and AI data
+engineer interviews (see `research/`). Inside a track, lessons follow their prerequisites, then evidence.
 
-Warehousing, streaming, system design, and behavioral are on the index as Coming soon.
+| Track | Lessons | Interview weight |
+|---|---|---|
+| SQL | 12 | 0.84 |
+| Pipelines | 11 | 0.73 |
+| Python coding | 3 | 0.73 |
+| Data modeling | 9 | 0.69 |
+| Streaming | 7 | 0.60 |
+| Spark | 8 | 0.58 |
+| System design | 3 | 0.55 |
+| Storage and lakehouse | 6 | 0.46 |
+| Behavioral | 2 | 0.45 |
+| Data for AI | 9 | 0.19 |
+
+Every lesson ends with a timed interview exercise (`/lessons/<id>/exercise`): a prompt, a timer,
+a rubric to score yourself and a model answer.
+
+- 26 SQL exercises run in the browser against Postgres (PGlite) and are checked against expected rows.
+  `npm test` runs every model answer and checks that each starter fails.
+- 28 Python and PySpark exercises live in `exercises/` and run with pytest (see `exercises/README.md`).
+- 16 design, behavioral and explain-it exercises are scored with the rubric.
+
+## Research
+
+`research/` holds the evidence the curriculum is built on:
+
+- `sources/`: 36 postings and interview reports (2025 and 2026), with their links.
+- `codebook.py`, `build_matrix.py`: topic coding and the frequency matrix by stage and seniority (`matrix.md`).
+- `build_gaps.py`: the keep, cut, merge and add table (`gaps.md`) and `src/lessons/evidence.generated.ts`.
+- `holdout/`, `coverage.py`: 10 postings held out before coding, used to score coverage (`coverage.md`).
+
+```bash
+cd research && python3 build_matrix.py && python3 build_gaps.py && python3 coverage.py
+```

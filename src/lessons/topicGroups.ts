@@ -1,11 +1,21 @@
+import { TRACK_WEIGHT } from './evidence.generated'
 import type { TopicGroup } from './types'
 
-/** Tracks in the order a learner should meet them. Each is a ladder from basics to what is new. */
-export const topicGroups: TopicGroup[] = [
+/**
+ * Every track, each a ladder from basics to what is new. The course shows them
+ * in order of interview weight from the interview study (research/matrix.md),
+ * heaviest first, so the time a learner spends follows what loops ask.
+ */
+const groups: TopicGroup[] = [
   {
     id: 'sql',
     title: 'SQL',
     blurb: 'How a query runs, then joins, windows, dedupe, and reading a plan.',
+  },
+  {
+    id: 'python',
+    title: 'Python coding',
+    blurb: 'Dicts, sets and parsing, then heaps and intervals, timed and tested.',
   },
   {
     id: 'modeling',
@@ -20,7 +30,7 @@ export const topicGroups: TopicGroup[] = [
   {
     id: 'pipelines',
     title: 'Pipelines',
-    blurb: 'Incremental loads, idempotency, CDC, and checks that fail the job.',
+    blurb: 'Incremental loads, idempotency, CDC, quality gates, contracts and observability.',
   },
   {
     id: 'spark',
@@ -40,7 +50,7 @@ export const topicGroups: TopicGroup[] = [
   {
     id: 'system-design',
     title: 'System design',
-    blurb: 'Ingest, store, transform, serve, and the backfill story.',
+    blurb: 'A framework for the round, a clickstream design, and cost.',
   },
   {
     id: 'behavioral',
@@ -48,3 +58,5 @@ export const topicGroups: TopicGroup[] = [
     blurb: 'Bad data, failed jobs, and the tradeoff you would actually make.',
   },
 ]
+
+export const topicGroups: TopicGroup[] = [...groups].sort((a, b) => (TRACK_WEIGHT[b.id] ?? 0) - (TRACK_WEIGHT[a.id] ?? 0))
