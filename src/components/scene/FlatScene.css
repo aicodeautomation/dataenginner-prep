@@ -15,19 +15,22 @@
   stroke-width: 1.5;
 }
 
-/* Positions and fades are drawn frame by frame by the lesson player, not by CSS. */
+/* Positions and fades are drawn frame by frame by the lesson player; only the highlight ring eases by CSS. */
 .fs-shadow {
   flood-color: var(--ink);
   flood-opacity: 0.12;
 }
 
 /*
- * Signalling: the elements this step changes carry a highlight; while the
- * playhead moves, everything else steps back so the change is the one thing
- * that moves.
+ * Signalling: the elements this step changes carry a copper ring. The ring
+ * eases on and off; nothing else in the scene changes look between frames, so
+ * a step never flickers.
  */
-.flat-scene.is-moving.has-focus :is(.fs-box, .fs-token, .fs-note, .fs-link, .fs-join):not(.is-changed) {
-  filter: saturate(0.4);
+.fs-token-pill,
+.fs-note rect {
+  transition:
+    stroke var(--dur-base) var(--ease),
+    stroke-width var(--dur-base) var(--ease);
 }
 
 .fs-token-pill {

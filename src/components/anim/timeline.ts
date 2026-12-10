@@ -20,8 +20,17 @@ export function clamp01(t: number): number {
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 
-/** Frame elements carry an opacity once interpolated; 1 when absent. */
-export type Faded<T> = T & { opacity?: number }
+/**
+ * Frame elements carry an opacity once interpolated; 1 when absent. An element
+ * whose look changes (tone, colour, tag, text) is drawn twice while it moves:
+ * the old look dissolves into the new one instead of switching in one frame.
+ * The outgoing copy is a ghost, with its own render key.
+ */
+export type Faded<T> = T & { opacity?: number; ghost?: boolean; rk?: string }
+
+/** Dissolve weights: both looks are fully drawn at the midpoint, so the picture never dips. */
+const outWeight = (t: number) => Math.min(1, 2 * (1 - t))
+const inWeight = (t: number) => Math.min(1, 2 * t)
 
 export type TweenFrame = Omit<SceneFrame, 'boxes' | 'tokens' | 'links' | 'notes' | 'joins'> & {
   boxes: Faded<SceneBox>[]
@@ -58,54 +67,81 @@ const visibleOpacity = (v: boolean) => (v ? 1 : 0)
 export function lerpFrame(a: SceneFrame, b: SceneFrame, rawT: number): TweenFrame {
   const t = easeInOut(rawT)
   const am = byId(a.boxes)
-  const boxes = b.boxes.map((box): Faded<SceneBox> => {
+  const boxes: Faded<SceneBox>[] = []
+  for (const box of b.boxes) {
     const p = am.get(box.id)
-    if (!p) return { ...box, opacity: visibleOpacity(box.visible) * t }
-    return {
-      ...box,
+    if (!p) {
+      boxes.push({ ...box, opacity: visibleOpacity(box.visible) * t })
+      continue
+    }
+    const opacity = lerp(visibleOpacity(p.visible), visibleOpacity(box.visible), t)
+    const geometry = {
       x: lerp(p.x, box.x, t),
       y: lerp(p.y, box.y, t),
       w: lerp(p.w, box.w, t),
       h: lerp(p.h, box.h, t),
       meter: box.meter === undefined ? undefined : lerp(p.meter ?? 0, box.meter, t),
-      label: t < 0.5 ? p.label : box.label,
-      sub: t < 0.5 ? p.sub : box.sub,
-      tone: t < 0.5 ? p.tone : box.tone,
       visible: p.visible || box.visible,
-      opacity: lerp(visibleOpacity(p.visible), visibleOpacity(box.visible), t),
     }
-  })
+    const restyled = p.tone !== box.tone || p.label !== box.label || p.sub !== box.sub
+    if (restyled && t > 0 && t < 1 && p.visible) {
+      boxes.push({ ...p, ...geometry, opacity: opacity * outWeight(t), ghost: true, rk: `${box.id}~was` })
+      boxes.push({ ...box, ...geometry, opacity: opacity * inWeight(t) })
+    } else {
+      boxes.push({ ...(restyled && t <= 0 ? p : box), ...geometry, opacity })
+    }
+  }
 
   // Tokens leave one after another by their order, so a group of rows reads as a flow.
   const tm = byId(a.tokens)
   const maxOrder = Math.max(0, ...b.tokens.map((tok) => tok.order ?? 0))
-  const tokens = b.tokens.map((tok): Faded<SceneToken> => {
+  const tokens: Faded<SceneToken>[] = []
+  for (const tok of b.tokens) {
     const p = tm.get(tok.id)
     const delay = maxOrder > 0 ? ((tok.order ?? 0) / maxOrder) * STAGGER_SPAN : 0
     const lt = easeInOut((rawT - delay) / (1 - (maxOrder > 0 ? STAGGER_SPAN : 0)))
-    if (!p) return { ...tok, opacity: visibleOpacity(tok.visible) * lt }
+    if (!p) {
+      tokens.push({ ...tok, opacity: visibleOpacity(tok.visible) * lt })
+      continue
+    }
     const dimFrom = p.dim ? 0.32 : 1
     const dimTo = tok.dim ? 0.32 : 1
-    return {
-      ...tok,
+    const opacity = lerp(visibleOpacity(p.visible) * dimFrom, visibleOpacity(tok.visible) * dimTo, lt)
+    const geometry = {
       x: lerp(p.x, tok.x, lt),
       y: lerp(p.y, tok.y, lt),
       w: lerp(p.w ?? 15, tok.w ?? 15, lt),
-      label: lt < 0.5 ? p.label : tok.label,
-      hue: lt < 0.5 ? p.hue : tok.hue,
-      tag: lt < 0.5 ? p.tag : tok.tag,
       dim: false,
       visible: p.visible || tok.visible,
-      opacity: lerp(visibleOpacity(p.visible) * dimFrom, visibleOpacity(tok.visible) * dimTo, lt),
     }
-  })
+    const restyled = p.hue !== tok.hue || p.tag !== tok.tag || p.label !== tok.label || p.shape !== tok.shape
+    if (restyled && lt > 0 && lt < 1 && p.visible) {
+      tokens.push({ ...p, ...geometry, opacity: opacity * outWeight(lt), ghost: true, rk: `${tok.id}~was` })
+      tokens.push({ ...tok, ...geometry, opacity: opacity * inWeight(lt) })
+    } else {
+      tokens.push({ ...(restyled && lt <= 0 ? p : tok), ...geometry, opacity })
+    }
+  }
 
   const links = presence(a.links, b.links, t, (x, y, k) => ({
     ...y,
     from: [lerp(x.from[0], y.from[0], k), lerp(x.from[1], y.from[1], k)] as [number, number],
     to: [lerp(x.to[0], y.to[0], k), lerp(x.to[1], y.to[1], k)] as [number, number],
   }))
-  const notes = presence(a.notes, b.notes, t, (x, y, k) => (x.text === y.text ? { ...y, x: lerp(x.x, y.x, k), y: lerp(x.y, y.y, k) } : y))
+  // A note that says something new dissolves into its new text rather than swapping in one frame.
+  const notes: Faded<SceneNote>[] = []
+  const nm = byId(a.notes)
+  const nb = byId(b.notes)
+  for (const note of b.notes) {
+    const p = nm.get(note.id)
+    if (!p) notes.push({ ...note, opacity: t })
+    else if (p.text === note.text && p.tone === note.tone) notes.push({ ...note, x: lerp(p.x, note.x, t), y: lerp(p.y, note.y, t), opacity: 1 })
+    else {
+      if (t < 1) notes.push({ ...p, opacity: 1 - t, ghost: true, rk: `${note.id}~was` })
+      notes.push({ ...note, opacity: t })
+    }
+  }
+  for (const note of a.notes) if (!nb.has(note.id)) notes.push({ ...note, opacity: 1 - t })
   const joins = presence(a.joins, b.joins, t, (x, y, k) => ({ ...y, x: lerp(x.x, y.x, k), y: lerp(x.y, y.y, k) }))
 
   let bars = b.bars

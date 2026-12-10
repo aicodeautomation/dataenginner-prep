@@ -22,7 +22,7 @@ type Props = {
   label: string
   /** Ids of the elements this step changes. They get a highlight, so the eye goes to the one idea. */
   changed?: Set<string>
-  /** True while the playhead is between two steps. Unchanged elements step back while it moves. */
+  /** True while the playhead is between two steps: data flows along links only then. */
   moving?: boolean
 }
 
@@ -30,6 +30,10 @@ const op = (item: object) => {
   const { opacity, visible } = item as { opacity?: number; visible?: boolean }
   return visible === false ? 0 : (opacity ?? 1)
 }
+
+/** A dissolving element is drawn twice; the outgoing copy has its own key and no data-id. */
+const rkOf = (item: { id: string }) => (item as { rk?: string }).rk ?? item.id
+const ghostOf = (item: object) => Boolean((item as { ghost?: boolean }).ghost)
 
 /**
  * Top-down renderer: floor units map straight to pixels. It draws exactly the
@@ -39,10 +43,9 @@ const op = (item: object) => {
 export function FlatScene({ frame, label, changed, moving = false }: Props) {
   const th = TOKEN_D * S
   const isChanged = (id: string) => changed?.has(id) ?? false
-  const focusing = Boolean(changed?.size)
 
   return (
-    <div className={`scene flat-scene${moving ? ' is-moving' : ''}${focusing ? ' has-focus' : ''}`}>
+    <div className={`scene flat-scene${moving ? ' is-moving' : ''}`}>
       <svg viewBox={`0 0 ${FLOOR_W * S} ${FLOOR_D * S}`} role="img" aria-label={label}>
         <defs>
           <filter id="flat-shadow" x="-10%" y="-10%" width="120%" height="140%">
@@ -52,8 +55,8 @@ export function FlatScene({ frame, label, changed, moving = false }: Props) {
 
         {frame.boxes.map((box) => (
           <g
-            key={box.id}
-            data-id={box.id}
+            key={rkOf(box)}
+            data-id={ghostOf(box) ? undefined : box.id}
             className={`fs-box tone-${box.tone ?? 'default'}${isChanged(box.id) ? ' is-changed' : ''}`}
             style={{ opacity: op(box) }}
           >
@@ -131,8 +134,8 @@ export function FlatScene({ frame, label, changed, moving = false }: Props) {
           const opacity = token.dim && !('opacity' in token) ? 0.32 : op(token)
           return (
             <g
-              key={token.id}
-              data-id={token.id}
+              key={rkOf(token)}
+              data-id={ghostOf(token) ? undefined : token.id}
               className={`fs-token${isChanged(token.id) ? ' is-changed' : ''}`}
               style={{ transform: `translate(${token.x * S - tw / 2}px, ${token.y * S - th / 2}px)`, opacity }}
             >
@@ -197,8 +200,8 @@ export function FlatScene({ frame, label, changed, moving = false }: Props) {
           const y = note.y * S - 14
           return (
             <g
-              key={note.id}
-              data-id={`note:${note.id}`}
+              key={rkOf(note)}
+              data-id={ghostOf(note) ? undefined : `note:${note.id}`}
               className={`fs-note tone-${note.tone ?? 'default'}${isChanged(`note:${note.id}`) ? ' is-changed' : ''}`}
               style={{ opacity: op(note) }}
             >

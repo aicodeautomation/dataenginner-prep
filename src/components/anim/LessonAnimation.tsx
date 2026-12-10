@@ -3,7 +3,7 @@ import type { LessonModule, SceneVisual } from '../../lessons/types'
 import { MetricStrip } from '../lesson/MetricStrip'
 import { FlatScene } from '../scene/FlatScene'
 import type { SceneFrame } from '../scene/types'
-import { EMPTY_FRAME, captionOf, changedIds, lerpFrame, sceneOf } from './timeline'
+import { EMPTY_FRAME, captionOf, changedIds, easeInOut, lerpFrame, sceneOf } from './timeline'
 import type { MotionChoice } from './useMotion'
 import type { useSceneTimeline } from './useSceneTimeline'
 import './LessonAnimation.css'
@@ -168,14 +168,15 @@ export function LessonAnimation({
   } else {
     const fading = timeline.moving
     const from = Math.max(0, seg.from)
+    const mix = easeInOut(seg.t)
     stage = (
       <div className="anim-fade">
         {fading ? (
-          <div className="anim-layer" aria-hidden="true" style={{ opacity: 1 - seg.t }}>
+          <div className="anim-layer" aria-hidden="true" style={{ opacity: 1 - mix }}>
             <Visual stepIndex={from} playing={false} stepId={sceneOf(steps[from])} flowId={steps[from]?.flowId} />
           </div>
         ) : null}
-        <div className="anim-layer" style={{ opacity: fading ? seg.t : 1 }}>
+        <div className="anim-layer" style={{ opacity: fading ? mix : 1 }}>
           <Visual stepIndex={seg.to} playing={false} stepId={sceneOf(steps[seg.to])} flowId={steps[seg.to]?.flowId} />
         </div>
       </div>

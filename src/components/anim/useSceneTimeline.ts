@@ -81,7 +81,8 @@ export function useSceneTimeline({ target, count, reduced, rate }: Options) {
     setSeg({ from: target - 1, to: target, t: 0 })
   }, [target])
 
-  const moving = shown.t > 0 && shown.t < 1 && shown.from !== shown.to
+  // A move counts from its very first frame, so nothing draws the new step before the move has begun.
+  const moving = shown.t < 1 && shown.from !== shown.to
   return {
     seg: shown,
     position: segmentPosition(shown),
