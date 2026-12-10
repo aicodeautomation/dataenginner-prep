@@ -77,9 +77,13 @@ other visuals cross-fade. A step's caption is its `caption` field, or its title.
 
 ```bash
 npm run test:e2e            # task flow, player controls, axe (WCAG 2.2 AA), visual regression
-npm run test:visual:update  # accept intended visual changes
 npm run lhci                # Lighthouse CI: performance >= 90, accessibility >= 95
 ```
+
+Visual baselines are rendered in CI's Playwright image, so the visual tests skip
+on other machines. To accept an intended visual change, push a commit with
+`[update-visual-baselines]` in its message: CI regenerates the screenshots and
+commits them to the branch.
 
 The audit behind the redesign, with scores and the heuristic issues, is in
 `docs/ux-audit/README.md`; a usability test script for real learners is in

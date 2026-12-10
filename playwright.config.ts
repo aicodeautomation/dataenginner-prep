@@ -6,7 +6,8 @@ import { defineConfig, devices } from '@playwright/test'
  * axe (WCAG 2.2 AA) and visual regression, on desktop and on a phone.
  *
  *   npm run test:e2e                 run everything
- *   npm run test:visual:update       accept intended visual changes
+ *   [update-visual-baselines] in a   accept intended visual changes (CI
+ *   commit message                    regenerates baselines in its image)
  */
 const PORT = Number(process.env.E2E_PORT ?? 4174)
 

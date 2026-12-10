@@ -4,8 +4,13 @@ import { freshVisit, settle } from './helpers'
 /**
  * Visual regression for every page type, desktop and phone. Scenes are drawn
  * from interpolated frames, so a paused or scrubbed frame is exact and can be
- * snapshotted too. Accept intended changes with npm run test:visual:update.
+ * snapshotted too. Accept intended changes by pushing a commit with [update-visual-baselines]
+ * in its message (see .github/workflows/visual-baselines.yml).
  */
+// Baselines are rendered in CI's Playwright image; other machines draw text a
+// few pixels differently. Run locally with VISUAL=1 inside that image.
+test.skip(!process.env.CI && !process.env.VISUAL, 'visual baselines come from the CI image')
+
 const PAGES = [
   ['index', '/lessons'],
   ['lesson-flat-scene', '/lessons/spark-shuffle/4'],

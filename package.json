@@ -11,8 +11,7 @@
     "test": "vitest run",
     "verify": "npm run lint && npm run test && npm run build",
     "test:e2e": "npm run build && playwright test",
-    "test:visual:update": "npm run build && playwright test visual --update-snapshots",
-    "lhci": "npm run build && lhci autorun",
+        "lhci": "npm run build && lhci autorun",
     "audit": "node audit/walkthrough.mjs http://localhost:4173 docs/ux-audit/run && node audit/lighthouse.mjs http://localhost:4173 docs/ux-audit/run/lighthouse.json"
   },
   "dependencies": {
