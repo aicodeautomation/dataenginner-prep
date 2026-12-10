@@ -1,3 +1,5 @@
+import type { CSSProperties } from 'react'
+import type { TweenFrame } from '../anim/timeline'
 import { HUE } from './hue'
 import { SceneBars } from './SceneBars'
 import { SceneLegend } from './SceneLegend'
@@ -15,23 +17,45 @@ function noteWidth(text: string) {
   return text.length * 6.6 + 22
 }
 
-/** Top-down renderer: floor units map straight to pixels. */
-export function FlatScene({ frame, label }: { frame: SceneFrame; label: string }) {
+type Props = {
+  frame: SceneFrame | TweenFrame
+  label: string
+  /** Ids of the elements this step changes. They get a highlight, so the eye goes to the one idea. */
+  changed?: Set<string>
+  /** True while the playhead is between two steps. Unchanged elements step back while it moves. */
+  moving?: boolean
+}
+
+const op = (item: object) => {
+  const { opacity, visible } = item as { opacity?: number; visible?: boolean }
+  return visible === false ? 0 : (opacity ?? 1)
+}
+
+/**
+ * Top-down renderer: floor units map straight to pixels. It draws exactly the
+ * frame it is given, with no CSS transitions of its own: the lesson player
+ * interpolates frames, so pause and scrub can stop the picture anywhere.
+ */
+export function FlatScene({ frame, label, changed, moving = false }: Props) {
   const th = TOKEN_D * S
+  const isChanged = (id: string) => changed?.has(id) ?? false
+  const focusing = Boolean(changed?.size)
 
   return (
-    <div className="scene flat-scene">
+    <div className={`scene flat-scene${moving ? ' is-moving' : ''}${focusing ? ' has-focus' : ''}`}>
       <svg viewBox={`0 0 ${FLOOR_W * S} ${FLOOR_D * S}`} role="img" aria-label={label}>
         <defs>
           <filter id="flat-shadow" x="-10%" y="-10%" width="120%" height="140%">
-            <feDropShadow dx="0" dy="3" stdDeviation="4" floodColor="#142226" floodOpacity="0.12" />
+            <feDropShadow dx="0" dy="3" stdDeviation="4" className="fs-shadow" />
           </filter>
         </defs>
 
         {frame.boxes.map((box) => (
           <g
             key={box.id}
-            className={`fs-box tone-${box.tone ?? 'default'} ${box.visible ? 'is-on' : 'is-off'}`}
+            data-id={box.id}
+            className={`fs-box tone-${box.tone ?? 'default'}${isChanged(box.id) ? ' is-changed' : ''}`}
+            style={{ opacity: op(box) }}
           >
             <rect
               className="fs-box-bg"
@@ -79,7 +103,12 @@ export function FlatScene({ frame, label }: { frame: SceneFrame; label: string }
           const mx = (x1 + x2) / 2
           const d = `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`
           return (
-            <g key={link.id} className={`fs-link link-${link.style}`}>
+            <g
+              key={link.id}
+              data-id={`link:${link.id}`}
+              className={`fs-link link-${link.style}${isChanged(`link:${link.id}`) ? ' is-changed' : ''}`}
+              style={{ opacity: op(link) }}
+            >
               <path d={d} />
               {link.style === 'broken' ? (
                 <text x={mx} y={(y1 + y2) / 2 + 5} textAnchor="middle" className="fs-break">
@@ -99,45 +128,51 @@ export function FlatScene({ frame, label }: { frame: SceneFrame; label: string }
           const hue = HUE[token.hue]
           const filled = token.shape === 'filled'
           const tw = (token.w ?? TOKEN_W) * S
+          const opacity = token.dim && !('opacity' in token) ? 0.32 : op(token)
           return (
             <g
               key={token.id}
-              className={`fs-token ${token.visible ? 'is-on' : 'is-off'} ${token.dim ? 'is-dim' : ''}`}
-              style={{
-                transform: `translate(${token.x * S - tw / 2}px, ${token.y * S - th / 2}px)`,
-                transitionDelay: `${(token.order ?? 0) * 90}ms`,
-              }}
+              data-id={token.id}
+              className={`fs-token${isChanged(token.id) ? ' is-changed' : ''}`}
+              style={{ transform: `translate(${token.x * S - tw / 2}px, ${token.y * S - th / 2}px)`, opacity }}
             >
               <rect
+                className="fs-token-pill"
                 width={tw}
                 height={th}
                 rx={th / 2}
-                fill={filled ? hue.base : '#ffffff'}
-                stroke={filled ? hue.dark : hue.base}
-                strokeWidth={filled ? 1 : 2}
+                style={
+                  {
+                    fill: filled ? hue.dark : 'var(--white)',
+                    '--tok-stroke': filled ? hue.dark : hue.base,
+                    '--tok-stroke-w': filled ? 1 : 2,
+                  } as CSSProperties
+                }
               />
               <text
                 x={tw / 2}
                 y={th / 2 + 4.5}
                 textAnchor="middle"
                 className="fs-token-label"
-                fill={filled ? '#ffffff' : hue.ink}
+                style={{ fill: filled ? 'var(--white)' : hue.ink }}
               >
                 {token.label}
               </text>
-              <g className={`fs-tag ${token.tag ? 'is-on' : 'is-off'}`}>
-                <rect
-                  x={tw - 1 - tagWidth(token.tag) / 2}
-                  y={-11}
-                  width={tagWidth(token.tag)}
-                  height={18}
-                  rx={9}
-                  fill={hue.ink}
-                />
-                <text x={tw - 1} y={2} textAnchor="middle">
-                  {token.tag ?? ''}
-                </text>
-              </g>
+              {token.tag ? (
+                <g className="fs-tag">
+                  <rect
+                    x={tw - 1 - tagWidth(token.tag) / 2}
+                    y={-11}
+                    width={tagWidth(token.tag)}
+                    height={18}
+                    rx={9}
+                    style={{ fill: hue.ink }}
+                  />
+                  <text x={tw - 1} y={2} textAnchor="middle">
+                    {token.tag}
+                  </text>
+                </g>
+              ) : null}
             </g>
           )
         })}
@@ -145,8 +180,9 @@ export function FlatScene({ frame, label }: { frame: SceneFrame; label: string }
         {frame.joins.map((join) => (
           <g
             key={join.id}
-            className="fs-join"
-            style={{ transform: `translate(${join.x * S}px, ${join.y * S}px)` }}
+            data-id={`join:${join.id}`}
+            className={`fs-join${isChanged(`join:${join.id}`) ? ' is-changed' : ''}`}
+            style={{ transform: `translate(${join.x * S}px, ${join.y * S}px)`, opacity: op(join) }}
           >
             <circle r={10} />
             <text y={4.5} textAnchor="middle">
@@ -160,7 +196,12 @@ export function FlatScene({ frame, label }: { frame: SceneFrame; label: string }
           const x = note.x * S - w / 2
           const y = note.y * S - 14
           return (
-            <g key={note.id} className={`fs-note tone-${note.tone ?? 'default'}`}>
+            <g
+              key={note.id}
+              data-id={`note:${note.id}`}
+              className={`fs-note tone-${note.tone ?? 'default'}${isChanged(`note:${note.id}`) ? ' is-changed' : ''}`}
+              style={{ opacity: op(note) }}
+            >
               {note.pointTo ? (
                 <line x1={note.x * S} y1={note.y * S} x2={note.pointTo[0] * S} y2={note.pointTo[1] * S} />
               ) : null}

@@ -7,3 +7,4 @@ export function CdcMergeVisual({ stepId }: LessonVisualProps) {
 }
 
 CdcMergeVisual.scenes = SCENE_IDS
+CdcMergeVisual.frameAt = (id: string) => cdcFrame(id)

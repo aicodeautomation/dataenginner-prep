@@ -7,3 +7,4 @@ export function ShuffleJoinVisual({ stepId }: LessonVisualProps) {
 }
 
 ShuffleJoinVisual.scenes = SCENE_IDS
+ShuffleJoinVisual.frameAt = (id: string) => shuffleFrame(id)

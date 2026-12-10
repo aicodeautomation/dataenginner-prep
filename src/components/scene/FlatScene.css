@@ -10,78 +10,84 @@
 }
 
 .fs-box-bg {
-  fill: rgba(255, 255, 255, 0.92);
-  stroke: #b7c7cf;
+  fill: color-mix(in srgb, var(--white) 92%, transparent);
+  stroke: var(--line);
   stroke-width: 1.5;
 }
 
-.fs-box,
-.fs-token,
-.fs-tag,
-.fs-note,
-.fs-link,
-.fs-join {
-  transition:
-    opacity 0.5s var(--ease),
-    transform 0.9s var(--ease);
+/* Positions and fades are drawn frame by frame by the lesson player, not by CSS. */
+.fs-shadow {
+  flood-color: var(--ink);
+  flood-opacity: 0.12;
 }
 
-.fs-box.is-off {
-  opacity: 0;
+/*
+ * Signalling: the elements this step changes carry a highlight; while the
+ * playhead moves, everything else steps back so the change is the one thing
+ * that moves.
+ */
+.flat-scene.is-moving.has-focus :is(.fs-box, .fs-token, .fs-note, .fs-link, .fs-join):not(.is-changed) {
+  filter: saturate(0.4);
+}
+
+.fs-token-pill {
+  /* Set per token from its hue; inline values win over these defaults. */
+  --tok-stroke: var(--line);
+  --tok-stroke-w: 1;
+  stroke: var(--tok-stroke);
+  stroke-width: var(--tok-stroke-w);
+}
+
+/* The rows this step moves wear a copper ring. */
+.fs-token.is-changed .fs-token-pill {
+  stroke: var(--copper-bright);
+  stroke-width: 3;
+}
+
+.fs-note.is-changed rect {
+  stroke-width: 2.5;
 }
 
 .fs-box.tone-accent .fs-box-bg {
   stroke: var(--copper);
   stroke-width: 2;
-  fill: #fffaf4;
+  fill: var(--copper-tint);
 }
 
 .fs-box.tone-muted .fs-box-bg {
-  fill: rgba(255, 255, 255, 0.5);
+  fill: color-mix(in srgb, var(--white) 50%, transparent);
   stroke-dasharray: 6 5;
 }
 
 .fs-box-label {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 15px;
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-md);
   fill: var(--teal);
 }
 
 .fs-box-sub {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--text-2xs);
   fill: var(--ink-soft);
-}
-
-.fs-token.is-off {
-  opacity: 0;
-}
-
-.fs-token.is-dim {
-  opacity: 0.32;
 }
 
 .fs-token-label {
   font-family: var(--font-mono);
-  font-size: 12.5px;
-  font-weight: 600;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
 }
 
 .fs-tag text {
   font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  fill: #fff;
-}
-
-.fs-tag.is-off {
-  opacity: 0;
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-bold);
+  fill: var(--white);
 }
 
 .fs-link path {
   fill: none;
-  stroke: #9fb4bc;
+  stroke: var(--line-strong);
   stroke-width: 2;
 }
 
@@ -90,7 +96,11 @@
   stroke-dasharray: 3 7;
   stroke-linecap: round;
   stroke-width: 3;
-  animation: fs-march 0.9s linear infinite;
+}
+
+/* Data flows along a link only while the scene is moving, never on a loop at rest (WCAG 2.2.2). */
+.flat-scene.is-moving .fs-link.link-flow path {
+  animation: fs-march var(--dur-scene) var(--ease-linear) infinite;
 }
 
 .fs-link.link-dashed path {
@@ -104,15 +114,15 @@
 
 .fs-break {
   fill: var(--danger-soft);
-  font-size: 16px;
-  font-weight: 700;
+  font-size: var(--text-md);
+  font-weight: var(--weight-bold);
 }
 
 .fs-link-label {
   font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  fill: #9a5520;
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-bold);
+  fill: var(--copper-ink);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -124,27 +134,27 @@
 }
 
 .fs-join circle {
-  fill: #fff;
+  fill: var(--white);
   stroke: var(--teal-mid);
   stroke-width: 1.5;
 }
 
 .fs-join text {
-  font-size: 13px;
-  font-weight: 700;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
   fill: var(--teal);
 }
 
 .fs-note rect {
-  fill: #fff;
+  fill: var(--white);
   stroke: var(--teal);
   stroke-width: 1.5;
 }
 
 .fs-note text {
   font-family: var(--font-body);
-  font-size: 12.5px;
-  font-weight: 600;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
   fill: var(--teal);
 }
 
@@ -160,7 +170,7 @@
 }
 
 .fs-note.tone-accent text {
-  fill: #fff;
+  fill: var(--white);
 }
 
 .fs-note.tone-accent line {
@@ -168,7 +178,7 @@
 }
 
 .fs-note.tone-danger rect {
-  fill: #fff5f3;
+  fill: var(--danger-tint);
   stroke: var(--danger-soft);
 }
 
@@ -181,15 +191,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fs-box,
-  .fs-token,
-  .fs-tag,
-  .fs-note,
-  .fs-link,
-  .fs-join {
-    transition: none;
-  }
-
   .fs-link.link-flow path {
     animation: none;
   }
@@ -198,16 +199,15 @@
 .fs-box.tone-danger .fs-box-bg {
   stroke: var(--danger-soft);
   stroke-width: 2;
-  fill: #fff6f4;
+  fill: var(--danger-tint-2);
 }
 
 .fs-meter-track {
-  fill: #e3eaee;
+  fill: var(--surface-cool);
 }
 
 .fs-meter-fill {
   fill: var(--teal-mid);
-  transition: width 0.9s var(--ease);
 }
 
 .fs-meter-fill.is-full {

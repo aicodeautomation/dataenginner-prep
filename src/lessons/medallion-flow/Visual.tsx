@@ -7,3 +7,4 @@ export function MedallionVisual({ stepId }: LessonVisualProps) {
 }
 
 MedallionVisual.scenes = SCENE_IDS
+MedallionVisual.frameAt = (id: string) => medallionFrame(id)

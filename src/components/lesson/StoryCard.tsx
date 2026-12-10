@@ -26,11 +26,8 @@ type Props = {
   stepIndex: number
   stepCount: number
   nextStep: LessonStep | undefined
-  playing: boolean
   onPrev: () => void
   onNext: () => void
-  onToggle: () => void
-  onReplay: () => void
   /** Shown on the last step so the learner can climb the track. */
   nextLesson?: Pick<LessonModule, 'id' | 'title'>
   /** On the last step the lesson hands over to its timed exercise. */
@@ -43,17 +40,14 @@ export function StoryCard({
   stepIndex,
   stepCount,
   nextStep,
-  playing,
   onPrev,
   onNext,
-  onToggle,
-  onReplay,
   nextLesson,
   exercise,
 }: Props) {
   const kind = step.kind ?? 'concept'
   return (
-    <article className="story-card" aria-live="polite">
+    <article className="story-card" aria-labelledby="story-title">
       <header className="story-head">
         <span className="story-count">
           Step {stepIndex + 1} / {stepCount}
@@ -62,7 +56,7 @@ export function StoryCard({
       </header>
 
       <div className="story-scroll" key={step.id}>
-        <h2>{step.title}</h2>
+        <h2 id="story-title" tabIndex={-1}>{step.title}</h2>
         {step.body.split('\n\n').map((para, i) => (
           <p key={i} className="story-body">
             {para}
@@ -103,18 +97,6 @@ export function StoryCard({
         )}
       </div>
 
-      <div className="story-tools">
-        <button type="button" onClick={onReplay} title="Replay this step (R)">
-          ↻ Replay
-        </button>
-        <button type="button" onClick={onToggle} aria-pressed={playing} title="Autoplay (Space)">
-          {playing ? '❚❚ Pause' : '▶ Autoplay'}
-        </button>
-        <span className="story-keys" aria-hidden="true">
-          <kbd>←</kbd>
-          <kbd>→</kbd> step · <kbd>R</kbd> replay · <kbd>Space</kbd> play
-        </span>
-      </div>
     </article>
   )
 }

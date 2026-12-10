@@ -1,3 +1,4 @@
+import type { SceneFrame } from '../components/scene/types'
 import type { FC } from 'react'
 
 export type LessonId =
@@ -145,6 +146,11 @@ export type MetricValue = number | string | null
 export type LessonStep = {
   id: string
   title: string
+  /**
+   * One line shown under the animation while this step plays, so the words
+   * arrive with the picture. Defaults to the title, which states the step's idea.
+   */
+  caption?: string
   /** Short label for the step timeline. Defaults to the title. */
   short?: string
   kind?: StepKind
@@ -185,7 +191,14 @@ export type LessonVisualProps = {
 }
 
 /** A lesson visual plus the scene ids it can draw, so tests can catch a step with no scene. */
-export type SceneVisual = FC<LessonVisualProps> & { scenes: readonly string[] }
+export type SceneVisual = FC<LessonVisualProps> & {
+  scenes: readonly string[]
+  /**
+   * The flat-scene frame for a scene id. When present, the lesson player
+   * interpolates between frames so play, pause and scrub are frame-exact.
+   */
+  frameAt?: (sceneId: string) => SceneFrame
+}
 
 export type LessonModule = {
   id: LessonId
