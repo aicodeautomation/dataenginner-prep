@@ -178,3 +178,24 @@ Roadmap items with no direct mention are cut. One mention makes an item P2, two 
 | **cut** | Lambda versus Kappa | 0/36 | – |
 | **cut** | Kafka 4: KRaft and share groups | 0/36 | – |
 | **cut** | LLM observability: traces, tokens and cost | 0/36 | – |
+
+## Topics with no lesson of their own
+
+Topics from the matrix that no lesson has as its main topic, by weight. Some are practiced inside other
+lessons (noted); the rest are the next candidates to add.
+
+| Topic | Weight | Status |
+|---|---|---|
+| Python for data work | 0.73 | taught by the Python coding track and practiced in 17 pytest exercises |
+| Spark and PySpark coding | 0.58 | practiced in the 11 PySpark exercises of the Spark, pipelines and storage tracks |
+| Cloud services and infrastructure as code | 0.41 | not taught yet: next to add |
+| Testing, CI/CD, code review | 0.34 | not taught yet: next to add |
+| Communication with technical and non-technical partners | 0.31 | practiced in behavioral-incident and behavioral-tradeoffs |
+| Governance, privacy, PII, access control | 0.30 | roadmap P1: PII, masking, access control and GDPR deletes; needs a lesson |
+| Ambiguity and trade-offs | 0.29 | practiced in design-framework (clarify first) and behavioral-tradeoffs |
+| Metrics and product sense (KPIs, metric drops) | 0.25 | roadmap P1: retention and cohorts, funnels and conversion rates |
+| Schema evolution and drift | 0.20 | practiced in quality-contracts (breaking changes); roadmap P1 item |
+| Query performance tuning and plans | 0.18 | roadmap P1: reading a plan, pruning and pushdown |
+| AI-assisted coding (Copilot, Claude Code, Cursor) | 0.14 | roadmap P1: coding with an AI assistant |
+| Data for agents: MCP, tool calling | 0.09 | roadmap P1: data access for agents, MCP and governed tools |
+| Semantic layer and shared metric definitions | 0.06 | roadmap P1: semantic layers and shared metric definitions |

@@ -30,6 +30,22 @@ def mentions(sources: list[dict], pats: list[str]) -> list[str]:
     return [s["id"] for s in sources if any(re.search(p, s["body"].lower()) for p in pats)]
 
 
+# How the curriculum handles topics that have no lesson of their own.
+OPEN_TOPIC_STATUS = {
+    "python": "taught by the Python coding track and practiced in 17 pytest exercises",
+    "pyspark": "practiced in the 11 PySpark exercises of the Spark, pipelines and storage tracks",
+    "communication": "practiced in behavioral-incident and behavioral-tradeoffs",
+    "ambiguity": "practiced in design-framework (clarify first) and behavioral-tradeoffs",
+    "schema_evolution": "practiced in quality-contracts (breaking changes); roadmap P1 item",
+    "metrics_product": "roadmap P1: retention and cohorts, funnels and conversion rates",
+    "sql_perf": "roadmap P1: reading a plan, pruning and pushdown",
+    "ai_assisted": "roadmap P1: coding with an AI assistant",
+    "agents_mcp": "roadmap P1: data access for agents, MCP and governed tools",
+    "semantic_layer": "roadmap P1: semantic layers and shared metric definitions",
+    "governance": "roadmap P1: PII, masking, access control and GDPR deletes; needs a lesson",
+}
+
+
 def main() -> None:
     from build_matrix import load
 
@@ -74,6 +90,14 @@ def main() -> None:
     for t, ids in sorted(planned.items(), key=lambda kv: (len(kv[1]) == 0, -len(kv[1]))):
         act = f"built as `{BUILT_FROM_ROADMAP[t]}`" if t in BUILT_FROM_ROADMAP else "cut" if not ids else ("keep P1" if len(ids) >= 2 else "keep P2")
         out.append(f"| **{act}** | {t} | {len(ids)}/36 | {', '.join(ids) or '–'} |")
+    taught = {topic for topic, _ in BUILT.values()} | {topic for topic, _ in ADDED.values()}
+    open_topics = sorted((t for t in weights if t not in taught), key=lambda t: -weights[t])
+    out += ["", "## Topics with no lesson of their own", "",
+            "Topics from the matrix that no lesson has as its main topic, by weight. Some are practiced inside other",
+            "lessons (noted); the rest are the next candidates to add.", "",
+            "| Topic | Weight | Status |", "|---|---|---|"]
+    for t in open_topics:
+        out.append(f"| {labels[t]} | {weights[t]:.2f} | {OPEN_TOPIC_STATUS.get(t, 'not taught yet: next to add')} |")
     (ROOT / "gaps.md").write_text("\n".join(out) + "\n")
     write_ts(matrix, rows, planned)
     for r in rows:
