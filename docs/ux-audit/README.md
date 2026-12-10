@@ -136,3 +136,7 @@ node audit/lighthouse.mjs  http://localhost:4173 docs/ux-audit/run/lighthouse.js
 CI runs the same checks with thresholds on every pull request: `npx playwright test`
 (task flow, animation controls, axe with zero serious/critical, visual regression on
 desktop and phone) and `npx lhci autorun` (performance ≥ 90, accessibility ≥ 95, CLS ≤ 0.1).
+
+The e2e job runs in `mcr.microsoft.com/playwright:v1.63.0-noble`, and the visual
+baselines in `e2e/__screenshots__` were rendered in that image by
+`.github/workflows/visual-baselines.yml`, so text rasterises the same on every run.
