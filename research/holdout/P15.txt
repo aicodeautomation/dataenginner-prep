@@ -1,0 +1,7 @@
+id: P15
+url: https://www.workatastartup.com/jobs/75104
+type: posting | company: Moonvalley | title: AI Data Engineer | seniority: mid | role: AI-DE
+Build the data pipelines for generative video models, training on clean, high-quality data; ingestion, captioning and distributed processing. 3+ years.
+Responsibilities: build scalable, high-throughput pipelines for multi-modal video model training. Build systems for ingestion, deduplication, quality assessment, validation, filtering and labeling. Optimize distributed processing frameworks such as Spark, Ray and Airflow. Scale pipelines across thousands of GPUs. Implement observability and telemetry across the data lifecycle.
+Requirements: building and scaling data infrastructure for large-scale ML systems, ideally video or multi-modal. ML engineering background, training and optimizing classifiers. Managing large datasets and production pipelines. Python, Spark, Airflow. Kubernetes, Terraform, object stores (S3, GCS), distributed computing. Balance rapid iterative delivery with long-term architectural vision.
+Nice to have: foundational model training pipelines (image, video, language). Video-specific challenges: frame sampling, codec variability, temporal alignment, perceptual quality scoring.

@@ -33,6 +33,8 @@ type Props = {
   onReplay: () => void
   /** Shown on the last step so the learner can climb the track. */
   nextLesson?: Pick<LessonModule, 'id' | 'title'>
+  /** On the last step the lesson hands over to its timed exercise. */
+  exercise?: { to: string; minutes: number }
 }
 
 /** The story beside the stage: tag, title, a short body, one callout, and the way forward. */
@@ -47,6 +49,7 @@ export function StoryCard({
   onToggle,
   onReplay,
   nextLesson,
+  exercise,
 }: Props) {
   const kind = step.kind ?? 'concept'
   return (
@@ -83,6 +86,11 @@ export function StoryCard({
             <span className="story-next-label">Next: {nextStep.short ?? nextStep.title}</span>
             <span aria-hidden="true">→</span>
           </button>
+        ) : exercise ? (
+          <Link className="story-next" to={exercise.to}>
+            <span className="story-next-label">Next: timed interview exercise, {exercise.minutes} min</span>
+            <span aria-hidden="true">→</span>
+          </Link>
         ) : nextLesson ? (
           <Link className="story-next" to={`/lessons/${nextLesson.id}`}>
             <span className="story-next-label">Next lesson: {nextLesson.title}</span>

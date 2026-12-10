@@ -1,0 +1,4 @@
+id: I09
+url: https://leetcode.com/discuss/post/8401103/amazon-data-engineer-interview-experienc-ubdx/
+type: interview | company: Amazon | title: Amazon Data Engineer interview 2026 | seniority: entry | role: DE | date: 2026
+Online assessment: 10 MCQs, 2 medium SQL questions on query writing and fundamentals. Technical round: ETL workflow design; database concepts and architecture. Spark joins: physical joins, hash join, broadcast nested loop join. Difference between GROUP BY and window functions. Slowly Changing Dimensions (SCD types). Star schema vs snowflake schema. How do you optimize SQL queries. Data warehouse vs data lake vs lakehouse. Batch architecture vs event-driven incremental ingestion. Idempotency. Change Data Capture (CDC). Live SQL: consecutive user logins (gaps and islands).

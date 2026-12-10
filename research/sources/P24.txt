@@ -1,0 +1,4 @@
+id: P24
+url: https://careers-page.com/bigtalent/job/Y689W6WV
+type: posting | company: Data and AI consultancy (via BigTalent) | title: Graduate Data Engineer, 2026 BEng Graduates | seniority: entry | role: DE
+Python and SQL. Data pipelines and ETL processes. Data modelling and architecture. Cloud technologies, particularly AWS. Large-scale data processing. Database design and optimisation. CI/CD and automation. Infrastructure as Code. Data governance and security. Design and build data solutions for client business problems.

@@ -1,11 +1,19 @@
+import { PLANNED_EVIDENCE } from './evidence.generated'
 import type { PlannedLesson, TopicGroupId } from './types'
 
 /**
- * Lessons on the topic map that are not built yet, in ladder order. Priority is
- * how often the topic comes up in interviews: P0 in most loops, P1 common, P2 a
- * differentiator. When a lesson ships, remove its line here.
+ * Lessons on the topic map that are not built yet, in ladder order. When a
+ * lesson ships, remove its line here. The priority written below is replaced by
+ * the evidence from the interview study (research/gaps.md): an item no source
+ * mentions is cut, one mention makes it P2, two or more P1. P0 is kept for
+ * built lessons.
  */
-export const plannedLessons: Record<TopicGroupId, PlannedLesson[]> = {
+const topicMap: Record<TopicGroupId, PlannedLesson[]> = {
+  python: [
+    { title: 'Linked lists, strings and graphs: the general DSA round', level: 'mechanics', priority: 'P1' },
+    { title: 'Reading and refactoring an unfamiliar codebase', level: 'new', priority: 'P1' },
+    { title: 'Coding with an AI assistant: specify, review the diff, test', level: 'new', priority: 'P1' },
+  ],
   sql: [
     { title: 'Set operations: UNION versus UNION ALL, EXCEPT', level: 'basics', priority: 'P1' },
     { title: 'CTEs and recursive CTEs for hierarchies', level: 'mechanics', priority: 'P1' },
@@ -42,7 +50,6 @@ export const plannedLessons: Record<TopicGroupId, PlannedLesson[]> = {
     { title: 'Hidden partitioning and partition evolution', level: 'mechanics', priority: 'P1' },
     { title: 'Compaction, OPTIMIZE and snapshot expiry', level: 'optimize', priority: 'P1' },
     { title: 'Warehouse internals: micro-partitions, clustering, slots', level: 'mechanics', priority: 'P1' },
-    { title: 'Cost: storage and compute separated, bytes scanned', level: 'optimize', priority: 'P1' },
     { title: 'Catalogs: Hive metastore, Unity, Polaris, the REST catalog', level: 'new', priority: 'P1' },
     { title: 'Copy-on-write, merge-on-read and deletion vectors', level: 'new', priority: 'P1' },
     { title: 'Z-order and liquid clustering', level: 'new', priority: 'P1' },
@@ -52,15 +59,12 @@ export const plannedLessons: Record<TopicGroupId, PlannedLesson[]> = {
   pipelines: [
     { title: 'Late-arriving data in batch: reprocessing windows', level: 'mechanics', priority: 'P1' },
     { title: 'Schema drift and schema evolution', level: 'mechanics', priority: 'P1' },
-    { title: 'Data observability: freshness, volume, schema, lineage', level: 'mechanics', priority: 'P1' },
     { title: 'Airflow internals: scheduler, executors, sensors', level: 'mechanics', priority: 'P1' },
     { title: 'PII: masking, access control and GDPR deletes', level: 'mechanics', priority: 'P1' },
     { title: 'dbt incremental strategies: merge, insert_overwrite, microbatch', level: 'optimize', priority: 'P1' },
-    { title: 'Data contracts at the source', level: 'new', priority: 'P1' },
     { title: 'Data-aware scheduling: Airflow 3 assets and Dagster', level: 'new', priority: 'P1' },
     { title: 'Write-audit-publish with table branches', level: 'new', priority: 'P2' },
     { title: 'Column-level lineage', level: 'mechanics', priority: 'P2' },
-    { title: 'Pipeline cost monitoring', level: 'optimize', priority: 'P2' },
   ],
   spark: [
     { title: 'Join strategies: sort-merge, shuffle hash, broadcast', level: 'mechanics', priority: 'P1' },
@@ -95,29 +99,42 @@ export const plannedLessons: Record<TopicGroupId, PlannedLesson[]> = {
     { title: 'Embedding model upgrades and re-indexing', level: 'optimize', priority: 'P1' },
     { title: 'Evaluating answers: faithfulness and LLM-as-judge', level: 'new', priority: 'P1' },
     { title: 'Training versus serving skew', level: 'mechanics', priority: 'P1' },
-    { title: 'Feature stores and point-in-time correctness', level: 'optimize', priority: 'P1' },
-    { title: 'Training data: near-duplicate removal, PII and quality filters', level: 'new', priority: 'P1' },
     { title: 'Query rewriting and HyDE', level: 'new', priority: 'P2' },
     { title: 'Labeling and dataset versioning', level: 'mechanics', priority: 'P2' },
     { title: 'Data access for agents: MCP and governed tools', level: 'new', priority: 'P2' },
     { title: 'LLM observability: traces, tokens and cost', level: 'new', priority: 'P2' },
   ],
   'system-design': [
-    { title: 'Ingest, store, transform, serve', level: 'basics', priority: 'P1' },
     { title: 'Batch or streaming: freshness and cost', level: 'mechanics', priority: 'P1' },
-    { title: 'Design a clickstream pipeline', level: 'mechanics', priority: 'P1' },
     { title: 'Design RAG over company documents', level: 'new', priority: 'P1' },
     { title: 'The backfill and reprocessing story', level: 'optimize', priority: 'P1' },
   ],
   behavioral: [
-    { title: 'Bad data reached a dashboard', level: 'basics', priority: 'P1' },
-    { title: 'A tradeoff: cost, freshness, correctness', level: 'mechanics', priority: 'P1' },
     { title: 'Saying no with data', level: 'mechanics', priority: 'P1' },
   ],
 }
 
-/** Tracks deprioritized until the core tracks are built. */
-export const LATER_TRACKS: TopicGroupId[] = ['system-design', 'behavioral']
+function withEvidence(items: PlannedLesson[]): PlannedLesson[] {
+  return items.flatMap((item) => {
+    const n = PLANNED_EVIDENCE[item.title]
+    if (n === undefined) return [item]
+    if (n === 0) return []
+    return [{ ...item, priority: n >= 2 ? ('P1' as const) : ('P2' as const) }]
+  })
+}
+
+export const plannedLessons = Object.fromEntries(
+  Object.entries(topicMap).map(([id, items]) => [id, withEvidence(items)]),
+) as Record<TopicGroupId, PlannedLesson[]>
+
+/** Roadmap items the interview study cut: no source mentioned them. */
+export const cutFromRoadmap: string[] = Object.values(topicMap)
+  .flat()
+  .filter((item) => PLANNED_EVIDENCE[item.title] === 0)
+  .map((item) => item.title)
+
+/** Tracks shown as later. Every track now has built lessons, so none. */
+export const LATER_TRACKS: TopicGroupId[] = []
 
 export const LEVEL_LABEL = {
   basics: 'Basics',

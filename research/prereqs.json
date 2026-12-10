@@ -1,0 +1,177 @@
+{
+ "sql-query-order": [],
+ "sql-where-having": [
+  "sql-query-order"
+ ],
+ "sql-null-logic": [
+  "sql-where-having"
+ ],
+ "sql-join-types": [
+  "sql-null-logic"
+ ],
+ "sql-join-fanout": [
+  "sql-join-types"
+ ],
+ "sql-window-vs-groupby": [
+  "sql-join-fanout"
+ ],
+ "sql-case-pivot": [
+  "sql-window-vs-groupby"
+ ],
+ "sql-ranking-ties": [
+  "sql-window-vs-groupby"
+ ],
+ "sql-top-n": [
+  "sql-ranking-ties"
+ ],
+ "sql-dedupe-latest": [
+  "sql-top-n"
+ ],
+ "sql-lag-lead": [
+  "sql-dedupe-latest"
+ ],
+ "sql-running-totals": [
+  "sql-lag-lead"
+ ],
+ "sql-gaps-islands": [
+  "sql-running-totals"
+ ],
+ "model-oltp-olap": [],
+ "model-grain": [],
+ "model-star": [
+  "model-grain"
+ ],
+ "model-star-snowflake": [
+  "model-star"
+ ],
+ "model-double-count": [
+  "model-star"
+ ],
+ "model-fact-types": [
+  "model-grain",
+  "model-star"
+ ],
+ "model-surrogate-keys": [
+  "model-star"
+ ],
+ "model-scd-types": [
+  "model-star"
+ ],
+ "model-point-in-time": [
+  "model-scd-types",
+  "model-surrogate-keys"
+ ],
+ "storage-lake-warehouse": [],
+ "storage-row-columnar": [
+  "storage-lake-warehouse"
+ ],
+ "storage-file-formats": [
+  "storage-row-columnar"
+ ],
+ "storage-partitioning": [
+  "storage-row-columnar"
+ ],
+ "storage-small-files": [
+  "storage-partitioning"
+ ],
+ "storage-table-formats": [
+  "storage-lake-warehouse",
+  "storage-small-files"
+ ],
+ "pipe-etl-elt": [],
+ "pipe-incremental": [
+  "pipe-etl-elt"
+ ],
+ "pipe-idempotency": [
+  "pipe-incremental"
+ ],
+ "pipe-orchestration": [
+  "pipe-idempotency"
+ ],
+ "medallion-layers": [],
+ "quality-gate": [
+  "medallion-layers"
+ ],
+ "pipe-backfills": [
+  "pipe-idempotency",
+  "pipe-orchestration"
+ ],
+ "pipe-dbt": [
+  "pipe-etl-elt",
+  "pipe-idempotency"
+ ],
+ "cdc-basics": [],
+ "cdc-apply-merge": [
+  "cdc-basics",
+  "model-scd-types",
+  "sql-ranking-ties"
+ ],
+ "spark-cluster": [],
+ "spark-lazy": [
+  "spark-cluster"
+ ],
+ "spark-partitions": [
+  "spark-cluster",
+  "spark-lazy"
+ ],
+ "spark-narrow-wide": [
+  "spark-partitions"
+ ],
+ "spark-repartition-coalesce": [
+  "spark-narrow-wide"
+ ],
+ "spark-shuffle": [],
+ "spark-broadcast": [
+  "spark-shuffle"
+ ],
+ "spark-skew": [
+  "spark-shuffle"
+ ],
+ "spark-aqe": [
+  "spark-skew",
+  "spark-broadcast"
+ ],
+ "spark-salting": [
+  "spark-aqe"
+ ],
+ "stream-batch-micro": [],
+ "stream-log": [
+  "stream-batch-micro"
+ ],
+ "stream-producer-keys": [
+  "stream-log"
+ ],
+ "stream-delivery": [
+  "stream-log",
+  "pipe-idempotency"
+ ],
+ "stream-event-time": [
+  "stream-batch-micro"
+ ],
+ "stream-windows": [
+  "stream-event-time"
+ ],
+ "stream-watermarks": [
+  "stream-windows"
+ ],
+ "ai-embeddings": [],
+ "ai-similarity": [
+  "ai-embeddings"
+ ],
+ "ai-chunking": [
+  "ai-embeddings"
+ ],
+ "ai-rag-ingest": [
+  "ai-chunking",
+  "pipe-idempotency"
+ ],
+ "ai-vector-index": [
+  "ai-similarity"
+ ],
+ "ai-hybrid-search": [
+  "ai-vector-index"
+ ],
+ "ai-retrieval-eval": [
+  "ai-hybrid-search"
+ ]
+}

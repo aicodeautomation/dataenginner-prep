@@ -1,0 +1,5 @@
+id: P22
+url: https://www.tealhq.com/job/data-engineer-new-grad_7ea1a5c63561c174a69823d38b41ea949fac0
+type: posting | company: Oracle | title: Data Engineer - New Grad | seniority: entry | role: DE
+Requirements: 0-1 year. Proficiency in SQL including debugging queries. Python and/or Java for data processing. Data modeling and relational databases. Git. Problem-solving, communication. Preferred: Spark, Hadoop; cloud fundamentals, data warehouses; orchestration tools like Airflow, Docker; data quality, governance, security, PII handling, access controls; data structures and algorithms.
+Responsibilities: build and troubleshoot batch and/or streaming pipelines. Query tuning. ETL/ELT workflows in SQL and Python. Monitoring and alerting for pipeline health, failures, data freshness. Governance: retention, classification. Security controls. Validation and integrity checks, data quality issues; tests, documentation. Reusable automated pipeline components. Storage approaches. Investigating failures, reruns. Code reviews. Communicate with technical and non-technical stakeholders.

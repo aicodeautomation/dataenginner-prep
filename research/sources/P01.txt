@@ -1,0 +1,5 @@
+id: P01
+url: https://job-boards.greenhouse.io/afresh/jobs/5829281004
+type: posting | company: Afresh | title: Senior Data Engineer | seniority: senior | role: DE
+Build tools and frameworks that streamline customer integrations. Create robust ETLs in PySpark and DBT to process billions of records. Investigate new technologies for the data platform. Collaborate with product, engineering, go-to-market. Optimize ETL runtime and data processing scalability. Solve real-world data quality challenges with messy, incomplete customer data. Mentoring engineers, leading technical discussions.
+Requirements: designing and maintaining ETLs that process large-scale datasets. Python, PySpark, SQL, Databricks, Snowflake, DBT. Ambiguous requirements. Excellent communication skills to technical and non-technical audiences. Proven leadership, mentor.

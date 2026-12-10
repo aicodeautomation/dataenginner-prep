@@ -1,0 +1,5 @@
+id: P17
+url: https://jobgether.com/offer/69286ec211d3dca7d9dd01dc-member-of-technical-staff-data-engineering
+type: posting | company: Cohere | title: Member of Technical Staff, Data Engineering | seniority: unspecified | role: AI-DE
+Scalable data pipelines to ingest, parse, filter, optimize web datasets. Data ablations to assess data quality; data mixtures for model performance. Data modeling so datasets are structured for training efficiency. Data curation methods. Collaborate with researchers.
+Requirements: software engineering, Python, building data pipelines. Apache Spark, Apache Beam, Pandas. Large-scale web datasets like CommonCrawl. AI model training.

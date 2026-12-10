@@ -50,6 +50,8 @@ describe.each(lessons.map((lesson) => [lesson.id, lesson] as const))('%s', (_id,
     const off: string[] = []
     let lastActive = -1
     for (const step of lesson.steps) {
+      // A check closes a segment. A merged lesson starts its next part's strip again.
+      if (step.kind === 'check') lastActive = -1
       const clauses = frames[sceneOf(step)]?.clauses
       const active = clauses?.findIndex((c) => c.state === 'active') ?? -1
       if (active < 0 || !isTeaching(step)) continue

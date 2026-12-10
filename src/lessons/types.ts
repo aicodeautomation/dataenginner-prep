@@ -63,12 +63,25 @@ export type LessonId =
   | 'ai-vector-index'
   | 'ai-hybrid-search'
   | 'ai-retrieval-eval'
+  | 'ai-training-data'
+  | 'ai-feature-store'
+  | 'py-collections'
+  | 'py-parse-aggregate'
+  | 'py-heaps-intervals'
+  | 'quality-contracts'
+  | 'quality-observability'
+  | 'design-framework'
+  | 'design-clickstream'
+  | 'cost-reasoning'
+  | 'behavioral-incident'
+  | 'behavioral-tradeoffs'
 
 /** Where a lesson sits on its track's ladder. */
 export type LessonLevel = 'basics' | 'mechanics' | 'optimize' | 'new'
 
 export type TopicGroupId =
   | 'sql'
+  | 'python'
   | 'modeling'
   | 'pipelines'
   | 'spark'
@@ -189,6 +202,61 @@ export type LessonModule = {
   metrics?: LessonMetric[]
   learn?: LearnItem[]
   Visual: SceneVisual
+  /**
+   * The timed interview-style exercise the lesson ends with. Attached by the
+   * registry from src/exercises; tests require every lesson to have one.
+   */
+  exercise?: Exercise
+}
+
+/** How the exercise is answered and checked. */
+export type ExerciseKind = 'sql' | 'pyspark' | 'python' | 'design' | 'behavioral' | 'explain'
+
+export type RubricItem = {
+  /** What a strong answer does, phrased so the learner can tick it off. */
+  text: string
+  points: number
+}
+
+/** A SQL exercise runs in the browser against Postgres (PGlite) and is checked against expected rows. */
+export type SqlCheck = {
+  /** DDL and inserts that build the tables. */
+  setup: string
+  /** Rows the query must return. Compared as strings, in order when ordered is true. */
+  expected: Record<string, string | number | null>[]
+  ordered?: boolean
+  /** Run the learner's statements this many times before checking, to prove a write is idempotent. */
+  repeat?: number
+  /** Starting point shown in the editor. */
+  starter: string
+}
+
+/** A Python or PySpark exercise lives in exercises/ and runs with pytest. */
+export type PyCheck = {
+  /** Path under exercises/, for example "spark/spark_skew". */
+  module: string
+  starter: string
+  tests: string
+}
+
+export type Exercise = {
+  kind: ExerciseKind
+  /** Timebox, in minutes, as in a real round. */
+  minutes: number
+  /** The interviewer's prompt. */
+  prompt: string
+  /** Optional facts the candidate is given (schema, scale, constraints). */
+  given?: string[]
+  rubric: RubricItem[]
+  model: {
+    /** The answer an interviewer would score full marks, as code or as an outline. */
+    language: 'sql' | 'python' | 'text'
+    source: string
+    /** Why it is right, and what to say out loud. */
+    notes?: string
+  }
+  sql?: SqlCheck
+  py?: PyCheck
 }
 
 /** A lesson on the topic map that is not built yet. */

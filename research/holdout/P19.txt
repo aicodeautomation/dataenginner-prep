@@ -1,0 +1,6 @@
+id: P19
+url: https://jobs.lever.co/snowplow/bce4f802-3d2e-403f-b7bd-79d4b474ed32
+type: posting | company: Snowplow | title: Data Engineer | seniority: unspecified | role: DE
+Responsibilities: build and maintain production SQL data models used by customers and the community, mainly with dbt. Shape data collection through trackers with Product and Engineering. Build real-time and batch pipelines for personalization, recommendations and predictive models, including streaming work with Benthos and feature materialization for AI use cases. Demonstrate use cases like personalization and attribution modeling. Own technical initiatives from discovery through delivery.
+Requirements: strong SQL, including large datasets and performance tuning. dbt. Batch and streaming processing, ideally Benthos. Feature engineering and serving, such as Feast. Extensive Python, used for generating data models. Solid engineering practices: CI/CD, Git and testing frameworks. A cloud data warehouse (Redshift, Snowflake, Databricks or BigQuery). Clear written communication and the ability to work autonomously on a remote team.
+Nice to have: technical content writing.

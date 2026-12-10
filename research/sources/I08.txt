@@ -1,0 +1,4 @@
+id: I08
+url: https://www.aced.io/experiences/meta-facebook-data-engineer-interview-6679f7
+type: interview | company: Meta | title: Meta Data Engineer L4 interview (Exponent/Aced) | seniority: mid | role: DE | date: ~2025
+Recruiter screen: tell me about yourself, why Meta. Technical: easy SQL with GROUP BY, HAVING, basic joins; medium SQL with advanced window functions, CTEs, subqueries; hard SQL with subqueries, CTEs, window functions LAG and LEAD; Python on strings, lists, dictionaries, sets. Behavioral: conflict with team lead, improved a process with business impact, learned a tool quickly. Final loop: product sense, metric drop root cause analysis on an Instagram-like product dashboard; design a data model for that use case; SQL on the case study; Python questions.

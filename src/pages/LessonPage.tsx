@@ -181,6 +181,7 @@ function LessonPlayer({ lesson, stepIndex }: { lesson: LessonModule; stepIndex: 
                 onToggle={player.toggle}
                 onReplay={player.replay}
                 nextLesson={nextLesson}
+                exercise={lesson.exercise ? { to: `/lessons/${lesson.id}/exercise`, minutes: lesson.exercise.minutes } : undefined}
               />
             </section>
             {codeShown ? (

@@ -1,0 +1,5 @@
+id: P32
+url: https://builtin.com/job/data-engineer-l5/8042419
+type: posting | company: Netflix | title: Data Engineer (L5) | seniority: senior | role: DE
+Systems that process data and model data to power analytics. Batch pipelines that produce business metrics to real-time processing services. Large distributed systems. Collaborate with business, engineering, data science.
+Requirements: Java, Scala, Python; SQL. Distributed data processing, software engineering of data services, or data modeling. Big data technologies Spark or Flink, web-scale datasets. Data quality. Documentation and data debugging. Netflix Culture; candid feedback. Ambiguous requirements.

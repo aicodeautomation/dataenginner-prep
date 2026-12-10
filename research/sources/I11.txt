@@ -1,0 +1,4 @@
+id: I11
+url: https://www.glassdoor.co.in/Interview/Meta-Interview-E40772-RVW102984801.htm
+type: interview | company: Meta | title: Meta Data Engineer interview (Glassdoor review) | seniority: unspecified | role: DE | date: 2026-02-27
+Technical screen: SQL window functions and self-joins; Python dictionaries, sets, list manipulation; speed, clean code without IDE. Onsite: three full stack case studies on a product scenario (Instagram Reels, Marketplace): define KPIs (metrics), build a schema (data model), write SQL for metrics. Design a data model for a housing marketplace feature and SQL for conversion rate from view to lead per location (funnel). Follow-ups on dimension types. Ownership behavioral round.

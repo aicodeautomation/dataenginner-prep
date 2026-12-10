@@ -7,6 +7,7 @@ import type { LessonId, TopicGroupId } from '../../lessons/types'
 /** One folder colour per track, so a track reads the same in the menu, search and lesson header. */
 const TRACK_HUE: Record<TopicGroupId, string> = {
   sql: '#2f8f9d',
+  python: '#2e6f40',
   modeling: '#5a8f5e',
   storage: '#7a63b8',
   pipelines: '#d08a48',

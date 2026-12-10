@@ -1,0 +1,4 @@
+id: I02
+url: https://leetcode.com/discuss/interview-experience/6480181/
+type: interview | company: LinkedIn | title: Senior Data Engineer (IC3) onsite | seniority: senior | role: DE | date: 2025-03-01
+Online assessment: two LeetCode medium DSA questions, two SQL medium questions. Phone screen: LeetCode medium DSA; SQL medium on window functions and rank. DSA round: top k elements (heap); choosing a data structure and complexity. Data manipulation round: timestamps and ranks, solve with optimized SQL or PySpark. System design / data architecture: end-to-end ETL pipelines and data storage, how data is stored and optimized for querying, corner cases. Technical discussion of projects, challenges. Hiring manager behavioral: why LinkedIn, motivation.

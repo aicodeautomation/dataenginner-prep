@@ -1,0 +1,4 @@
+id: I04
+url: https://leetcode.com/discuss/post/8481423/
+type: interview | company: Tekion | title: Senior Data Engineer interview | seniority: senior | role: DE | date: 2026-08-25
+Project discussion. System design: two very large tables (100M+ records) with continuous incoming data; merge and store in NoSQL. Initial snapshot load at a fixed watermark; CDC pipeline for incremental changes from the last watermark; loading in batches; where to join; event streaming Kafka carrying primary keys; workers performing upserts (merge); reconciliation and refill (backfill). Round 2 system design: multiple large tables updated at different intervals; ETL pipeline with resilient reconciliation and backfill; shared watermark; event-driven architecture; watermark detection.

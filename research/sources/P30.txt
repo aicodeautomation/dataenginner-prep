@@ -1,0 +1,5 @@
+id: P30
+url: https://ats.rippling.com/aldea-inc/jobs/d1db8648-f6a8-4ec6-a781-7691081bb452
+type: posting | company: Aldea | title: Data Engineer | seniority: mid | role: AI-DE
+Data pipelines for pretraining, midtraining, post-training at trillion+ token scale. Curate large-scale datasets: cleaning, deduplication, quality filtering. Generate synthetic data for training and evaluation. Efficient data loading across multi-node training clusters. Data versioning and reproducibility systems. Collaborate with ML engineers and researchers.
+Requirements: 3+ years large-scale data pipelines for ML. Python; Spark, Dask, Ray. Data quality: deduplication, filtering, validation at scale. Optimize pipelines for performance and throughput in distributed systems. Large datasets, storage systems and data formats. Preferred: LLM pretraining pipelines; synthetic data generation; text processing: tokenization, deduplication (MinHash, LSH), quality; dataset versioning; PyTorch data loaders; S3, GCS, HDFS, streaming patterns.
