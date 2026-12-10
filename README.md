@@ -71,7 +71,7 @@ Lesson visuals play inside `src/components/anim/LessonAnimation.tsx`: play,
 pause, previous/next step, a scrubber, replay, speed, captions and a reduced
 motion switch. Flat scenes are interpolated frame by frame
 (`src/components/anim/timeline.ts`), so pause and scrub stop on an exact frame;
-other visuals cross-fade. Nothing switches in a single frame: an element whose colour, tag or text changes dissolves from its old look into its new one. A step's caption is its `caption` field, or its title.
+other visuals cross-fade. Nothing switches in a single frame: an element whose colour, tag or text changes dissolves from its old look into its new one. The canvas and caption keep the size of the largest step on every step, so the controls never move. A step's caption is its `caption` field, or its title.
 
 ## UX checks
 
