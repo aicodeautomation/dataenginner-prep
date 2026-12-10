@@ -28,3 +28,7 @@ __pycache__/
 .pytest_cache/
 .venv/
 spark-warehouse/
+.scratch/
+.lighthouseci/
+test-results/
+playwright-report/

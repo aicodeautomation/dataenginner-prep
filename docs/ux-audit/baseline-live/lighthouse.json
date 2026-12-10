@@ -1,0 +1,76 @@
+{
+  "base": "https://data-engineering-prep-hub.vercel.app",
+  "when": "2026-12-10T20:07:47.585Z",
+  "runs": 3,
+  "results": {
+    "mobile /lessons": {
+      "performance": 99,
+      "accessibility": 88,
+      "bestPractices": 100,
+      "lcpMs": 931,
+      "tbtMs": 101,
+      "cls": 0.002,
+      "jsKb": 309,
+      "failingA11y": [
+        "button-name",
+        "link-name"
+      ]
+    },
+    "mobile /lessons/spark-shuffle/1": {
+      "performance": 99,
+      "accessibility": 91,
+      "bestPractices": 100,
+      "lcpMs": 926,
+      "tbtMs": 112,
+      "cls": 0.025,
+      "jsKb": 274,
+      "failingA11y": [
+        "button-name",
+        "link-name"
+      ]
+    },
+    "mobile /lessons/sql-top-n/exercise": {
+      "performance": 99,
+      "accessibility": 91,
+      "bestPractices": 100,
+      "lcpMs": 927,
+      "tbtMs": 111,
+      "cls": 0.001,
+      "jsKb": 273,
+      "failingA11y": [
+        "button-name",
+        "link-name"
+      ]
+    },
+    "desktop /lessons": {
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 264,
+      "tbtMs": 0,
+      "cls": 0.016,
+      "jsKb": 309,
+      "failingA11y": []
+    },
+    "desktop /lessons/spark-shuffle/1": {
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 265,
+      "tbtMs": 0,
+      "cls": 0.016,
+      "jsKb": 292,
+      "failingA11y": []
+    },
+    "desktop /lessons/sql-top-n/exercise": {
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 546,
+      "tbtMs": 0,
+      "cls": 0.004,
+      "jsKb": 291,
+      "failingA11y": []
+    }
+  }
+}
