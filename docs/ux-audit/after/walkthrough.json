@@ -1,0 +1,258 @@
+{
+  "base": "http://localhost:4173",
+  "when": "2026-12-10T20:59:56.347Z",
+  "runs": {
+    "desktop": {
+      "pages": {
+        "index": {
+          "path": "/lessons",
+          "finalPath": "/lessons",
+          "status": 200,
+          "axe": {
+            "violations": 0,
+            "serious": 0,
+            "ids": []
+          },
+          "horizontalOverflow": false,
+          "pageHeight": 11556,
+          "viewportHeight": 900,
+          "smallTargets": [],
+          "visualTop": null,
+          "visualHeight": null,
+          "nextButtonTop": null,
+          "nextButtonAboveFold": null
+        },
+        "lesson-first-step": {
+          "path": "/lessons/spark-shuffle/1",
+          "finalPath": "/lessons/spark-shuffle/1",
+          "status": 200,
+          "axe": {
+            "violations": 0,
+            "serious": 0,
+            "ids": []
+          },
+          "horizontalOverflow": false,
+          "pageHeight": 1116,
+          "viewportHeight": 900,
+          "smallTargets": [],
+          "visualTop": 201,
+          "visualHeight": 715,
+          "nextButtonTop": 640,
+          "nextButtonAboveFold": true
+        },
+        "lesson-quiz-step": {
+          "path": "/lessons/sql-top-n/1",
+          "finalPath": "/lessons/sql-top-n/1",
+          "status": 200,
+          "axe": {
+            "violations": 0,
+            "serious": 0,
+            "ids": []
+          },
+          "horizontalOverflow": false,
+          "pageHeight": 1029,
+          "viewportHeight": 900,
+          "smallTargets": [],
+          "visualTop": 228,
+          "visualHeight": 601,
+          "nextButtonTop": 643,
+          "nextButtonAboveFold": true
+        },
+        "lesson-mid-step": {
+          "path": "/lessons/spark-shuffle/4",
+          "finalPath": "/lessons/spark-shuffle/4",
+          "status": 200,
+          "axe": {
+            "violations": 0,
+            "serious": 0,
+            "ids": []
+          },
+          "horizontalOverflow": false,
+          "pageHeight": 1116,
+          "viewportHeight": 900,
+          "smallTargets": [],
+          "visualTop": 201,
+          "visualHeight": 715,
+          "nextButtonTop": 533,
+          "nextButtonAboveFold": true
+        },
+        "exercise": {
+          "path": "/lessons/sql-top-n/exercise",
+          "finalPath": "/lessons/sql-top-n/exercise",
+          "status": 200,
+          "axe": {
+            "violations": 0,
+            "serious": 0,
+            "ids": []
+          },
+          "horizontalOverflow": false,
+          "pageHeight": 963,
+          "viewportHeight": 900,
+          "smallTargets": [],
+          "visualTop": null,
+          "visualHeight": null,
+          "nextButtonTop": null,
+          "nextButtonAboveFold": null
+        }
+      },
+      "walkthrough": [
+        {
+          "task": "find lesson",
+          "ok": true,
+          "detail": "\"top 2 per category\": 5 results, first \"Top N per group\"; opened /lessons/sql-top-n",
+          "t": 488
+        },
+        {
+          "task": "learn the concept",
+          "ok": true,
+          "detail": "5 Next presses, 2 questions answered, Next was below the fold 0 times",
+          "t": 3287
+        },
+        {
+          "task": "finish the timed exercise",
+          "ok": true,
+          "detail": "All tests pass: the rows match.",
+          "t": 6979
+        },
+        {
+          "task": "check the rubric",
+          "ok": true,
+          "detail": "3 items ticked, score 6 / 6; rubric started 0px below the visible area after the run",
+          "t": 7297
+        }
+      ],
+      "totalClicks": 15,
+      "totalMs": 7399,
+      "animationFrames": 33
+    },
+    "phone": {
+      "pages": {
+        "index": {
+          "path": "/lessons",
+          "finalPath": "/lessons",
+          "status": 200,
+          "axe": {
+            "violations": 0,
+            "serious": 0,
+            "ids": []
+          },
+          "horizontalOverflow": false,
+          "pageHeight": 22398,
+          "viewportHeight": 664,
+          "smallTargets": [],
+          "visualTop": null,
+          "visualHeight": null,
+          "nextButtonTop": null,
+          "nextButtonAboveFold": null
+        },
+        "lesson-first-step": {
+          "path": "/lessons/spark-shuffle/1",
+          "finalPath": "/lessons/spark-shuffle/1",
+          "status": 200,
+          "axe": {
+            "violations": 0,
+            "serious": 0,
+            "ids": []
+          },
+          "horizontalOverflow": false,
+          "pageHeight": 1962,
+          "viewportHeight": 664,
+          "smallTargets": [],
+          "visualTop": 311,
+          "visualHeight": 706,
+          "nextButtonTop": 606,
+          "nextButtonAboveFold": true
+        },
+        "lesson-quiz-step": {
+          "path": "/lessons/sql-top-n/1",
+          "finalPath": "/lessons/sql-top-n/1",
+          "status": 200,
+          "axe": {
+            "violations": 0,
+            "serious": 0,
+            "ids": []
+          },
+          "horizontalOverflow": false,
+          "pageHeight": 1815,
+          "viewportHeight": 664,
+          "smallTargets": [],
+          "visualTop": 338,
+          "visualHeight": 611,
+          "nextButtonTop": 606,
+          "nextButtonAboveFold": true
+        },
+        "lesson-mid-step": {
+          "path": "/lessons/spark-shuffle/4",
+          "finalPath": "/lessons/spark-shuffle/4",
+          "status": 200,
+          "axe": {
+            "violations": 0,
+            "serious": 0,
+            "ids": []
+          },
+          "horizontalOverflow": false,
+          "pageHeight": 1996,
+          "viewportHeight": 664,
+          "smallTargets": [],
+          "visualTop": 311,
+          "visualHeight": 725,
+          "nextButtonTop": 606,
+          "nextButtonAboveFold": true
+        },
+        "exercise": {
+          "path": "/lessons/sql-top-n/exercise",
+          "finalPath": "/lessons/sql-top-n/exercise",
+          "status": 200,
+          "axe": {
+            "violations": 0,
+            "serious": 0,
+            "ids": []
+          },
+          "horizontalOverflow": false,
+          "pageHeight": 1684,
+          "viewportHeight": 664,
+          "smallTargets": [],
+          "visualTop": null,
+          "visualHeight": null,
+          "nextButtonTop": null,
+          "nextButtonAboveFold": null
+        }
+      },
+      "walkthrough": [
+        {
+          "task": "find lesson",
+          "ok": true,
+          "detail": "\"top 2 per category\": 5 results, first \"Top N per group\"; opened /lessons/sql-top-n",
+          "t": 446
+        },
+        {
+          "task": "learn the concept",
+          "ok": true,
+          "detail": "5 Next presses, 2 questions answered, Next was below the fold 0 times",
+          "t": 2693
+        },
+        {
+          "task": "finish the timed exercise",
+          "ok": true,
+          "detail": "All tests pass: the rows match.",
+          "t": 4988
+        },
+        {
+          "task": "check the rubric",
+          "ok": true,
+          "detail": "3 items ticked, score 6 / 6; rubric started 151px below the visible area after the run",
+          "t": 5307
+        }
+      ],
+      "totalClicks": 15,
+      "totalMs": 5608,
+      "animationFrames": 28
+    }
+  },
+  "reducedMotion": {
+    "runningAnimationsOver50ms": 0,
+    "pause": true,
+    "scrub": true,
+    "captions": true
+  }
+}

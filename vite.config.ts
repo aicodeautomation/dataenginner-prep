@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
@@ -6,4 +7,6 @@ export default defineConfig({
   plugins: [react()],
   // PGlite ships its own WebAssembly and data files; pre-bundling breaks their URLs.
   optimizeDeps: { exclude: ['@electric-sql/pglite'] },
+  // Unit tests live in src; e2e/ is Playwright's.
+  test: { include: ['src/**/*.test.{ts,tsx}'] },
 })

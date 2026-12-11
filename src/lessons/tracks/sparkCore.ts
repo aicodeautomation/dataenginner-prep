@@ -6,7 +6,7 @@ import { tableVisual } from '../../components/table/tableVisual'
 import type { SceneTable, TableFrame, TableRow } from '../../components/table/types'
 import type { LessonModule } from '../types'
 
-const ACCENT = '#a84a3b'
+const ACCENT = 'var(--danger-soft)'
 
 /* ------------------------------------------------------------------ */
 /* Driver, executors, cluster manager                                   */

@@ -1,0 +1,278 @@
+{
+  "desktop:index": [],
+  "desktop:lesson-first-step": [
+    {
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "wcag": [
+        "wcag21a",
+        "wcag253"
+      ],
+      "nodes": 7,
+      "sample": [
+        "button[aria-current=\"step\"]",
+        ".is-todo:nth-child(2) > button",
+        ".is-todo:nth-child(3) > button"
+      ]
+    }
+  ],
+  "desktop:lesson-quiz-step": [
+    {
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "wcag": [
+        "wcag21a",
+        "wcag253"
+      ],
+      "nodes": 6,
+      "sample": [
+        "button[aria-current=\"step\"]",
+        ".is-todo:nth-child(2) > button",
+        ".is-todo:nth-child(3) > button"
+      ]
+    }
+  ],
+  "desktop:lesson-mid-step": [
+    {
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "wcag": [
+        "wcag21a",
+        "wcag253"
+      ],
+      "nodes": 7,
+      "sample": [
+        "button[aria-label=\"Step 1: Before we start\"]",
+        ".is-done:nth-child(2) > button",
+        ".is-done:nth-child(3) > button"
+      ]
+    }
+  ],
+  "desktop:exercise": [],
+  "phone:index": [
+    {
+      "id": "button-name",
+      "impact": "critical",
+      "help": "Buttons must have discernible text",
+      "wcag": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "nodes": 1,
+      "sample": [
+        ".site-search"
+      ]
+    },
+    {
+      "id": "link-name",
+      "impact": "serious",
+      "help": "Links must have discernible text",
+      "wcag": [
+        "wcag2a",
+        "wcag244",
+        "wcag412"
+      ],
+      "nodes": 2,
+      "sample": [
+        ".site-modes > .mode[href$=\"sql-query-order\"][data-discover=\"true\"]",
+        ".site-modes > .active[aria-current=\"page\"][href$=\"lessons\"]"
+      ]
+    }
+  ],
+  "phone:lesson-first-step": [
+    {
+      "id": "button-name",
+      "impact": "critical",
+      "help": "Buttons must have discernible text",
+      "wcag": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "nodes": 1,
+      "sample": [
+        ".site-search"
+      ]
+    },
+    {
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "wcag": [
+        "wcag21a",
+        "wcag253"
+      ],
+      "nodes": 7,
+      "sample": [
+        "button[aria-current=\"step\"]",
+        ".is-todo:nth-child(2) > button",
+        ".is-todo:nth-child(3) > button"
+      ]
+    },
+    {
+      "id": "link-name",
+      "impact": "serious",
+      "help": "Links must have discernible text",
+      "wcag": [
+        "wcag2a",
+        "wcag244",
+        "wcag412"
+      ],
+      "nodes": 2,
+      "sample": [
+        ".site-modes > .active.mode[aria-current=\"page\"]",
+        ".site-modes > .mode[href$=\"lessons\"]"
+      ]
+    },
+    {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "help": "Scrollable region must have keyboard access",
+      "wcag": [
+        "wcag2a",
+        "wcag211",
+        "wcag213"
+      ],
+      "nodes": 1,
+      "sample": [
+        ".lesson-visual"
+      ]
+    }
+  ],
+  "phone:lesson-quiz-step": [
+    {
+      "id": "button-name",
+      "impact": "critical",
+      "help": "Buttons must have discernible text",
+      "wcag": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "nodes": 1,
+      "sample": [
+        ".site-search"
+      ]
+    },
+    {
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "wcag": [
+        "wcag21a",
+        "wcag253"
+      ],
+      "nodes": 6,
+      "sample": [
+        "button[aria-current=\"step\"]",
+        ".is-todo:nth-child(2) > button",
+        ".is-todo:nth-child(3) > button"
+      ]
+    },
+    {
+      "id": "link-name",
+      "impact": "serious",
+      "help": "Links must have discernible text",
+      "wcag": [
+        "wcag2a",
+        "wcag244",
+        "wcag412"
+      ],
+      "nodes": 2,
+      "sample": [
+        ".site-modes > .active.mode[aria-current=\"page\"]",
+        ".site-modes > .mode[href$=\"lessons\"]"
+      ]
+    }
+  ],
+  "phone:lesson-mid-step": [
+    {
+      "id": "button-name",
+      "impact": "critical",
+      "help": "Buttons must have discernible text",
+      "wcag": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "nodes": 1,
+      "sample": [
+        ".site-search"
+      ]
+    },
+    {
+      "id": "label-content-name-mismatch",
+      "impact": "serious",
+      "help": "Elements must have their visible text as part of their accessible name",
+      "wcag": [
+        "wcag21a",
+        "wcag253"
+      ],
+      "nodes": 7,
+      "sample": [
+        "button[aria-label=\"Step 1: Before we start\"]",
+        ".is-done:nth-child(2) > button",
+        ".is-done:nth-child(3) > button"
+      ]
+    },
+    {
+      "id": "link-name",
+      "impact": "serious",
+      "help": "Links must have discernible text",
+      "wcag": [
+        "wcag2a",
+        "wcag244",
+        "wcag412"
+      ],
+      "nodes": 2,
+      "sample": [
+        ".site-modes > .active.mode[aria-current=\"page\"]",
+        ".site-modes > .mode[href$=\"lessons\"]"
+      ]
+    },
+    {
+      "id": "scrollable-region-focusable",
+      "impact": "serious",
+      "help": "Scrollable region must have keyboard access",
+      "wcag": [
+        "wcag2a",
+        "wcag211",
+        "wcag213"
+      ],
+      "nodes": 1,
+      "sample": [
+        ".lesson-visual"
+      ]
+    }
+  ],
+  "phone:exercise": [
+    {
+      "id": "button-name",
+      "impact": "critical",
+      "help": "Buttons must have discernible text",
+      "wcag": [
+        "wcag2a",
+        "wcag412"
+      ],
+      "nodes": 1,
+      "sample": [
+        ".site-search"
+      ]
+    },
+    {
+      "id": "link-name",
+      "impact": "serious",
+      "help": "Links must have discernible text",
+      "wcag": [
+        "wcag2a",
+        "wcag244",
+        "wcag412"
+      ],
+      "nodes": 2,
+      "sample": [
+        ".site-modes > .active.mode[href$=\"spark-shuffle\"]",
+        ".site-modes > .mode[href$=\"lessons\"]"
+      ]
+    }
+  ]
+}

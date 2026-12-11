@@ -27,7 +27,7 @@ const shuffle: LessonModule = {
   level: 'mechanics',
   eyebrow: 'Spark',
   durationMin: 4,
-  accent: '#c97b3a',
+  accent: 'var(--copper)',
   Visual: ShuffleJoinVisual,
   metrics: JOIN_METRICS,
   learn: [
@@ -162,7 +162,7 @@ const broadcast: LessonModule = {
   prereqs: ['spark-shuffle'],
   eyebrow: 'Spark',
   durationMin: 4,
-  accent: '#c97b3a',
+  accent: 'var(--copper)',
   Visual: ShuffleJoinVisual,
   metrics: JOIN_METRICS,
   learn: [
@@ -291,7 +291,7 @@ const skew: LessonModule = {
   prereqs: ['spark-shuffle'],
   eyebrow: 'Spark',
   durationMin: 3,
-  accent: '#a84a3b',
+  accent: 'var(--danger-soft)',
   Visual: SkewSaltVisual,
   metrics: SKEW_METRICS,
   learn: [
@@ -401,7 +401,7 @@ const aqe: LessonModule = {
   prereqs: ['spark-skew', 'spark-broadcast'],
   eyebrow: 'Spark',
   durationMin: 3,
-  accent: '#a84a3b',
+  accent: 'var(--danger-soft)',
   Visual: SkewSaltVisual,
   metrics: SKEW_METRICS,
   learn: [
@@ -518,7 +518,7 @@ const salting: LessonModule = {
   prereqs: ['spark-aqe'],
   eyebrow: 'Spark',
   durationMin: 3,
-  accent: '#a84a3b',
+  accent: 'var(--danger-soft)',
   Visual: SkewSaltVisual,
   metrics: SKEW_METRICS,
   learn: [

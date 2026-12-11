@@ -31,7 +31,7 @@ const grain: LessonModule = {
   level: 'basics',
   eyebrow: 'Modeling',
   durationMin: 3,
-  accent: '#1a6a6c',
+  accent: 'var(--teal-mid)',
   Visual: StarGrainVisual,
   metrics: STAR_METRICS,
   learn: [
@@ -131,7 +131,7 @@ const star: LessonModule = {
   prereqs: ['model-grain'],
   eyebrow: 'Modeling',
   durationMin: 4,
-  accent: '#1a6a6c',
+  accent: 'var(--teal-mid)',
   Visual: StarGrainVisual,
   metrics: STAR_METRICS,
   learn: [
@@ -271,7 +271,7 @@ const doubleCount: LessonModule = {
   prereqs: ['model-star'],
   eyebrow: 'Modeling',
   durationMin: 3,
-  accent: '#1a6a6c',
+  accent: 'var(--teal-mid)',
   Visual: StarGrainVisual,
   metrics: STAR_METRICS,
   learn: [
@@ -397,7 +397,7 @@ const scdTypes: LessonModule = {
   prereqs: ['model-star'],
   eyebrow: 'Modeling',
   durationMin: 4,
-  accent: '#0f3d3e',
+  accent: 'var(--teal)',
   Visual: CdcMergeVisual,
   metrics: CDC_METRICS,
   learn: [

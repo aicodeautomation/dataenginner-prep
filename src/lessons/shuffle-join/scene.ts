@@ -162,7 +162,7 @@ const SPECS: Record<string, StepSpec> = {
       { box: 'r1', row: 0 },
       { box: 'r1', row: 1 },
     ],
-    notes: [{ id: 'n', x: 79, y: 1.6, text: '3 pairs, joined locally' }],
+    notes: [{ id: 'n', x: 79, y: 2, text: '3 pairs, joined locally' }],
   },
   plan: {
     boxes: { e0: 'muted', e1: 'muted', r0: 'accent', r1: 'accent' },

@@ -7,3 +7,4 @@ export function SkewSaltVisual({ stepId }: LessonVisualProps) {
 }
 
 SkewSaltVisual.scenes = SCENE_IDS
+SkewSaltVisual.frameAt = (id: string) => skewFrame(id)

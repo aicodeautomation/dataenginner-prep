@@ -1,8 +1,11 @@
-import { useCallback, useEffect } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { CodePanel } from '../components/CodePanel'
 import { LearnList } from '../components/lesson/LearnList'
-import { MetricStrip } from '../components/lesson/MetricStrip'
+import { LessonAnimation } from '../components/anim/LessonAnimation'
+import { useMotion } from '../components/anim/useMotion'
+import { useSceneTimeline } from '../components/anim/useSceneTimeline'
+import { FlowSteps } from '../components/lesson/FlowSteps'
 import { StepTimeline } from '../components/lesson/StepTimeline'
 import { StoryCard } from '../components/lesson/StoryCard'
 import { FolderIcon } from '../components/nav/icons'
@@ -13,6 +16,7 @@ import { LEGACY_LESSON_IDS, getLesson, nextLessonInTrack } from '../lessons/regi
 import { LEVEL_LABEL } from '../lessons/roadmap'
 import type { LessonModule, LessonStep } from '../lessons/types'
 import { markDone, markOpened } from '../progress/progress'
+import { rubricScore } from '../progress/rubric'
 import './LessonPage.css'
 
 export function LessonPage() {
@@ -52,6 +56,7 @@ function lastCodeUpTo(steps: LessonStep[], stepIndex: number) {
 function LessonPlayer({ lesson, stepIndex }: { lesson: LessonModule; stepIndex: number }) {
   const navigate = useNavigate()
   const { steps } = lesson
+  const stageRef = useRef<HTMLElement>(null)
 
   const goTo = useCallback(
     (index: number) => navigate(`/lessons/${lesson.id}/${index + 1}`, { replace: true }),
@@ -63,6 +68,9 @@ function LessonPlayer({ lesson, stepIndex }: { lesson: LessonModule; stepIndex: 
   )
   const holds = useCallback((index: number) => Boolean(steps[index]?.quiz?.length), [steps])
   const player = useStepPlayer({ stepCount: steps.length, stepIndex, goTo, dwellMs, holds })
+  const motion = useMotion()
+  const [rate, setRate] = useState(1)
+  const timeline = useSceneTimeline({ target: stepIndex, count: steps.length, reduced: motion.reduced, rate })
 
   const step = steps[stepIndex]
   const place = positionInTrack(lesson.id)
@@ -71,15 +79,46 @@ function LessonPlayer({ lesson, stepIndex }: { lesson: LessonModule; stepIndex: 
   useEffect(() => {
     if (stepIndex === steps.length - 1) markDone(lesson.id)
   }, [lesson.id, stepIndex, steps.length])
-  const visualStep = steps[player.visualIndex]
-  const Visual = lesson.Visual
   const nextLesson = nextLessonInTrack(lesson)
   const prereqs = (lesson.prereqs ?? []).map((pid) => getLesson(pid)).filter((item) => item !== undefined)
+  const score = lesson.exercise ? rubricScore(lesson.id, lesson.exercise) : undefined
 
   // Keep the last code the lesson showed, dimmed, so the side panel does not jump.
   const codeShown = lastCodeUpTo(steps, stepIndex)
 
-  const { next, prev, replay, toggle } = player
+  const { next, prev, toggle, pause, select } = player
+  const { replay, frozen, resume, pause: freeze, moving } = timeline
+
+  /** Play runs the steps; pause stops autoplay and freezes a move where it is. */
+  const playPause = useCallback(() => {
+    if (player.playing || (moving && !frozen)) {
+      pause()
+      freeze()
+    } else if (frozen) {
+      resume()
+    } else {
+      toggle()
+    }
+  }, [player.playing, moving, frozen, pause, freeze, resume, toggle])
+
+  // On a single-column layout, a step change brings the animation back into view.
+  const followStage = useCallback(() => {
+    const el = stageRef.current
+    if (!el || window.matchMedia('(min-width: 961px)').matches) return
+    const top = el.getBoundingClientRect().top
+    if (top < 0 || top > window.innerHeight * 0.5) {
+      el.scrollIntoView({ block: 'start', behavior: motion.reduced ? 'auto' : 'smooth' })
+    }
+  }, [motion.reduced])
+  const nextAndFollow = useCallback(() => {
+    next()
+    followStage()
+  }, [next, followStage])
+  const prevAndFollow = useCallback(() => {
+    prev()
+    followStage()
+  }, [prev, followStage])
+
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
       if (event.metaKey || event.ctrlKey || event.altKey || isTypingTarget(event.target)) return
@@ -89,12 +128,12 @@ function LessonPlayer({ lesson, stepIndex }: { lesson: LessonModule; stepIndex: 
       else if (event.key === ' ') {
         if (event.target instanceof HTMLButtonElement) return
         event.preventDefault()
-        toggle()
+        playPause()
       } else return
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [next, prev, replay, toggle])
+  }, [next, prev, replay, playPause])
 
   return (
     <main className="lesson-page">
@@ -135,66 +174,64 @@ function LessonPlayer({ lesson, stepIndex }: { lesson: LessonModule; stepIndex: 
             ))}
           </p>
         ) : null}
+        {lesson.exercise ? (
+          <FlowSteps
+            lessonId={lesson.id}
+            current="learn"
+            steps={{ at: stepIndex + 1, count: steps.length }}
+            minutes={lesson.exercise.minutes}
+            score={score}
+          />
+        ) : null}
       </header>
 
-      <div className="lesson-shell">
-        <div className="lesson-layout">
-          <div className="lesson-stage-col">
-            <section className="lesson-stage" aria-label="Animated diagram">
-              {lesson.metrics?.length ? (
-                <MetricStrip
-                  metrics={lesson.metrics}
-                  values={visualStep?.metrics}
-                  focus={visualStep?.metricFocus}
-                />
-              ) : null}
-              <div className="lesson-visual">
-                <Visual
-                  key={player.replayKey}
-                  stepIndex={player.visualIndex}
-                  playing={player.playing}
-                  stepId={visualStep?.scene ?? visualStep?.id}
-                  flowId={visualStep?.flowId}
-                />
-              </div>
-            </section>
-            <section className="lesson-timeline">
-              <StepTimeline
-                steps={steps}
-                stepIndex={stepIndex}
-                onSelect={player.select}
-                flowTitle={flowTitle}
-              />
-            </section>
-          </div>
+      <div className="lesson-layout">
+        <div className="lesson-stage-col">
+          <section className="lesson-stage" aria-label="Animated diagram" ref={stageRef}>
+            <LessonAnimation
+              lesson={lesson}
+              stepIndex={stepIndex}
+              timeline={timeline}
+              autoplay={player.playing}
+              onPlayPause={playPause}
+              onPrev={prev}
+              onNext={next}
+              onSelect={select}
+              rate={rate}
+              onRate={setRate}
+              reduced={motion.reduced}
+              motionChoice={motion.choice}
+              onMotion={motion.setChoice}
+            />
+          </section>
+          <section className="lesson-timeline">
+            <StepTimeline steps={steps} stepIndex={stepIndex} onSelect={select} flowTitle={flowTitle} />
+          </section>
+        </div>
 
-          <div className="lesson-side-col">
-            <section className="lesson-story" aria-label="Step guide">
-              <StoryCard
-                step={step}
-                stepIndex={stepIndex}
-                stepCount={steps.length}
-                nextStep={steps[stepIndex + 1]}
-                playing={player.playing}
-                onPrev={player.prev}
-                onNext={player.next}
-                onToggle={player.toggle}
-                onReplay={player.replay}
-                nextLesson={nextLesson}
-                exercise={lesson.exercise ? { to: `/lessons/${lesson.id}/exercise`, minutes: lesson.exercise.minutes } : undefined}
-              />
+        <div className="lesson-side-col">
+          <section className="lesson-story" aria-label="Step guide">
+            <StoryCard
+              step={step}
+              stepIndex={stepIndex}
+              stepCount={steps.length}
+              nextStep={steps[stepIndex + 1]}
+              onPrev={prevAndFollow}
+              onNext={nextAndFollow}
+              nextLesson={nextLesson}
+              exercise={lesson.exercise ? { to: `/lessons/${lesson.id}/exercise`, minutes: lesson.exercise.minutes } : undefined}
+            />
+          </section>
+          {codeShown ? (
+            <section className="lesson-code" aria-label="Code for this step">
+              <CodePanel code={codeShown.code} stale={codeShown.stale} />
             </section>
-            {codeShown ? (
-              <section className="lesson-code" aria-label="Code for this step">
-                <CodePanel code={codeShown.code} stale={codeShown.stale} />
-              </section>
-            ) : null}
-            {lesson.learn?.length ? (
-              <section className="lesson-learn">
-                <LearnList items={lesson.learn} steps={steps} stepIndex={stepIndex} />
-              </section>
-            ) : null}
-          </div>
+          ) : null}
+          {lesson.learn?.length ? (
+            <section className="lesson-learn">
+              <LearnList items={lesson.learn} steps={steps} stepIndex={stepIndex} />
+            </section>
+          ) : null}
         </div>
       </div>
     </main>

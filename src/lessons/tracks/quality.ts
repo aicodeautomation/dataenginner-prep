@@ -9,7 +9,7 @@ import type { LessonModule } from '../types'
  * postings at Flywheel, Duetto, Apple and Airbnb.
  */
 
-const ACCENT = '#d08a48'
+const ACCENT = 'var(--track-pipelines)'
 
 // ---------------------------------------------------------------------------
 // Data contracts

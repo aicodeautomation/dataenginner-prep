@@ -1,7 +1,7 @@
 .lesson-page {
-  padding: 1.1rem 1.5rem 3.5rem;
+  padding: var(--space-5) var(--space-6) var(--space-14);
   display: grid;
-  gap: 1.1rem;
+  gap: var(--space-5);
   max-width: 1500px;
   margin: 0 auto;
 }
@@ -9,17 +9,23 @@
 .lesson-crumbs {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.85rem;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
   color: var(--ink-soft);
-  margin-bottom: 0.4rem;
+  margin-bottom: var(--space-2);
+}
+
+.lesson-crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-6);
 }
 
 .lesson-crumbs .track {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  font-weight: 700;
+  gap: var(--space-2);
+  font-weight: var(--weight-bold);
   color: var(--ink);
 }
 
@@ -31,28 +37,28 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem 1rem;
-  margin-bottom: 0.3rem;
+  gap: var(--space-2-5) var(--space-4);
+  margin-bottom: var(--space-1-5);
 }
 
 .lesson-title-row h1 {
-  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  font-size: var(--text-display-md);
 }
 
 .lesson-meta {
   list-style: none;
   display: flex;
-  gap: 0.4rem;
+  gap: var(--space-2);
   margin: 0;
   padding: 0;
 }
 
 .lesson-meta li {
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 0.2rem 0.65rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.65);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  padding: var(--space-1) var(--space-2-5);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--white) 65%, transparent);
   border: 1px solid var(--line);
   color: var(--ink-soft);
 }
@@ -63,19 +69,19 @@
 }
 
 .lesson-meta .level-new {
-  color: #9a5520;
+  color: var(--copper-ink);
   border-color: var(--copper);
 }
 
 .lesson-prereqs {
-  margin: 0.35rem 0 0;
-  font-size: 0.9rem;
+  margin: var(--space-1-5) 0 0;
+  font-size: var(--text-sm);
   color: var(--ink-soft);
 }
 
 .lesson-prereqs a {
   color: var(--teal-mid);
-  font-weight: 700;
+  font-weight: var(--weight-bold);
 }
 
 .lesson-top .summary {
@@ -84,17 +90,10 @@
   margin: 0;
 }
 
-.lesson-shell {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.25rem;
-  align-items: start;
-}
-
 .lesson-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) minmax(20rem, 1fr);
-  gap: 1.1rem;
+  gap: var(--space-5);
   align-items: start;
   min-width: 0;
 }
@@ -102,13 +101,13 @@
 .lesson-stage-col,
 .lesson-side-col {
   display: grid;
-  gap: 1rem;
+  gap: var(--space-4);
   min-width: 0;
 }
 
 .lesson-side-col {
   position: sticky;
-  top: calc(var(--header-h) + 0.75rem);
+  top: calc(var(--header-h) + var(--space-3));
 }
 
 .lesson-stage,
@@ -116,61 +115,116 @@
 .lesson-story,
 .lesson-code,
 .lesson-learn {
-  border: 1px solid rgba(183, 199, 207, 0.85);
-  border-radius: calc(var(--radius) + 4px);
-  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+  border-radius: var(--radius-xl);
+  background: color-mix(in srgb, var(--white) 50%, transparent);
   backdrop-filter: blur(10px);
   box-shadow: var(--shadow);
 }
 
 .lesson-stage {
-  padding: 0.9rem;
-  display: grid;
-  gap: 0.9rem;
+  padding: var(--space-4);
+  scroll-margin-top: calc(var(--header-h) + var(--space-2));
 }
 
-.lesson-visual {
-  position: relative;
-  min-height: 430px;
-  border-radius: 14px;
-  border: 1px solid rgba(183, 199, 207, 0.6);
-  background-color: #f7fafb;
-  background-image:
-    linear-gradient(rgba(183, 199, 207, 0.28) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(183, 199, 207, 0.28) 1px, transparent 1px);
-  background-size: 24px 24px;
-  padding: 1rem;
-  overflow: hidden;
-  display: grid;
-  align-content: center;
+.lesson-top .flow-steps {
+  margin-top: var(--space-3);
+  max-width: 44rem;
+}
+
+/* Wide screens: the Learn, Practice, Score stages sit beside the title, so the animation starts higher. */
+@media (min-width: 1100px) {
+  .lesson-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(24rem, 30rem);
+    column-gap: var(--space-8);
+  }
+
+  .lesson-top > * {
+    grid-column: 1;
+  }
+
+  .lesson-top > .flow-steps {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    align-self: end;
+    margin: 0;
+  }
 }
 
 .lesson-timeline {
-  padding: 0.85rem 1rem 0.9rem;
+  padding: var(--space-4) var(--space-4) var(--space-4);
 }
 
 .lesson-story {
-  padding: 1.15rem 1.25rem;
+  padding: var(--space-5) var(--space-5);
 }
 
 .lesson-code,
 .lesson-learn {
-  padding: 0.95rem 1rem;
+  padding: var(--space-4) var(--space-4);
 }
 
+/*
+ * One column: the animation, then the words for the step, then everything
+ * else. The two columns dissolve so their sections can be reordered.
+ */
 @media (max-width: 960px) {
   .lesson-layout {
     grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
   }
 
+  .lesson-stage-col,
   .lesson-side-col {
-    position: static;
+    display: contents;
   }
 
-  .lesson-visual {
-    min-height: 0;
-    overflow-x: auto;
-    align-content: start;
+  .lesson-stage {
+    order: 1;
+  }
+
+  .lesson-story {
+    order: 2;
+  }
+
+  .lesson-code {
+    order: 3;
+  }
+
+  .lesson-timeline {
+    order: 4;
+  }
+
+  .lesson-learn {
+    order: 5;
   }
 }
 
+@media (max-width: 700px) {
+  .lesson-page {
+    padding: var(--space-3) var(--space-3) calc(var(--tap-min) + var(--space-12));
+    gap: var(--space-3);
+  }
+
+  .lesson-stage {
+    padding: var(--space-2);
+    border-radius: var(--radius-lg);
+  }
+
+  .lesson-story {
+    padding: var(--space-4);
+    /* A backdrop filter would trap the pinned Next bar inside the card. */
+    backdrop-filter: none;
+    background: var(--panel-strong);
+  }
+
+  .lesson-top .summary {
+    font-size: var(--text-sm);
+  }
+
+  /* The pills get their own row, so a late web font cannot push them down a line. */
+  .lesson-title-row .lesson-meta {
+    flex-basis: 100%;
+  }
+}

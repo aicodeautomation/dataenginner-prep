@@ -31,8 +31,9 @@ export function StepTimeline({ steps, stepIndex, onSelect, flowTitle }: Props) {
                 type="button"
                 onClick={() => onSelect(index)}
                 aria-current={state === 'current' ? 'step' : undefined}
-                aria-label={`Step ${index + 1}: ${step.title}`}
+                title={step.title}
               >
+                <span className="sr-only">Step </span>
                 <span className="step-num">{index + 1}</span>
                 <span className="step-short">{step.short ?? step.title}</span>
               </button>

@@ -33,3 +33,47 @@ jobs:
           cache-dependency-path: exercises/requirements.txt
       - run: pip install -r exercises/requirements.txt
       - run: pytest exercises
+
+  e2e:
+    # Learner task flow, animation controls, axe (WCAG 2.2 AA: zero serious or
+    # critical violations) and visual regression, on desktop and on a phone.
+    # Runs in Playwright's own image so screenshots render the same every time;
+    # the visual baselines come from this image (see visual-baselines.yml).
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            playwright-report
+            test-results
+          retention-days: 7
+
+  lighthouse:
+    # Fails below performance 90 or accessibility 95 (mobile, median of 3 runs).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx lhci autorun
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse
+          path: .lighthouseci
+          retention-days: 7

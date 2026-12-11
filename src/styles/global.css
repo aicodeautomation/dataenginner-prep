@@ -21,15 +21,27 @@ body {
   font-family: var(--font-body);
   color: var(--ink);
   background:
-    radial-gradient(1200px 600px at 10% -10%, rgba(47, 143, 157, 0.18), transparent 55%),
-    radial-gradient(900px 500px at 100% 0%, rgba(201, 123, 58, 0.14), transparent 50%),
+    radial-gradient(1200px 600px at 10% -10%, color-mix(in srgb, var(--signal) 18%, transparent), transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, color-mix(in srgb, var(--copper) 14%, transparent), transparent 50%),
     linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
-  background-attachment: fixed;
-  line-height: 1.5;
+  line-height: var(--leading-body);
+  min-height: 100vh;
 }
 
 #root {
   min-height: 100vh;
+}
+
+/* A fixed backdrop only where it is cheap and supported; phones scroll it with the page. */
+@media (min-width: 961px) and (hover: hover) {
+  body {
+    background-attachment: fixed;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
 }
 
 a {
@@ -52,7 +64,7 @@ h1,
 h2,
 h3 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
   line-height: 1.15;
   letter-spacing: -0.02em;
   margin: 0;
@@ -74,12 +86,21 @@ p {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  html:not([data-motion="full"]) *,
+  html:not([data-motion="full"]) *::before,
+  html:not([data-motion="full"]) *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
 }

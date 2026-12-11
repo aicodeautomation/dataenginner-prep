@@ -51,7 +51,7 @@ const windowVsGroupBy: LessonModule = {
   prereqs: ['sql-join-fanout'],
   eyebrow: 'SQL',
   durationMin: 3,
-  accent: '#2f8f9d',
+  accent: 'var(--signal)',
   Visual: tableVisual(windowFrames, 'Orders folded by GROUP BY, then kept and banded by PARTITION BY'),
   metrics: [
     { id: 'in', label: 'Rows in' },
@@ -184,7 +184,7 @@ const rankingTies: LessonModule = {
   prereqs: ['sql-window-vs-groupby'],
   eyebrow: 'SQL',
   durationMin: 4,
-  accent: '#2f8f9d',
+  accent: 'var(--signal)',
   Visual: SqlWindowsVisual,
   metrics: [
     { id: 'partitions', label: 'Partitions' },

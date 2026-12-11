@@ -9,7 +9,10 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest run",
-    "verify": "npm run lint && npm run test && npm run build"
+    "verify": "npm run lint && npm run test && npm run build",
+    "test:e2e": "npm run build && playwright test",
+        "lhci": "npm run build && lhci autorun",
+    "audit": "node audit/walkthrough.mjs http://localhost:4173 docs/ux-audit/run && node audit/lighthouse.mjs http://localhost:4173 docs/ux-audit/run/lighthouse.json"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.3",
@@ -20,10 +23,14 @@
     "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.17.0",
+    "@playwright/test": "^1.63.0",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "lighthouse": "^13.8.0",
     "oxlint": "^1.94.0",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",

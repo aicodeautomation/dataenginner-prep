@@ -1,25 +1,32 @@
 .code-panel {
   margin: 0;
   display: grid;
-  gap: 0.5rem;
-  transition: opacity 0.35s var(--ease);
+  gap: var(--space-2);
+  transition: opacity var(--dur-base) var(--ease);
 }
 
-.code-panel.is-stale {
-  opacity: 0.55;
+/* Code kept from an earlier step: labelled and muted in hue, but still readable (no opacity). */
+.code-panel.is-stale pre {
+  filter: saturate(0.3);
+}
+
+.code-stale-note {
+  margin-inline-start: auto;
+  font-size: var(--text-xs);
+  color: var(--ink-soft);
 }
 
 .code-panel figcaption {
   display: flex;
   align-items: baseline;
-  gap: 0.65rem;
+  gap: var(--space-2-5);
   min-width: 0;
 }
 
 .code-lang {
   flex: 0 0 auto;
-  font-size: 0.68rem;
-  font-weight: 700;
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-bold);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--copper);
@@ -27,21 +34,21 @@
 
 .code-title {
   font-family: var(--font-display);
-  font-size: 0.96rem;
+  font-size: var(--text-md);
   color: var(--teal);
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
 }
 
 .code-panel pre {
   margin: 0;
-  padding: 0.75rem 0;
-  border-radius: 12px;
+  padding: var(--space-3) 0;
+  border-radius: var(--radius-md);
   background: var(--teal);
-  color: #e7f2f4;
+  color: var(--surface-tint-2);
   overflow: auto;
   max-height: 18rem;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: var(--text-xs);
   line-height: 1.55;
 }
 
@@ -54,27 +61,27 @@
 
 .code-line {
   display: block;
-  padding: 0 1rem 0 0;
+  padding: 0 var(--space-4) 0 0;
   transition:
-    background 0.35s var(--ease),
-    opacity 0.35s var(--ease);
+    background var(--dur-base) var(--ease),
+    opacity var(--dur-base) var(--ease);
 }
 
 .code-line.is-hot {
-  background: rgba(232, 160, 92, 0.2);
+  background: color-mix(in srgb, var(--copper-bright) 20%, transparent);
   box-shadow: inset 3px 0 0 var(--copper-bright);
 }
 
 .code-line.is-cold {
-  opacity: 0.55;
+  opacity: 0.78;
 }
 
 .code-ln {
   display: inline-block;
   width: 2.4rem;
-  padding-right: 0.8rem;
+  padding-right: var(--space-3);
   text-align: right;
-  color: rgba(231, 242, 244, 0.35);
+  color: color-mix(in srgb, var(--surface-tint-2) 35%, transparent);
   user-select: none;
 }
 

@@ -1,23 +1,23 @@
 .quiz {
   display: grid;
-  gap: 1rem;
+  gap: var(--space-4);
 }
 
 .quiz-q {
   border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 0.8rem 0.9rem 0.9rem;
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4) var(--space-4);
   margin: 0;
-  background: rgba(255, 255, 255, 0.6);
+  background: color-mix(in srgb, var(--white) 60%, transparent);
   display: grid;
-  gap: 0.6rem;
+  gap: var(--space-2-5);
 }
 
 .quiz-q legend {
   float: left;
   width: 100%;
   padding: 0;
-  font-weight: 700;
+  font-weight: var(--weight-bold);
   color: var(--ink);
   line-height: 1.35;
 }
@@ -27,42 +27,42 @@
   place-items: center;
   width: 1.4rem;
   height: 1.4rem;
-  margin-right: 0.45rem;
-  border-radius: 999px;
+  margin-right: var(--space-2);
+  border-radius: var(--radius-pill);
   background: var(--teal);
-  color: #fff;
-  font-size: 0.75rem;
+  color: var(--white);
+  font-size: var(--text-xs);
   vertical-align: 0.1em;
 }
 
 .quiz-choices {
   display: grid;
-  gap: 0.4rem;
+  gap: var(--space-2);
   clear: both;
 }
 
 .quiz-choice {
   display: flex;
   align-items: flex-start;
-  gap: 0.6rem;
+  gap: var(--space-2-5);
   width: 100%;
   text-align: left;
   font: inherit;
-  font-size: 0.96rem;
+  font-size: var(--text-md);
   color: var(--ink);
-  background: #fff;
+  background: var(--white);
   border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 0.5rem 0.7rem;
+  border-radius: var(--radius-md);
+  padding: var(--space-2) var(--space-3);
   cursor: pointer;
   transition:
-    border-color 0.2s var(--ease),
-    background 0.2s var(--ease);
+    border-color var(--dur-fast) var(--ease),
+    background var(--dur-fast) var(--ease);
 }
 
 .quiz-choice:hover:not(:disabled) {
   border-color: var(--teal-mid);
-  background: rgba(26, 106, 108, 0.05);
+  background: color-mix(in srgb, var(--teal-mid) 5%, transparent);
 }
 
 .quiz-choice:disabled {
@@ -71,26 +71,26 @@
 
 .quiz-letter {
   flex: none;
-  font-weight: 700;
-  font-size: 0.78rem;
+  font-weight: var(--weight-bold);
+  font-size: var(--text-xs);
   color: var(--teal-mid);
   width: 1.3rem;
   height: 1.3rem;
   display: grid;
   place-items: center;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 1px solid currentColor;
-  margin-top: 0.08rem;
+  margin-top: var(--space-0-5);
 }
 
 .quiz-choice.is-answer {
   border-color: var(--teal-mid);
-  background: rgba(26, 106, 108, 0.1);
+  background: color-mix(in srgb, var(--teal-mid) 10%, transparent);
 }
 
 .quiz-choice.is-wrong {
   border-color: var(--danger-soft);
-  background: rgba(168, 74, 59, 0.08);
+  background: color-mix(in srgb, var(--danger-soft) 8%, transparent);
 }
 
 .quiz-choice.is-wrong .quiz-letter {
@@ -102,10 +102,10 @@
 }
 
 .quiz-feedback {
-  font-size: 0.94rem;
+  font-size: var(--text-md);
   color: var(--ink-soft);
   border-left: 3px solid var(--teal-mid);
-  padding: 0.2rem 0 0.2rem 0.7rem;
+  padding: var(--space-1) 0 var(--space-1) var(--space-3);
 }
 
 .quiz-feedback.is-wrong {
@@ -118,6 +118,6 @@
 
 .quiz-hint {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   color: var(--ink-soft);
 }

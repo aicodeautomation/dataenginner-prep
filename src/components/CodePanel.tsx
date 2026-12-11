@@ -24,6 +24,7 @@ export function CodePanel({ code, stale = false }: Props) {
       <figcaption>
         <span className="code-lang">{label}</span>
         {code.title ? <span className="code-title">{code.title}</span> : null}
+        {stale ? <span className="code-stale-note">From an earlier step</span> : null}
       </figcaption>
       <pre tabIndex={0}>
         <code aria-label={name}>

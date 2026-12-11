@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
 type Options = {
   stepCount: number
@@ -12,22 +12,13 @@ type Options = {
   holds?: (index: number) => boolean
 }
 
-const REPLAY_GAP_MS = 450
-
 /**
  * Learner-paced stepping. Autoplay is off by default and, when on, waits for
- * reading time per step instead of a fixed interval.
- *
- * `visualIndex` is what the diagram should draw. It equals `stepIndex`, except
- * during a replay, when it briefly shows the previous step so the transition
- * into the current one plays again. `replayKey` changes on replay of the first
- * step, where there is no previous state, so the visual can remount.
+ * reading time per step instead of a fixed interval. The picture itself is
+ * drawn by the scene timeline (src/components/anim), which this only steers.
  */
 export function useStepPlayer({ stepCount, stepIndex, goTo, dwellMs, holds }: Options) {
   const [playing, setPlaying] = useState(false)
-  const [replay, setReplay] = useState<{ from: number; at: number } | null>(null)
-  const [replayKey, setReplayKey] = useState(0)
-  const replayTimer = useRef<number | undefined>(undefined)
 
   const last = stepCount - 1
   const atEnd = stepIndex >= last
@@ -41,8 +32,6 @@ export function useStepPlayer({ stepCount, stepIndex, goTo, dwellMs, holds }: Op
     const id = window.setTimeout(() => goTo(stepIndex + 1), dwellMs(stepIndex))
     return () => window.clearTimeout(id)
   }, [autoplaying, stepIndex, goTo, dwellMs])
-
-  useEffect(() => () => window.clearTimeout(replayTimer.current), [])
 
   const next = useCallback(() => {
     setPlaying(false)
@@ -67,33 +56,20 @@ export function useStepPlayer({ stepCount, stepIndex, goTo, dwellMs, holds }: Op
       setPlaying(false)
       return
     }
-    if (atEnd) goTo(0)
-    else if (held) goTo(stepIndex + 1)
+    // Play answers at once: it moves on now, then waits reading time on each step.
+    goTo(atEnd ? 0 : stepIndex + 1)
     setPlaying(true)
-  }, [atEnd, autoplaying, goTo, held, stepIndex])
-
-  const replayStep = useCallback(() => {
-    window.clearTimeout(replayTimer.current)
-    if (stepIndex === 0) {
-      setReplayKey((key) => key + 1)
-      return
-    }
-    setReplay({ from: stepIndex - 1, at: stepIndex })
-    replayTimer.current = window.setTimeout(() => setReplay(null), REPLAY_GAP_MS)
-  }, [stepIndex])
+  }, [atEnd, autoplaying, goTo, stepIndex])
 
   return {
     stepIndex,
-    visualIndex: replay && replay.at === stepIndex ? replay.from : stepIndex,
-    replayKey,
     playing: autoplaying,
     atEnd,
     next,
     prev,
     select,
     toggle,
-    replay: replayStep,
-    pause: () => setPlaying(false),
+    pause: useCallback(() => setPlaying(false), []),
   }
 }
 

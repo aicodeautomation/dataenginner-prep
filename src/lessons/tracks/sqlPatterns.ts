@@ -85,7 +85,7 @@ const casePivot: LessonModule = {
   prereqs: ['sql-window-vs-groupby'],
   eyebrow: 'SQL',
   durationMin: 4,
-  accent: '#2f8f9d',
+  accent: 'var(--signal)',
   Visual: tableVisual(caseFrames, 'Order rows routed into paid and refunded columns, then summed per region'),
   metrics: [
     { id: 'rows', label: 'Result rows' },
@@ -264,7 +264,7 @@ const topN: LessonModule = {
   prereqs: ['sql-ranking-ties'],
   eyebrow: 'SQL',
   durationMin: 3,
-  accent: '#2f8f9d',
+  accent: 'var(--signal)',
   Visual: tableVisual(topFrames, 'Employees ranked by salary inside each department, then filtered to the top two'),
   metrics: [
     { id: 'rows', label: 'Rows' },
@@ -431,7 +431,7 @@ const dedupe: LessonModule = {
   prereqs: ['sql-top-n'],
   eyebrow: 'SQL',
   durationMin: 3,
-  accent: '#2f8f9d',
+  accent: 'var(--signal)',
   Visual: tableVisual(dedupeFrames, 'User updates numbered newest first per user, keeping the latest'),
   metrics: [
     { id: 'rows', label: 'Rows' },
@@ -624,7 +624,7 @@ const lagLead: LessonModule = {
   prereqs: ['sql-dedupe-latest'],
   eyebrow: 'SQL',
   durationMin: 3,
-  accent: '#2f8f9d',
+  accent: 'var(--signal)',
   Visual: tableVisual(lagFrames, 'Daily revenue per store with the previous day pulled alongside'),
   metrics: [
     { id: 'rows', label: 'Rows' },
@@ -832,7 +832,7 @@ const runningTotals: LessonModule = {
   prereqs: ['sql-lag-lead'],
   eyebrow: 'SQL',
   durationMin: 4,
-  accent: '#2f8f9d',
+  accent: 'var(--signal)',
   Visual: tableVisual(runFrames, 'Sales with a running total and a moving average under different frames'),
   metrics: [
     { id: 'rows', label: 'Rows' },
@@ -1036,7 +1036,7 @@ const gapsIslands: LessonModule = {
   prereqs: ['sql-running-totals'],
   eyebrow: 'SQL',
   durationMin: 4,
-  accent: '#2f8f9d',
+  accent: 'var(--signal)',
   Visual: tableVisual(gapsFrames, 'Login days numbered, then grouped into streaks by day minus row number'),
   metrics: [
     { id: 'rows', label: 'Login days' },

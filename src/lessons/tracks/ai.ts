@@ -6,7 +6,7 @@ import { tableVisual } from '../../components/table/tableVisual'
 import type { SceneTable, TableFrame, TableRow } from '../../components/table/types'
 import type { LessonModule } from '../types'
 
-const ACCENT = '#3d7a5a'
+const ACCENT = 'var(--track-ai-alt)'
 
 /* ------------------------------------------------------------------ */
 /* Embeddings                                                           */

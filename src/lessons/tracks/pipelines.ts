@@ -18,7 +18,7 @@ const cdcBasics: LessonModule = {
   level: 'basics',
   eyebrow: 'Pipelines',
   durationMin: 3,
-  accent: '#0f3d3e',
+  accent: 'var(--teal)',
   Visual: CdcMergeVisual,
   metrics: CDC_METRICS,
   learn: [
@@ -141,7 +141,7 @@ const cdcMerge: LessonModule = {
   prereqs: ['cdc-basics', 'model-scd-types', 'sql-ranking-ties'],
   eyebrow: 'Pipelines',
   durationMin: 4,
-  accent: '#0f3d3e',
+  accent: 'var(--teal)',
   Visual: CdcMergeVisual,
   metrics: CDC_METRICS,
   learn: [
@@ -296,7 +296,7 @@ const medallion: LessonModule = {
   level: 'basics',
   eyebrow: 'Pipelines',
   durationMin: 3,
-  accent: '#c97b3a',
+  accent: 'var(--copper)',
   Visual: MedallionVisual,
   metrics: MED_METRICS,
   learn: [
@@ -411,7 +411,7 @@ const qualityGate: LessonModule = {
   prereqs: ['medallion-layers'],
   eyebrow: 'Pipelines',
   durationMin: 3,
-  accent: '#c97b3a',
+  accent: 'var(--copper)',
   Visual: MedallionVisual,
   metrics: MED_METRICS,
   learn: [

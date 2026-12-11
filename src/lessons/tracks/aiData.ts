@@ -9,7 +9,7 @@ import type { LessonModule } from '../types'
  * design guides ask for feature stores with point-in-time correctness.
  */
 
-const ACCENT = '#b8578f'
+const ACCENT = 'var(--track-ai)'
 
 // ---------------------------------------------------------------------------
 // Training data: dedupe and quality filters

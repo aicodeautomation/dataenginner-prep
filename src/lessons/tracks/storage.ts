@@ -3,7 +3,7 @@ import { tableVisual } from '../../components/table/tableVisual'
 import type { SceneTable, TableFrame, TableRow } from '../../components/table/types'
 import type { LessonModule } from '../types'
 
-const ACCENT = '#2f6f8f'
+const ACCENT = 'var(--track-storage-alt)'
 
 /* ------------------------------------------------------------------ */
 /* Lake, warehouse, lakehouse                                           */

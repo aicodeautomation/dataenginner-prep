@@ -1,0 +1,240 @@
+.anim {
+  margin: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.anim-stage {
+  position: relative;
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-cool-2);
+  background-image:
+    linear-gradient(var(--line-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+  background-size: var(--space-6) var(--space-6);
+  border: 1px solid var(--line-soft);
+  padding: var(--space-4);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.anim-stage:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Cross-fade visuals: both steps share one grid cell; the player owns all timing. */
+.anim-fade {
+  display: grid;
+}
+
+.anim-layer {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.anim-sizer {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.anim-stage.is-fade .anim-layer *,
+.anim-stage.is-fade .anim-layer *::before,
+.anim-stage.is-fade .anim-layer *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* ---- Caption ---- */
+.anim-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+  min-height: var(--space-8);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--teal);
+  color: var(--white);
+  font-size: var(--text-md);
+  line-height: var(--leading-snug);
+}
+
+.anim-caption-step {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--copper-bright);
+}
+
+.anim-caption-text {
+  display: grid;
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.anim-caption-text > * {
+  grid-area: 1 / 1;
+}
+
+.anim-caption-sizer {
+  visibility: hidden;
+}
+
+.anim-caption-note {
+  font-size: var(--text-sm);
+  color: var(--surface-tint-4);
+}
+
+/* ---- Controls ---- */
+.anim-controls {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.anim-buttons,
+.anim-options {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.anim-btn {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--tap-min);
+  height: var(--tap-min);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--panel-strong);
+  color: var(--teal);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+
+.anim-btn svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.anim-options .anim-btn:first-child svg,
+.anim-options .anim-btn:last-child svg {
+  fill: none;
+  stroke-width: 2;
+}
+
+.anim-btn:hover:not(:disabled) {
+  background: var(--white);
+  border-color: var(--teal-mid);
+}
+
+.anim-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.anim-btn[aria-pressed="true"] {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--white);
+}
+
+.anim-play {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--white);
+}
+
+.anim-play:hover:not(:disabled) {
+  background: var(--teal-mid);
+  border-color: var(--teal-mid);
+}
+
+.anim-text-btn {
+  font-family: var(--font-mono);
+}
+
+.anim-count {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+/* ---- Scrubber ---- */
+.anim-scrub {
+  position: relative;
+  display: grid;
+  align-items: center;
+  height: var(--tap-min);
+}
+
+.anim-scrub input {
+  width: 100%;
+  margin: 0;
+  height: var(--tap-min);
+  background: transparent;
+  accent-color: var(--copper);
+  cursor: pointer;
+  position: relative;
+  z-index: var(--z-raised);
+}
+
+.anim-ticks {
+  position: absolute;
+  inset: 50% var(--space-2) auto;
+  height: 0;
+  pointer-events: none;
+}
+
+.anim-ticks span {
+  position: absolute;
+  top: var(--space-2);
+  width: var(--space-1-5);
+  height: var(--space-1-5);
+  margin-left: calc(var(--space-1-5) / -2);
+  border-radius: var(--radius-pill);
+  background: var(--line-strong);
+}
+
+.anim-ticks span.is-past {
+  background: var(--copper);
+}
+
+@media (max-width: 700px) {
+  .anim-controls {
+    grid-template-columns: auto 1fr;
+  }
+
+  .anim-scrub {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .anim-count {
+    display: none;
+  }
+
+  .anim-options {
+    justify-self: end;
+  }
+
+  .anim-stage {
+    padding: var(--space-2);
+  }
+
+  .anim-caption {
+    font-size: var(--text-sm);
+  }
+}

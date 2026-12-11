@@ -1,0 +1,67 @@
+{
+  "base": "http://localhost:4173",
+  "when": "2026-12-10T20:59:20.149Z",
+  "runs": 3,
+  "results": {
+    "mobile /lessons": {
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 753,
+      "tbtMs": 98,
+      "cls": 0,
+      "jsKb": 383,
+      "failingA11y": []
+    },
+    "mobile /lessons/spark-shuffle/1": {
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 758,
+      "tbtMs": 145,
+      "cls": 0,
+      "jsKb": 347,
+      "failingA11y": []
+    },
+    "mobile /lessons/sql-top-n/exercise": {
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 751,
+      "tbtMs": 97,
+      "cls": 0,
+      "jsKb": 347,
+      "failingA11y": []
+    },
+    "desktop /lessons": {
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 204,
+      "tbtMs": 0,
+      "cls": 0.001,
+      "jsKb": 383,
+      "failingA11y": []
+    },
+    "desktop /lessons/spark-shuffle/1": {
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 627,
+      "tbtMs": 0,
+      "cls": 0,
+      "jsKb": 365,
+      "failingA11y": []
+    },
+    "desktop /lessons/sql-top-n/exercise": {
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 205,
+      "tbtMs": 0,
+      "cls": 0.001,
+      "jsKb": 365,
+      "failingA11y": []
+    }
+  }
+}

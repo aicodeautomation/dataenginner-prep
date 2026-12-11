@@ -106,7 +106,7 @@ const queryOrder: LessonModule = {
   level: 'basics',
   eyebrow: 'SQL',
   durationMin: 5,
-  accent: '#2f8f9d',
+  accent: 'var(--signal)',
   Visual: tableVisual(queryOrderFrames, 'Order rows filtered, grouped and sorted clause by clause'),
   metrics: [
     { id: 'rows', label: 'Rows in play' },
@@ -316,7 +316,7 @@ const whereHaving: LessonModule = {
   prereqs: ['sql-query-order'],
   eyebrow: 'SQL',
   durationMin: 3,
-  accent: '#2f8f9d',
+  accent: 'var(--signal)',
   Visual: tableVisual(whereHavingFrames, 'Rows filtered by WHERE, then groups filtered by HAVING'),
   metrics: [
     { id: 'rows', label: 'Rows after WHERE' },
@@ -506,7 +506,7 @@ const nullLogic: LessonModule = {
   prereqs: ['sql-where-having'],
   eyebrow: 'SQL',
   durationMin: 4,
-  accent: '#2f8f9d',
+  accent: 'var(--signal)',
   Visual: tableVisual(nullFrames, 'Order rows with NULL coupons under different filters'),
   metrics: [
     { id: 'rows', label: 'Rows returned' },
@@ -743,7 +743,7 @@ const joinTypes: LessonModule = {
   prereqs: ['sql-null-logic'],
   eyebrow: 'SQL',
   durationMin: 5,
-  accent: '#2f8f9d',
+  accent: 'var(--signal)',
   Visual: tableVisual(joinFrames, 'Customers and orders combined by different join types'),
   metrics: [
     { id: 'out', label: 'Rows out' },
@@ -970,7 +970,7 @@ const fanOut: LessonModule = {
   prereqs: ['sql-join-types'],
   eyebrow: 'SQL',
   durationMin: 4,
-  accent: '#2f8f9d',
+  accent: 'var(--signal)',
   Visual: tableVisual(fanFrames, 'Orders joined to order items, multiplying the order total'),
   metrics: [
     { id: 'rows', label: 'Rows' },
