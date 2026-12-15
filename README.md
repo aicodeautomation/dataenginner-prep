@@ -73,6 +73,14 @@ motion switch. Flat scenes are interpolated frame by frame
 (`src/components/anim/timeline.ts`), so pause and scrub stop on an exact frame;
 other visuals cross-fade. Nothing switches in a single frame: an element whose colour, tag or text changes dissolves from its old look into its new one. The canvas and caption keep the size of the largest step on every step, so the controls never move. A step's caption is its `caption` field, or its title.
 
+## Analytics
+
+Vercel Web Analytics (`@vercel/analytics`): cookie-free page views for every route, plus four
+learner events defined in `src/analytics/track.ts`: `Lesson finished`, `Exercise started`,
+`SQL run` (with `pass`) and `Model answer shown`. It is only built in when the build runs on
+Vercel (`VERCEL=1`), so local dev, preview and the e2e server send nothing. Turn it on in the
+Vercel project under Analytics; custom events need a Pro plan, page views work on Hobby.
+
 ## UX checks
 
 ```bash

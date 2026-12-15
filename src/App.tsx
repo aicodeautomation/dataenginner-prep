@@ -1,4 +1,5 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { Analytics } from './analytics/Analytics'
 import { SiteHeader } from './components/SiteHeader'
 import { Start } from './pages/Start'
 import { ExercisePage } from './pages/ExercisePage'
@@ -18,6 +19,7 @@ export default function App() {
           <Route path="/lessons/:id/:step" element={<LessonPage />} />
         </Routes>
       </div>
+      <Analytics />
     </BrowserRouter>
   )
 }

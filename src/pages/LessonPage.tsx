@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
+import { track } from '../analytics/track'
 import { CodePanel } from '../components/CodePanel'
 import { LearnList } from '../components/lesson/LearnList'
 import { LessonAnimation } from '../components/anim/LessonAnimation'
@@ -77,7 +78,9 @@ function LessonPlayer({ lesson, stepIndex }: { lesson: LessonModule; stepIndex: 
 
   useEffect(() => markOpened(lesson.id), [lesson.id])
   useEffect(() => {
-    if (stepIndex === steps.length - 1) markDone(lesson.id)
+    if (stepIndex !== steps.length - 1) return
+    markDone(lesson.id)
+    track('Lesson finished', { lesson: lesson.id })
   }, [lesson.id, stepIndex, steps.length])
   const nextLesson = nextLessonInTrack(lesson)
   const prereqs = (lesson.prereqs ?? []).map((pid) => getLesson(pid)).filter((item) => item !== undefined)
