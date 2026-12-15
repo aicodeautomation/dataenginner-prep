@@ -11,13 +11,14 @@
     "test": "vitest run",
     "verify": "npm run lint && npm run test && npm run build",
     "test:e2e": "npm run build && playwright test",
-        "lhci": "npm run build && lhci autorun",
+    "lhci": "npm run build && lhci autorun",
     "audit": "node audit/walkthrough.mjs http://localhost:4173 docs/ux-audit/run && node audit/lighthouse.mjs http://localhost:4173 docs/ux-audit/run/lighthouse.json"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.3",
     "@fontsource/fraunces": "^5.3.1",
     "@fontsource/source-sans-3": "^5.3.2",
+    "@vercel/analytics": "^2.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router-dom": "^7.18.7"

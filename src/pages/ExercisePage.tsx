@@ -1,5 +1,6 @@
 import { type RefObject, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
+import { track } from '../analytics/track'
 import { FlowSteps } from '../components/lesson/FlowSteps'
 import { FolderIcon } from '../components/nav/icons'
 import { positionInTrack, trackNumber } from '../components/nav/tracks'
@@ -47,7 +48,7 @@ function useLocal(key: string, initial: string): [string, (v: string) => void] {
   return [value, set]
 }
 
-function Timer({ minutes, onScore }: { minutes: number; onScore: () => void }) {
+function Timer({ minutes, onScore, onStart }: { minutes: number; onScore: () => void; onStart: () => void }) {
   const [startedAt, setStartedAt] = useState<number | null>(null)
   const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
@@ -72,7 +73,7 @@ function Timer({ minutes, onScore }: { minutes: number; onScore: () => void }) {
         <span style={{ transform: `scaleX(${used})` }} />
       </span>
       {startedAt === null ? (
-        <button type="button" className="ex-primary" onClick={() => { setStartedAt(Date.now()); setNow(Date.now()) }}>
+        <button type="button" className="ex-primary" onClick={() => { setStartedAt(Date.now()); setNow(Date.now()); onStart() }}>
           Start the clock
         </button>
       ) : (
@@ -136,7 +137,9 @@ function SqlWorkbench({ lesson, exercise, onScore }: { lesson: LessonModule; exe
     setBusy(true)
     const r = await runSql(sql.setup, query, sql.repeat)
     setResult(r)
-    setReport(r.ok ? checkRows(r, sql) : null)
+    const checked = r.ok ? checkRows(r, sql) : null
+    setReport(checked)
+    track('SQL run', { lesson: lesson.id, pass: checked?.pass ?? false })
     setBusy(false)
   }
   return (
@@ -380,7 +383,7 @@ function ExerciseView({ lesson, exercise }: { lesson: LessonModule; exercise: Ex
       </header>
 
       <div className="ex-clock-bar">
-        <Timer minutes={exercise.minutes} onScore={toRubric} />
+        <Timer minutes={exercise.minutes} onScore={toRubric} onStart={() => track('Exercise started', { lesson: lesson.id, kind: exercise.kind })} />
       </div>
 
       <div className="ex-layout">
@@ -412,7 +415,10 @@ function ExerciseView({ lesson, exercise }: { lesson: LessonModule; exercise: Ex
             ) : (
               <>
                 <p className="ex-muted">{got > 0 ? 'Compare it with yours.' : 'Score yourself first: you learn more from the gap.'}</p>
-                <button type="button" onClick={() => setShowModel(true)}>
+                <button type="button" onClick={() => {
+                  setShowModel(true)
+                  track('Model answer shown', { lesson: lesson.id, scored: got > 0 })
+                }}>
                   Show the model answer
                 </button>
               </>
